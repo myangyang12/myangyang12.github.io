@@ -531,12 +531,44 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
 let toastT;
 function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),1600); }
+/* ===== Audio: Web Speech API + cadangan Google TTS (untuk HP tanpa suara Jepang) ===== */
+const TTS = { synth: "speechSynthesis" in window ? window.speechSynthesis : null, voice:null, audio:null, unlocked:false };
+function ttsPickVoice(){
+  if(!TTS.synth) return;
+  const vs = TTS.synth.getVoices();
+  TTS.voice = vs.find(v=>/^ja[-_]JP$/i.test(v.lang) && /google|kyoko|o-ren|otoya|haruka|ayumi|nanami/i.test(v.name))
+           || vs.find(v=>/^ja/i.test(v.lang.replace("_","-"))) || null;
+}
+if(TTS.synth){ ttsPickVoice(); TTS.synth.addEventListener?.("voiceschanged", ttsPickVoice); }
+// iOS/Android: buka kunci audio pada sentuhan pertama
+function ttsUnlock(){
+  if(TTS.unlocked) return; TTS.unlocked = true;
+  try{ if(TTS.synth){ const u=new SpeechSynthesisUtterance(" "); u.volume=0; TTS.synth.speak(u); } }catch(e){}
+  try{ TTS.audio = new Audio(); TTS.audio.muted=true; TTS.audio.play().catch(()=>{}); TTS.audio.muted=false; }catch(e){}
+}
+["touchstart","pointerdown","keydown"].forEach(ev=>document.addEventListener(ev, ttsUnlock, {once:true, passive:true, capture:true}));
+function sayAudio(text){
+  const url = "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ja&q=" + encodeURIComponent(text.slice(0,190));
+  const a = TTS.audio || new Audio(); TTS.audio = a;
+  try{ a.pause(); }catch(e){}
+  a.src = url; a.playbackRate = S.set.rate; a.preservesPitch = true;
+  a.play().catch(()=>toast("Audio tidak bisa diputar di perangkat ini"));
+}
 function say(text){
-  if(!("speechSynthesis" in window)) return toast("Browser tidak mendukung audio");
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text.replace(/〜/g,"")); u.lang="ja-JP"; u.rate=S.set.rate;
-  const v = speechSynthesis.getVoices().find(v=>v.lang.startsWith("ja")); if(v) u.voice=v;
-  speechSynthesis.speak(u);
+  text = String(text).replace(/[〜～（）]/g,"").trim(); if(!text) return;
+  ttsUnlock();
+  if(!TTS.synth) return sayAudio(text);
+  if(!TTS.voice) ttsPickVoice();
+  if(!TTS.voice) return sayAudio(text);          // HP tanpa suara Jepang → pakai Google TTS
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "ja-JP"; u.voice = TTS.voice; u.rate = S.set.rate;
+  let started = false;
+  u.onstart = () => { started = true; };
+  u.onerror = ev => { if(ev.error!=="interrupted" && ev.error!=="canceled") sayAudio(text); };
+  window.__lastUtter = u;                          // cegah utterance dibuang GC (bug Chrome)
+  const go = () => { try{ TTS.synth.resume(); }catch(e){} TTS.synth.speak(u);
+    setTimeout(()=>{ if(!started && !TTS.synth.speaking) sayAudio(text); }, 1500); };
+  if(TTS.synth.speaking || TTS.synth.pending){ TTS.synth.cancel(); setTimeout(go, 60); } else go();
 }
 function confetti(){
   const cols=["#c8372d","#d4a017","#2f7d4f","#2d5fc8","#f08"];
@@ -897,7 +929,7 @@ $("#reset").onclick = () => {
 /* ================= INIT ================= */
 function refreshAll(){ renderLists(); renderExam(); renderHome(); if(FC.items) showFc(); }
 applyTheme(); renderSettings(); renderWotd(); renderLists(); renderExam(); renderHome(); buildFc(false);
-if("speechSynthesis" in window) speechSynthesis.getVoices();
+
 const h = location.hash.slice(1); if(h && document.getElementById(h)) go(h);
 </script>
 </body>
