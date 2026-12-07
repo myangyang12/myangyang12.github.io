@@ -3,358 +3,895 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Belajar JLPT N1 — YangYang</title>
+<title>N1 Dojo — Belajar JLPT N1 bareng YangYang</title>
+<meta name="description" content="Belajar JLPT N1 gratis: tata bahasa, kosakata, kanji, flashcard, dan kuis dengan penjelasan Bahasa Indonesia.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23c8372d'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>一</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#faf7f2; --card:#ffffff; --ink:#1f1d1a; --muted:#6b665e; --line:#e8e2d8;
-    --red:#c8372d; --red-soft:#fbeae8; --green:#2f7d4f; --green-soft:#e6f3ec;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#16140f; --card:#211e18; --ink:#f1ece3; --muted:#a39c90; --line:#363128;
-      --red:#e5574c; --red-soft:#3a1f1c; --green:#5fbf86; --green-soft:#1b3326; }
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans JP",system-ui,sans-serif;line-height:1.6}
-  .jp{font-family:"Noto Sans JP",sans-serif}
-  header{max-width:880px;margin:0 auto;padding:40px 20px 8px}
-  header .tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
-  h1{font-size:32px;margin:12px 0 4px;letter-spacing:-.5px}
-  header p{color:var(--muted);margin:0}
-  nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-  nav .in{max-width:880px;margin:0 auto;padding:0 20px;display:flex;gap:4px;overflow-x:auto}
-  nav button{background:none;border:none;color:var(--muted);font:inherit;font-weight:600;padding:14px 14px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
-  nav button.on{color:var(--red);border-bottom-color:var(--red)}
-  main{max-width:880px;margin:0 auto;padding:24px 20px 60px}
-  section{display:none} section.on{display:block}
-  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
-  input[type=search]{flex:1;min-width:200px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
-  .count{color:var(--muted);font-size:14px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
-  .g-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-  .g-pat{font-size:22px;font-weight:700}
-  .g-mean{color:var(--red);font-weight:600;margin:2px 0 8px}
-  .ex{border-left:3px solid var(--line);padding-left:12px;margin-top:6px}
-  .ex .jp{font-size:16px}
-  .ex .tr{color:var(--muted);font-size:14px}
-  .chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none;white-space:nowrap}
-  .chk input{accent-color:var(--green);width:16px;height:16px}
-  .card.done{background:var(--green-soft);border-color:transparent}
-  .btn{background:var(--red);color:#fff;border:none;border-radius:10px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer}
-  .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-  /* flashcard */
-  .fc-wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
-  .fc{width:100%;max-width:520px;height:280px;perspective:1000px;cursor:pointer}
-  .fc-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
-  .fc.flip .fc-in{transform:rotateY(180deg)}
-  .fc-face{position:absolute;inset:0;backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
-  .fc-back{transform:rotateY(180deg)}
-  .fc-word{font-size:48px;font-weight:700}
-  .fc-read{font-size:22px;color:var(--red);font-weight:500}
-  .fc-mean{font-size:20px;margin-top:8px}
-  .fc-ex{color:var(--muted);font-size:15px;margin-top:12px}
-  .hint{color:var(--muted);font-size:13px}
-  .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-  /* quiz */
-  .q-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:10px}
-  .q-prompt{font-size:30px;font-weight:700;text-align:center;margin:18px 0 6px}
-  .q-sub{text-align:center;color:var(--muted);margin-bottom:18px}
-  .opts{display:grid;gap:10px}
-  .opt{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;font:inherit;color:var(--ink);cursor:pointer}
-  .opt:hover{border-color:var(--muted)}
-  .opt.ok{background:var(--green-soft);border-color:var(--green);color:var(--ink)}
-  .opt.ng{background:var(--red-soft);border-color:var(--red)}
-  .prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 18px}
-  .prog span{display:block;height:100%;background:var(--green);transition:width .3s}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-  .stat b{font-size:28px;display:block}
-  .stat span{color:var(--muted);font-size:14px}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
-  footer a{color:var(--red)}
+:root{
+  --bg:#f7f4ee; --bg2:#efeae1; --card:#ffffff; --ink:#1d1b18; --muted:#6f695f; --line:#e6dfd3;
+  --red:#c8372d; --red2:#a92a21; --red-soft:#fbe9e6; --green:#2f7d4f; --green-soft:#e3f2e9;
+  --gold:#d4a017; --gold-soft:#fdf4dc; --blue:#2d5fc8; --blue-soft:#e7eefc;
+  --shadow:0 1px 2px rgba(30,20,10,.04),0 4px 16px rgba(30,20,10,.05);
+  --r:16px;
+}
+[data-theme="dark"]{
+  --bg:#13110d; --bg2:#1b1813; --card:#201c16; --ink:#f2ede4; --muted:#a8a093; --line:#342e25;
+  --red:#ec5a4e; --red2:#ff7366; --red-soft:#3a1f1b; --green:#5ec489; --green-soft:#183022;
+  --gold:#f0c040; --gold-soft:#3a3016; --blue:#7aa2ff; --blue-soft:#1c2540;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+.jp{font-family:"Noto Sans JP",sans-serif}
+button{font:inherit;color:inherit}
+a{color:var(--red)}
+
+/* header */
+.hero{background:radial-gradient(1200px 300px at 80% -50%,var(--red-soft),transparent),var(--bg);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero::after{content:"日本語能力試験";position:absolute;right:-10px;bottom:-34px;font-family:"Noto Sans JP";font-weight:900;font-size:110px;color:var(--ink);opacity:.035;white-space:nowrap;pointer-events:none}
+.hero .in{max-width:960px;margin:0 auto;padding:22px 20px 26px;position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.3px}
+.brand .logo{width:34px;height:34px;border-radius:10px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:"Noto Sans JP";font-weight:900}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;font-size:18px}
+.hero h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:26px 0 8px;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{color:var(--muted);margin:0;max-width:560px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{max-width:960px;margin:0 auto;padding:0 12px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav .in::-webkit-scrollbar{display:none}
+nav button{background:none;border:none;color:var(--muted);font-weight:600;padding:14px 12px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;font-size:15px}
+nav button:hover{color:var(--ink)}
+nav button.on{color:var(--red);border-bottom-color:var(--red)}
+
+main{max-width:960px;margin:0 auto;padding:24px 20px 70px}
+section{display:none;animation:fade .25s ease} section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:22px;margin:0 0 14px;letter-spacing:-.4px}
+h3{font-size:16px;margin:0 0 10px}
+.muted{color:var(--muted)} .small{font-size:13px}
+
+/* cards & grid */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.stat b{font-size:30px;display:block;line-height:1.1;letter-spacing:-1px}
+.stat .lbl{color:var(--muted);font-size:13px;margin-top:4px}
+.ring{height:7px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-top:10px}
+.ring span{display:block;height:100%;border-radius:99px;transition:width .5s}
+
+.wotd{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.wotd .big{font-size:52px;font-weight:900;line-height:1}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--red-soft);color:var(--red)}
+.pill.g{background:var(--green-soft);color:var(--green)} .pill.y{background:var(--gold-soft);color:var(--gold)} .pill.b{background:var(--blue-soft);color:var(--blue)}
+
+.chart{display:flex;align-items:flex-end;gap:6px;height:110px;padding-top:6px}
+.chart .bar{flex:1;background:var(--red);border-radius:6px 6px 2px 2px;min-height:4px;position:relative;opacity:.85}
+.chart .bar span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted)}
+.week{display:flex;gap:6px}
+.week div{flex:1;text-align:center;font-size:11px;color:var(--muted)}
+.week i{display:block;height:28px;border-radius:8px;background:var(--bg2);margin-bottom:4px}
+.week i.on{background:var(--green)}
+
+/* toolbar */
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+input[type=search],select{padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+input[type=search]{flex:1;min-width:200px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);padding:7px 12px;border-radius:99px;cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--muted);font-size:13px;margin-left:auto}
+
+/* item cards */
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:10px;transition:background .2s,border-color .2s}
+.item.done{background:var(--green-soft);border-color:transparent}
+.item-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.item .t{font-size:22px;font-weight:700}
+.item .rd{color:var(--red);font-weight:500;margin-left:8px}
+.item .mean{color:var(--red);font-weight:600;margin:2px 0 8px}
+.item .mean.plain{color:var(--ink);font-weight:500}
+.hide-mean .mean,.hide-mean .tr{filter:blur(6px);cursor:pointer;user-select:none;transition:filter .2s}
+.hide-mean .revealed .mean,.hide-mean .revealed .tr{filter:none}
+.ex{border-left:3px solid var(--line);padding-left:12px;margin-top:6px}
+.ex .jp{font-size:16px}
+.ex .tr{color:var(--muted);font-size:14px}
+.acts{display:flex;gap:4px;align-items:center;flex-shrink:0}
+.mini{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;font-size:15px;transition:transform .1s}
+.mini:active{transform:scale(.92)}
+.mini.on-fav{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
+.mini.on-done{background:var(--green);border-color:var(--green);color:#fff}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.kcard{text-align:center;padding:18px 14px}
+.kcard .kj{font-size:56px;font-weight:700;line-height:1.1}
+.kcard .rr{font-size:13px;color:var(--muted);margin:6px 0}
+.kcard .acts{justify-content:center;margin-top:10px}
+
+/* buttons */
+.btn{background:var(--red);color:#fff;border:none;border-radius:12px;padding:12px 20px;font-weight:700;cursor:pointer;transition:background .15s,transform .1s}
+.btn:hover{background:var(--red2)} .btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--bg2)}
+.btn.green{background:var(--green)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* flashcards */
+.fc-wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
+.fc{width:100%;max-width:560px;height:320px;perspective:1200px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;box-shadow:var(--shadow)}
+.fc-back{transform:rotateY(180deg);background:linear-gradient(160deg,var(--card),var(--red-soft))}
+.fc-word{font-size:clamp(34px,8vw,60px);font-weight:800}
+.fc-read{font-size:22px;color:var(--red);font-weight:500}
+.fc-mean{font-size:20px;margin-top:8px;font-weight:600}
+.fc-ex{color:var(--muted);font-size:15px;margin-top:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;font-size:11px;background:var(--card)}
+
+/* quiz */
+.setup label{display:block;font-weight:700;font-size:14px;margin:14px 0 8px}
+.q-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:8px}
+.prog{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:0 0 18px}
+.prog span{display:block;height:100%;background:var(--green);transition:width .3s}
+.q-prompt{font-size:clamp(24px,6vw,38px);font-weight:800;text-align:center;margin:20px 0 6px;line-height:1.35}
+.q-prompt .blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--red);margin:0 4px}
+.q-sub{text-align:center;color:var(--muted);margin-bottom:20px}
+.opts{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:640px){.opts{grid-template-columns:1fr 1fr}}
+.opt{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;display:flex;gap:10px;align-items:center;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--muted)}
+.opt .n{width:24px;height:24px;border-radius:7px;background:var(--bg2);display:grid;place-items:center;font-size:12px;font-weight:700;flex-shrink:0;color:var(--muted)}
+.opt.ok{background:var(--green-soft);border-color:var(--green)}
+.opt.ng{background:var(--red-soft);border-color:var(--red)}
+.feedback{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--bg2);display:none}
+.feedback.show{display:block}
+.combo{font-weight:800;color:var(--gold)}
+.result-big{font-size:64px;font-weight:900;letter-spacing:-2px;line-height:1}
+.miss{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.miss:last-child{border-bottom:none}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-weight:600;font-size:14px;transition:transform .3s;z-index:50;box-shadow:var(--shadow)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40px;border-top:1px solid var(--line)}
+.confetti{position:fixed;top:-10px;width:9px;height:14px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 </style>
 </head>
 <body>
-<header>
-  <span class="tag">JLPT N1</span>
-  <h1>Belajar N1 bareng YangYang</h1>
-  <p>Tata bahasa, kosakata, dan kuis N1 dengan penjelasan dalam Bahasa Indonesia.</p>
-</header>
+
+<div class="hero"><div class="in">
+  <div class="top">
+    <div class="brand"><div class="logo">一</div>N1 Dojo</div>
+    <div style="display:flex;gap:8px">
+      <button class="icon-btn" id="theme-btn" title="Ganti tema">🌙</button>
+    </div>
+  </div>
+  <h1>Taklukkan <em>JLPT N1</em><br>sedikit demi sedikit.</h1>
+  <p>Tata bahasa, kosakata, dan kanji N1 dengan penjelasan Bahasa Indonesia, plus flashcard, kuis, audio, dan pelacak progres.</p>
+</div></div>
 
 <nav><div class="in">
-  <button data-tab="home" class="on">Beranda</button>
-  <button data-tab="grammar">Tata Bahasa</button>
-  <button data-tab="vocab">Kosakata</button>
-  <button data-tab="flash">Flashcard</button>
-  <button data-tab="quiz">Kuis</button>
+  <button data-tab="home" class="on">🏠 Beranda</button>
+  <button data-tab="grammar">📘 Tata Bahasa</button>
+  <button data-tab="vocab">📗 Kosakata</button>
+  <button data-tab="kanji">🈷️ Kanji</button>
+  <button data-tab="flash">🃏 Flashcard</button>
+  <button data-tab="quiz">🎯 Kuis</button>
+  <button data-tab="settings">⚙️ Pengaturan</button>
 </div></nav>
 
 <main>
-  <section id="home" class="on">
-    <div class="stats">
-      <div class="stat"><b id="st-g">0</b><span>Tata bahasa dikuasai</span></div>
-      <div class="stat"><b id="st-v">0</b><span>Kosakata dikuasai</span></div>
-      <div class="stat"><b id="st-q">–</b><span>Skor kuis terakhir</span></div>
+<!-- HOME -->
+<section id="home" class="on">
+  <div class="grid g4" style="margin-bottom:14px">
+    <div class="card stat"><b id="st-streak">0</b><div class="lbl">🔥 Hari beruntun</div></div>
+    <div class="card stat"><b id="st-today">0 / 20</b><div class="lbl">⚡ Target hari ini</div><div class="ring"><span id="st-today-bar" style="background:var(--gold)"></span></div></div>
+    <div class="card stat"><b id="st-total">0%</b><div class="lbl">🎓 Total dikuasai</div><div class="ring"><span id="st-total-bar" style="background:var(--green)"></span></div></div>
+    <div class="card stat"><b id="st-best">–</b><div class="lbl">🏆 Skor kuis terbaik</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+    <div class="item-h"><span class="pill">✨ Kata hari ini</span><button class="mini" id="wotd-say" title="Dengarkan">🔊</button></div>
+    <div class="wotd" style="margin-top:12px">
+      <div class="big jp" id="wotd-w"></div>
+      <div>
+        <div class="jp" style="color:var(--red);font-size:18px" id="wotd-r"></div>
+        <div style="font-weight:700;font-size:18px" id="wotd-m"></div>
+        <div class="jp muted" id="wotd-e"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:14px">
+    <div class="card">
+      <h3>Progres per kategori</h3>
+      <div id="cat-progress"></div>
     </div>
     <div class="card">
-      <b>Cara pakai</b>
-      <ol style="margin:8px 0 0;padding-left:20px">
-        <li><b>Tata Bahasa</b>: pelajari pola + contoh kalimat, centang kalau sudah hafal.</li>
-        <li><b>Kosakata</b>: daftar kata N1, bisa dicari pakai kanji, kana, atau arti.</li>
-        <li><b>Flashcard</b>: klik kartu untuk membalik, latih hafalan.</li>
-        <li><b>Kuis</b>: 10 soal pilihan ganda acak dari tata bahasa &amp; kosakata.</li>
-      </ol>
-      <p class="hint" style="margin-bottom:0">Progres tersimpan otomatis di browser kamu.</p>
+      <h3>Aktivitas 7 hari terakhir</h3>
+      <div class="week" id="week"></div>
+      <h3 style="margin-top:18px">Riwayat skor kuis</h3>
+      <div class="chart" id="chart"></div>
+      <div class="muted small" id="chart-empty">Belum ada kuis. Coba di tab Kuis!</div>
     </div>
-  </section>
+  </div>
 
-  <section id="grammar">
-    <div class="bar">
-      <input type="search" id="g-search" placeholder="Cari pola atau arti… (mis. なり, begitu)">
-      <span class="count" id="g-count"></span>
+  <div class="grid g2">
+    <div class="card">
+      <h3>😵 Paling sering salah</h3>
+      <div id="hard-list" class="small"></div>
     </div>
-    <div id="g-list"></div>
-  </section>
-
-  <section id="vocab">
-    <div class="bar">
-      <input type="search" id="v-search" placeholder="Cari kanji, kana, atau arti…">
-      <span class="count" id="v-count"></span>
-    </div>
-    <div id="v-list"></div>
-  </section>
-
-  <section id="flash">
-    <div class="fc-wrap">
-      <div class="hint" id="fc-pos"></div>
-      <div class="fc" id="fc">
-        <div class="fc-in">
-          <div class="fc-face"><div class="fc-word jp" id="fc-word"></div><div class="hint" style="margin-top:14px">klik untuk lihat arti</div></div>
-          <div class="fc-face fc-back"><div class="fc-read jp" id="fc-read"></div><div class="fc-mean" id="fc-mean"></div><div class="fc-ex jp" id="fc-ex"></div></div>
-        </div>
+    <div class="card">
+      <h3>🚀 Mulai cepat</h3>
+      <div class="row" style="justify-content:flex-start">
+        <button class="btn" data-go="quiz">Kuis 10 soal</button>
+        <button class="btn ghost" data-go="flash">Flashcard</button>
+        <button class="btn ghost" id="quick-review">Ulangi yang salah</button>
       </div>
-      <div class="row">
-        <button class="btn ghost" id="fc-prev">← Sebelumnya</button>
-        <button class="btn ghost" id="fc-shuffle">Acak</button>
-        <button class="btn" id="fc-next">Berikutnya →</button>
+      <p class="muted small" style="margin-bottom:0">Tips: tekan 🔊 untuk mendengar pengucapan, ⭐ untuk menandai favorit, dan ✓ kalau sudah hafal.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GRAMMAR -->
+<section id="grammar">
+  <h2>📘 Tata Bahasa N1</h2>
+  <div class="bar">
+    <input type="search" id="g-search" placeholder="Cari pola atau arti… (mis. なり, begitu)">
+  </div>
+  <div class="bar">
+    <div class="chips" data-filter="g">
+      <button class="chip on" data-f="all">Semua</button>
+      <button class="chip" data-f="todo">Belum hafal</button>
+      <button class="chip" data-f="done">Sudah hafal</button>
+      <button class="chip" data-f="fav">⭐ Favorit</button>
+    </div>
+    <button class="chip" data-hide="g">🙈 Sembunyikan arti</button>
+    <span class="count" id="g-count"></span>
+  </div>
+  <div id="g-list"></div>
+</section>
+
+<!-- VOCAB -->
+<section id="vocab">
+  <h2>📗 Kosakata N1</h2>
+  <div class="bar">
+    <input type="search" id="v-search" placeholder="Cari kanji, kana, atau arti…">
+  </div>
+  <div class="bar">
+    <div class="chips" data-filter="v">
+      <button class="chip on" data-f="all">Semua</button>
+      <button class="chip" data-f="todo">Belum hafal</button>
+      <button class="chip" data-f="done">Sudah hafal</button>
+      <button class="chip" data-f="fav">⭐ Favorit</button>
+    </div>
+    <button class="chip" data-hide="v">🙈 Sembunyikan arti</button>
+    <span class="count" id="v-count"></span>
+  </div>
+  <div id="v-list"></div>
+</section>
+
+<!-- KANJI -->
+<section id="kanji">
+  <h2>🈷️ Kanji N1</h2>
+  <div class="bar">
+    <input type="search" id="k-search" placeholder="Cari kanji, bacaan, atau arti…">
+  </div>
+  <div class="bar">
+    <div class="chips" data-filter="k">
+      <button class="chip on" data-f="all">Semua</button>
+      <button class="chip" data-f="todo">Belum hafal</button>
+      <button class="chip" data-f="done">Sudah hafal</button>
+      <button class="chip" data-f="fav">⭐ Favorit</button>
+    </div>
+    <button class="chip" data-hide="k">🙈 Sembunyikan arti</button>
+    <span class="count" id="k-count"></span>
+  </div>
+  <div id="k-list" class="kgrid"></div>
+</section>
+
+<!-- FLASHCARD -->
+<section id="flash">
+  <h2>🃏 Flashcard</h2>
+  <div class="bar">
+    <div class="chips" id="fc-deck">
+      <button class="chip on" data-d="v">Kosakata</button>
+      <button class="chip" data-d="k">Kanji</button>
+      <button class="chip" data-d="g">Tata bahasa</button>
+    </div>
+    <div class="chips" id="fc-scope">
+      <button class="chip on" data-s="all">Semua</button>
+      <button class="chip" data-s="todo">Belum hafal</button>
+      <button class="chip" data-s="fav">⭐ Favorit</button>
+    </div>
+  </div>
+  <div class="fc-wrap">
+    <div class="muted small" id="fc-pos"></div>
+    <div class="fc" id="fc">
+      <div class="fc-in">
+        <div class="fc-face"><div class="fc-word jp" id="fc-word"></div><div class="muted small" style="margin-top:16px">klik / tekan <span class="kbd">Spasi</span> untuk membalik</div></div>
+        <div class="fc-face fc-back"><div class="fc-read jp" id="fc-read"></div><div class="fc-mean" id="fc-mean"></div><div class="fc-ex jp" id="fc-ex"></div></div>
       </div>
     </div>
-  </section>
+    <div class="row">
+      <button class="btn ghost" id="fc-prev">←</button>
+      <button class="btn ghost" id="fc-say">🔊</button>
+      <button class="btn ghost" id="fc-shuffle">🔀 Acak</button>
+      <button class="btn ghost" id="fc-again">😕 Belum tahu</button>
+      <button class="btn green" id="fc-know">✓ Sudah tahu</button>
+      <button class="btn ghost" id="fc-next">→</button>
+    </div>
+    <div class="muted small">Keyboard: <span class="kbd">←</span> <span class="kbd">→</span> pindah · <span class="kbd">Spasi</span> balik · <span class="kbd">K</span> sudah tahu · <span class="kbd">J</span> belum tahu</div>
+  </div>
+</section>
 
-  <section id="quiz">
-    <div id="q-box"></div>
-  </section>
+<!-- QUIZ -->
+<section id="quiz">
+  <h2>🎯 Kuis</h2>
+  <div id="q-box"></div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings">
+  <h2>⚙️ Pengaturan</h2>
+  <div class="grid g2">
+    <div class="card setup">
+      <h3>Tampilan & belajar</h3>
+      <label>Tema</label>
+      <div class="chips" id="set-theme">
+        <button class="chip" data-v="auto">Otomatis</button>
+        <button class="chip" data-v="light">Terang</button>
+        <button class="chip" data-v="dark">Gelap</button>
+      </div>
+      <label>Target harian (aktivitas)</label>
+      <div class="chips" id="set-goal">
+        <button class="chip" data-v="10">10</button>
+        <button class="chip" data-v="20">20</button>
+        <button class="chip" data-v="40">40</button>
+        <button class="chip" data-v="60">60</button>
+      </div>
+      <label>Kecepatan suara</label>
+      <div class="chips" id="set-rate">
+        <button class="chip" data-v="0.7">Lambat</button>
+        <button class="chip" data-v="0.9">Normal</button>
+        <button class="chip" data-v="1.1">Cepat</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Data progres</h3>
+      <p class="muted small">Progres disimpan di browser ini. Ekspor untuk backup atau pindah perangkat.</p>
+      <div class="row" style="justify-content:flex-start">
+        <button class="btn ghost" id="exp">⬇️ Ekspor</button>
+        <label class="btn ghost" style="display:inline-block">⬆️ Impor<input type="file" id="imp" accept="application/json" hidden></label>
+        <button class="btn ghost" id="reset" style="color:var(--red)">🗑️ Reset</button>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer>Dibuat oleh <a href="https://www.tiktok.com/@myangyang12" target="_blank" rel="noopener">@myangyang12</a> · がんばって！</footer>
+<footer>
+  Dibuat oleh <a href="https://www.tiktok.com/@myangyang12" target="_blank" rel="noopener">@myangyang12</a> · Semangat belajar! がんばって！ 💪
+</footer>
+<div class="toast" id="toast"></div>
 
 <script>
+/* ================= DATA ================= */
 const GRAMMAR = [
-  {p:"〜をもって", m:"dengan / per (batas waktu, cara resmi)", e:"本日をもって営業を終了いたします。", t:"Per hari ini kami mengakhiri operasional."},
-  {p:"〜をよそに", m:"tanpa memedulikan, mengabaikan", e:"親の心配をよそに、彼は一人で海外へ旅立った。", t:"Tanpa memedulikan kekhawatiran orang tua, dia berangkat ke luar negeri sendirian."},
-  {p:"〜ともなると", m:"kalau sudah (mencapai tingkat/posisi) …", e:"大学生ともなると、自分のことは自分で決めるべきだ。", t:"Kalau sudah jadi mahasiswa, harus memutuskan urusan sendiri."},
-  {p:"〜といえども", m:"meskipun / walaupun (sekalipun)", e:"子供といえども、ルールは守らなければならない。", t:"Meskipun anak-anak, aturan tetap harus ditaati."},
-  {p:"〜ずにはおかない", m:"pasti akan (membuat) …", e:"彼の演説は聴衆を感動させずにはおかない。", t:"Pidatonya pasti akan membuat pendengar terharu."},
-  {p:"〜を禁じ得ない", m:"tidak bisa menahan (perasaan)", e:"被害者の話を聞いて、同情を禁じ得なかった。", t:"Mendengar cerita korban, saya tidak bisa menahan rasa iba."},
-  {p:"〜んばかりに", m:"seakan-akan hampir …", e:"彼女は泣かんばかりに頼んできた。", t:"Dia memohon seakan-akan hampir menangis."},
-  {p:"〜が早いか", m:"begitu … langsung", e:"ベルが鳴るが早いか、生徒たちは教室を飛び出した。", t:"Begitu bel berbunyi, murid-murid langsung berlari keluar kelas."},
-  {p:"〜や否や", m:"begitu … seketika", e:"家に帰るや否や、彼は寝てしまった。", t:"Begitu pulang ke rumah, dia langsung tertidur."},
-  {p:"〜なり", m:"begitu … langsung (tindakan tak terduga)", e:"彼は私の顔を見るなり泣き出した。", t:"Begitu melihat wajah saya, dia langsung menangis."},
-  {p:"〜までもない", m:"tidak perlu sampai …", e:"そんな簡単なことは言うまでもない。", t:"Hal semudah itu tidak perlu dikatakan lagi."},
-  {p:"〜にかたくない", m:"tidak sulit untuk (dibayangkan/dipahami)", e:"彼の苦労は想像にかたくない。", t:"Tidak sulit membayangkan kesulitannya."},
-  {p:"〜を皮切りに", m:"dimulai dari …", e:"東京公演を皮切りに、全国ツアーが始まる。", t:"Dimulai dari konser Tokyo, tur nasional akan dimulai."},
-  {p:"〜ならでは", m:"khas, hanya bisa dari …", e:"これは京都ならではの味だ。", t:"Ini rasa khas Kyoto."},
-  {p:"〜とあって", m:"karena (situasi khusus)", e:"連休とあって、観光地はどこも混雑していた。", t:"Karena libur panjang, tempat wisata di mana-mana penuh."},
-  {p:"〜べく", m:"untuk / demi (tujuan)", e:"試験に合格すべく、毎日勉強している。", t:"Saya belajar setiap hari untuk lulus ujian."},
-  {p:"〜まじき", m:"tidak pantas / tidak boleh dilakukan (oleh …)", e:"それは教師にあるまじき行為だ。", t:"Itu perbuatan yang tidak pantas bagi seorang guru."},
-  {p:"〜きらいがある", m:"punya kecenderungan (buruk)", e:"彼は物事を大げさに言うきらいがある。", t:"Dia cenderung membesar-besarkan sesuatu."},
-  {p:"〜てやまない", m:"sangat / tak henti-hentinya (berharap dll.)", e:"皆様のご健康を願ってやみません。", t:"Saya sangat mendoakan kesehatan Anda semua."},
-  {p:"〜にあって", m:"dalam (situasi/kondisi) …", e:"非常時にあって、冷静な判断が求められる。", t:"Dalam keadaan darurat, dibutuhkan keputusan yang tenang."},
-  {p:"〜をおいて", m:"selain … (tidak ada)", e:"この仕事を任せられるのは彼をおいてほかにいない。", t:"Selain dia, tidak ada orang yang bisa dipercaya untuk pekerjaan ini."},
-  {p:"〜であれ", m:"apa pun / baik … maupun", e:"理由はどうであれ、遅刻は許されない。", t:"Apa pun alasannya, terlambat tidak dibenarkan."},
-  {p:"〜ものを", m:"padahal (seharusnya) … (menyesal)", e:"早く言えばいいものを、どうして黙っていたの？", t:"Padahal bilang saja dari awal, kenapa diam saja?"},
-  {p:"〜に即して", m:"sesuai dengan / berdasarkan (fakta, aturan)", e:"事実に即して報告してください。", t:"Tolong laporkan sesuai dengan fakta."},
-  {p:"〜を余儀なくされる", m:"terpaksa …", e:"台風のため、試合は中止を余儀なくされた。", t:"Karena topan, pertandingan terpaksa dibatalkan."},
-  {p:"〜極まりない", m:"sangat sekali (negatif)", e:"彼の態度は失礼極まりない。", t:"Sikapnya sangat tidak sopan."},
-  {p:"〜たりとも", m:"walau hanya … (pun tidak)", e:"一円たりとも無駄にはできない。", t:"Walau satu yen pun tidak boleh dibuang percuma."},
-  {p:"〜とばかりに", m:"seolah-olah berkata …", e:"彼は今だとばかりに反論を始めた。", t:"Seolah berkata 'sekarang saatnya', dia mulai membantah."},
-  {p:"〜をものともせず", m:"tanpa gentar terhadap …", e:"彼は怪我をものともせず、最後まで走り抜いた。", t:"Tanpa gentar pada cederanya, dia berlari sampai akhir."},
-  {p:"〜に至っては", m:"bahkan (kasus yang paling ekstrem)", e:"兄も遅刻したが、弟に至っては来なかった。", t:"Kakak terlambat, bahkan adiknya tidak datang sama sekali."}
+ {p:"〜をもって",k:"をもって",m:"per / dengan (batas waktu, cara resmi)",e:"本日をもって営業を終了いたします。",t:"Per hari ini kami mengakhiri operasional."},
+ {p:"〜をよそに",k:"をよそに",m:"tanpa memedulikan, mengabaikan",e:"親の心配をよそに、彼は一人で海外へ旅立った。",t:"Tanpa memedulikan kekhawatiran orang tua, dia berangkat ke luar negeri sendirian."},
+ {p:"〜ともなると",k:"ともなると",m:"kalau sudah (mencapai tingkat/posisi) …",e:"大学生ともなると、自分のことは自分で決めるべきだ。",t:"Kalau sudah jadi mahasiswa, urusan sendiri harus diputuskan sendiri."},
+ {p:"〜といえども",k:"といえども",m:"meskipun / sekalipun",e:"子供といえども、ルールは守らなければならない。",t:"Meskipun anak-anak, aturan tetap harus ditaati."},
+ {p:"〜ずにはおかない",k:"ずにはおかない",m:"pasti akan (membuat) …",e:"彼の演説は聴衆を感動させずにはおかない。",t:"Pidatonya pasti akan membuat pendengar terharu."},
+ {p:"〜を禁じ得ない",k:"を禁じ得ない",m:"tidak bisa menahan (perasaan)",e:"被害者の話を聞くと、同情を禁じ得ない。",t:"Mendengar cerita korban, saya tak bisa menahan rasa iba."},
+ {p:"〜んばかりに",k:"んばかりに",m:"seakan-akan hampir …",e:"彼女は泣かんばかりに頼んできた。",t:"Dia memohon seakan-akan hampir menangis."},
+ {p:"〜が早いか",k:"が早いか",m:"begitu … langsung",e:"ベルが鳴るが早いか、生徒たちは教室を飛び出した。",t:"Begitu bel berbunyi, murid-murid langsung berlari keluar kelas."},
+ {p:"〜や否や",k:"や否や",m:"begitu … seketika",e:"家に帰るや否や、彼は寝てしまった。",t:"Begitu pulang ke rumah, dia langsung tertidur."},
+ {p:"〜なり",k:"なり",m:"begitu … langsung (tindakan tak terduga)",e:"彼は私の顔を見るなり泣き出した。",t:"Begitu melihat wajah saya, dia langsung menangis."},
+ {p:"〜までもない",k:"までもない",m:"tidak perlu sampai …",e:"そんな簡単なことは言うまでもない。",t:"Hal semudah itu tidak perlu dikatakan lagi."},
+ {p:"〜にかたくない",k:"にかたくない",m:"tidak sulit untuk (dibayangkan/dipahami)",e:"彼の苦労は想像にかたくない。",t:"Tidak sulit membayangkan kesulitannya."},
+ {p:"〜を皮切りに",k:"を皮切りに",m:"dimulai dari …",e:"東京公演を皮切りに、全国ツアーが始まる。",t:"Dimulai dari konser Tokyo, tur nasional akan berlangsung."},
+ {p:"〜ならでは",k:"ならでは",m:"khas, hanya bisa dari …",e:"これは京都ならではの味だ。",t:"Ini rasa khas Kyoto."},
+ {p:"〜とあって",k:"とあって",m:"karena (situasi khusus)",e:"連休とあって、観光地はどこも混雑していた。",t:"Karena libur panjang, tempat wisata di mana-mana penuh."},
+ {p:"〜べく",k:"べく",m:"untuk / demi (tujuan)",e:"試験に合格すべく、毎日勉強している。",t:"Saya belajar setiap hari demi lulus ujian."},
+ {p:"〜まじき",k:"まじき",m:"tidak pantas dilakukan (oleh …)",e:"それは教師にあるまじき行為だ。",t:"Itu perbuatan yang tidak pantas bagi seorang guru."},
+ {p:"〜きらいがある",k:"きらいがある",m:"punya kecenderungan (buruk)",e:"彼は物事を大げさに言うきらいがある。",t:"Dia cenderung membesar-besarkan sesuatu."},
+ {p:"〜てやまない",k:"てやまない",m:"sangat / tak henti-hentinya (berharap dll.)",e:"皆さんの幸せを願ってやまない。",t:"Saya tak henti-hentinya mendoakan kebahagiaan kalian."},
+ {p:"〜にあって",k:"にあって",m:"dalam (situasi/kondisi) …",e:"非常時にあって、冷静な判断が求められる。",t:"Dalam keadaan darurat, dibutuhkan keputusan yang tenang."},
+ {p:"〜をおいて",k:"をおいて",m:"selain … (tidak ada)",e:"この仕事を任せられるのは彼をおいてほかにいない。",t:"Selain dia, tidak ada yang bisa dipercaya untuk pekerjaan ini."},
+ {p:"〜であれ",k:"であれ",m:"apa pun / baik … maupun",e:"理由はどうであれ、遅刻は許されない。",t:"Apa pun alasannya, terlambat tidak dibenarkan."},
+ {p:"〜ものを",k:"ものを",m:"padahal (seharusnya) … (menyesal)",e:"早く言えばいいものを、どうして黙っていたの？",t:"Padahal bilang saja dari awal, kenapa diam saja?"},
+ {p:"〜に即して",k:"に即して",m:"sesuai dengan (fakta, aturan)",e:"事実に即して報告してください。",t:"Tolong laporkan sesuai dengan fakta."},
+ {p:"〜を余儀なくされる",k:"を余儀なくされ",m:"terpaksa …",e:"台風のため、試合は中止を余儀なくされた。",t:"Karena topan, pertandingan terpaksa dibatalkan."},
+ {p:"〜極まりない",k:"極まりない",m:"sangat sekali (biasanya negatif)",e:"彼の態度は失礼極まりない。",t:"Sikapnya sangat tidak sopan."},
+ {p:"〜たりとも",k:"たりとも",m:"walau hanya … pun (tidak)",e:"一円たりとも無駄にはできない。",t:"Satu yen pun tidak boleh dibuang percuma."},
+ {p:"〜とばかりに",k:"とばかりに",m:"seolah-olah berkata …",e:"彼は今だとばかりに反論を始めた。",t:"Seolah berkata 'sekarang saatnya', dia mulai membantah."},
+ {p:"〜をものともせず",k:"をものともせず",m:"tanpa gentar terhadap …",e:"彼は怪我をものともせず、最後まで走り抜いた。",t:"Tanpa gentar pada cederanya, dia berlari sampai akhir."},
+ {p:"〜に至っては",k:"に至っては",m:"bahkan (kasus paling ekstrem)",e:"兄も遅刻したが、弟に至っては来なかった。",t:"Kakak terlambat, bahkan adiknya tidak datang sama sekali."},
+ {p:"〜とあれば",k:"とあれば",m:"kalau memang (demi) …",e:"子供のためとあれば、どんなことでもする。",t:"Kalau memang demi anak, apa pun akan saya lakukan."},
+ {p:"〜ならまだしも",k:"ならまだしも",m:"kalau … masih bisa dimaklumi, tapi …",e:"子供ならまだしも、大人がそんなことをするなんて。",t:"Kalau anak kecil masih wajar, tapi orang dewasa melakukan itu…"},
+ {p:"〜はおろか",k:"はおろか",m:"jangankan …",e:"彼は漢字はおろか、ひらがなも読めない。",t:"Jangankan kanji, hiragana pun dia tidak bisa baca."},
+ {p:"〜もさることながら",k:"もさることながら",m:"tidak hanya … tetapi juga",e:"この店は味もさることながら、雰囲気も素晴らしい。",t:"Restoran ini tidak hanya enak, suasananya juga luar biasa."},
+ {p:"〜いかんによらず",k:"いかんによらず",m:"terlepas dari / bagaimanapun …",e:"理由のいかんによらず、遅刻は認めない。",t:"Apa pun alasannya, keterlambatan tidak diterima."},
+ {p:"〜を限りに",k:"を限りに",m:"mulai … (sebagai yang terakhir)",e:"今日を限りにタバコをやめる。",t:"Hari ini terakhir, saya berhenti merokok."},
+ {p:"〜に足る",k:"に足る",m:"layak / pantas untuk …",e:"彼は信頼に足る人物だ。",t:"Dia orang yang layak dipercaya."},
+ {p:"〜に堪えない",k:"に堪えない",m:"tidak tahan (untuk dilihat/didengar)",e:"その番組は見るに堪えない内容だった。",t:"Acara itu isinya tidak layak ditonton."},
+ {p:"〜ではあるまいし",k:"ではあるまいし",m:"toh bukan …, jadi …",e:"子供ではあるまいし、自分で考えなさい。",t:"Kamu kan bukan anak kecil, pikirkan sendiri."},
+ {p:"〜とはいえ",k:"とはいえ",m:"meskipun begitu / walaupun",e:"春とはいえ、まだ寒い日が続く。",t:"Walaupun sudah musim semi, hari dingin masih berlanjut."},
+ {p:"〜かたがた",k:"かたがた",m:"sekaligus (bahasa formal)",e:"お礼かたがた、ご挨拶に伺いました。",t:"Saya datang untuk menyapa sekaligus berterima kasih."},
+ {p:"〜がてら",k:"がてら",m:"sambil (sekalian)",e:"散歩がてら、パンを買いに行った。",t:"Sambil jalan-jalan, saya pergi beli roti."},
+ {p:"〜ずくめ",k:"ずくめ",m:"serba / penuh dengan …",e:"今年はいいことずくめの一年だった。",t:"Tahun ini penuh dengan hal baik."},
+ {p:"〜めく",k:"めいて",m:"mulai terasa seperti …",e:"日差しがだんだん春めいてきた。",t:"Sinar matahari mulai terasa seperti musim semi."},
+ {p:"〜にひきかえ",k:"にひきかえ",m:"berbeda dengan / sebaliknya",e:"兄にひきかえ、弟はよく勉強する。",t:"Berbeda dengan kakaknya, si adik rajin belajar."},
+ {p:"〜と相まって",k:"と相まって",m:"berpadu dengan …",e:"好天と相まって、会場は大勢の人でにぎわった。",t:"Berpadu dengan cuaca cerah, lokasi acara ramai dikunjungi."},
+ {p:"〜にもまして",k:"にもまして",m:"lebih dari (sebelumnya)",e:"彼女は以前にもまして美しくなった。",t:"Dia jadi lebih cantik dari sebelumnya."},
+ {p:"〜始末だ",k:"始末だ",m:"akhirnya sampai (hasil buruk)",e:"遊んでばかりいて、ついには退学する始末だ。",t:"Main terus, akhirnya sampai dikeluarkan dari sekolah."},
+ {p:"〜ないまでも",k:"ないまでも",m:"walau tidak sampai …",e:"毎日とは言わないまでも、週に一度は運動したい。",t:"Walau tidak setiap hari, setidaknya seminggu sekali ingin olahraga."},
+ {p:"〜てからというもの",k:"てからというもの",m:"sejak … (terjadi perubahan)",e:"日本に来てからというもの、毎日が楽しい。",t:"Sejak datang ke Jepang, setiap hari terasa menyenangkan."}
 ];
 
 const VOCAB = [
-  {w:"曖昧",r:"あいまい",m:"samar, ambigu",e:"曖昧な返事をする"},
-  {w:"斡旋",r:"あっせん",m:"perantaraan, penyaluran (kerja)",e:"仕事を斡旋する"},
-  {w:"安堵",r:"あんど",m:"lega",e:"無事と聞いて安堵した"},
-  {w:"遺憾",r:"いかん",m:"menyesalkan, disayangkan",e:"遺憾の意を表す"},
-  {w:"意気込み",r:"いきごみ",m:"semangat, tekad",e:"試合への意気込みを語る"},
-  {w:"一環",r:"いっかん",m:"bagian dari (rangkaian)",e:"研修の一環として"},
-  {w:"憤り",r:"いきどおり",m:"kemarahan, kegeraman",e:"不正に憤りを感じる"},
-  {w:"円滑",r:"えんかつ",m:"lancar, mulus",e:"会議を円滑に進める"},
-  {w:"懸念",r:"けねん",m:"kekhawatiran",e:"景気の悪化が懸念される"},
-  {w:"顕著",r:"けんちょ",m:"mencolok, nyata",e:"効果が顕著に表れる"},
-  {w:"貢献",r:"こうけん",m:"kontribusi",e:"社会に貢献する"},
-  {w:"根拠",r:"こんきょ",m:"dasar, alasan (bukti)",e:"根拠のない噂"},
-  {w:"是正",r:"ぜせい",m:"koreksi, perbaikan",e:"格差を是正する"},
-  {w:"措置",r:"そち",m:"tindakan, langkah",e:"適切な措置をとる"},
-  {w:"妥協",r:"だきょう",m:"kompromi",e:"妥協を許さない"},
-  {w:"抜本的",r:"ばっぽんてき",m:"mendasar, radikal",e:"抜本的な改革"},
-  {w:"踏まえる",r:"ふまえる",m:"berdasarkan, mempertimbangkan",e:"現状を踏まえて判断する"},
-  {w:"覆す",r:"くつがえす",m:"membalikkan, menggulingkan",e:"判決を覆す"},
-  {w:"携わる",r:"たずさわる",m:"terlibat dalam (pekerjaan)",e:"教育に携わる"},
-  {w:"培う",r:"つちかう",m:"memupuk, membina",e:"経験を通して培った力"},
-  {w:"賄う",r:"まかなう",m:"menutupi (biaya), mencukupi",e:"生活費をバイトで賄う"},
-  {w:"免れる",r:"まぬがれる",m:"terhindar dari, lolos dari",e:"責任を免れる"},
-  {w:"目論む",r:"もくろむ",m:"merencanakan (diam-diam)",e:"一攫千金を目論む"},
-  {w:"漠然",r:"ばくぜん",m:"samar-samar, tidak jelas",e:"漠然とした不安"},
-  {w:"煩わしい",r:"わずらわしい",m:"merepotkan, menjengkelkan",e:"煩わしい手続き"},
-  {w:"潔い",r:"いさぎよい",m:"ksatria, berbesar hati (mengakui)",e:"潔く負けを認める"},
-  {w:"著しい",r:"いちじるしい",m:"mencolok, luar biasa",e:"著しい成長"},
-  {w:"紛れもない",r:"まぎれもない",m:"tidak diragukan lagi",e:"紛れもない事実"},
-  {w:"頑な",r:"かたくな",m:"keras kepala, kukuh",e:"頑なに拒む"},
-  {w:"赴く",r:"おもむく",m:"pergi menuju, bertugas ke",e:"現地に赴く"},
-  {w:"阻む",r:"はばむ",m:"menghalangi",e:"行く手を阻む"},
-  {w:"促す",r:"うながす",m:"mendorong, mendesak",e:"注意を促す"},
-  {w:"滞る",r:"とどこおる",m:"tertunda, macet (pembayaran dll.)",e:"支払いが滞る"},
-  {w:"把握",r:"はあく",m:"memahami, menguasai (situasi)",e:"状況を把握する"},
-  {w:"発足",r:"ほっそく",m:"pendirian, peluncuran (organisasi)",e:"新組織が発足する"},
-  {w:"一律",r:"いちりつ",m:"seragam, merata",e:"一律に値上げする"},
-  {w:"概ね",r:"おおむね",m:"pada umumnya, kurang lebih",e:"概ね良好だ"},
-  {w:"甚だしい",r:"はなはだしい",m:"sangat, keterlaluan",e:"誤解も甚だしい"},
-  {w:"妥当",r:"だとう",m:"tepat, wajar",e:"妥当な判断"},
-  {w:"逸脱",r:"いつだつ",m:"penyimpangan",e:"規則から逸脱する"}
+ {w:"曖昧",r:"あいまい",m:"samar, ambigu",e:"曖昧な返事をする"},
+ {w:"斡旋",r:"あっせん",m:"perantaraan, penyaluran (kerja)",e:"仕事を斡旋する"},
+ {w:"安堵",r:"あんど",m:"lega",e:"無事と聞いて安堵した"},
+ {w:"遺憾",r:"いかん",m:"menyesalkan, disayangkan",e:"遺憾の意を表す"},
+ {w:"意気込み",r:"いきごみ",m:"semangat, tekad",e:"試合への意気込みを語る"},
+ {w:"一環",r:"いっかん",m:"bagian dari (rangkaian)",e:"研修の一環として"},
+ {w:"憤り",r:"いきどおり",m:"kemarahan, kegeraman",e:"不正に憤りを感じる"},
+ {w:"円滑",r:"えんかつ",m:"lancar, mulus",e:"会議を円滑に進める"},
+ {w:"懸念",r:"けねん",m:"kekhawatiran",e:"景気の悪化が懸念される"},
+ {w:"顕著",r:"けんちょ",m:"mencolok, nyata",e:"効果が顕著に表れる"},
+ {w:"貢献",r:"こうけん",m:"kontribusi",e:"社会に貢献する"},
+ {w:"根拠",r:"こんきょ",m:"dasar, alasan (bukti)",e:"根拠のない噂"},
+ {w:"是正",r:"ぜせい",m:"koreksi, perbaikan",e:"格差を是正する"},
+ {w:"措置",r:"そち",m:"tindakan, langkah",e:"適切な措置をとる"},
+ {w:"妥協",r:"だきょう",m:"kompromi",e:"妥協を許さない"},
+ {w:"抜本的",r:"ばっぽんてき",m:"mendasar, radikal",e:"抜本的な改革"},
+ {w:"踏まえる",r:"ふまえる",m:"berdasarkan, mempertimbangkan",e:"現状を踏まえて判断する"},
+ {w:"覆す",r:"くつがえす",m:"membalikkan, menggulingkan",e:"判決を覆す"},
+ {w:"携わる",r:"たずさわる",m:"terlibat dalam (pekerjaan)",e:"教育に携わる"},
+ {w:"培う",r:"つちかう",m:"memupuk, membina",e:"経験を通して培った力"},
+ {w:"賄う",r:"まかなう",m:"menutupi (biaya), mencukupi",e:"生活費をバイトで賄う"},
+ {w:"免れる",r:"まぬがれる",m:"terhindar dari, lolos dari",e:"責任を免れる"},
+ {w:"目論む",r:"もくろむ",m:"merencanakan (diam-diam)",e:"一攫千金を目論む"},
+ {w:"漠然",r:"ばくぜん",m:"samar-samar, tidak jelas",e:"漠然とした不安"},
+ {w:"煩わしい",r:"わずらわしい",m:"merepotkan, menjengkelkan",e:"煩わしい手続き"},
+ {w:"潔い",r:"いさぎよい",m:"ksatria, berbesar hati",e:"潔く負けを認める"},
+ {w:"著しい",r:"いちじるしい",m:"mencolok, luar biasa",e:"著しい成長"},
+ {w:"紛れもない",r:"まぎれもない",m:"tidak diragukan lagi",e:"紛れもない事実"},
+ {w:"頑な",r:"かたくな",m:"keras kepala, kukuh",e:"頑なに拒む"},
+ {w:"赴く",r:"おもむく",m:"pergi menuju, bertugas ke",e:"現地に赴く"},
+ {w:"阻む",r:"はばむ",m:"menghalangi",e:"行く手を阻む"},
+ {w:"促す",r:"うながす",m:"mendorong, mendesak",e:"注意を促す"},
+ {w:"滞る",r:"とどこおる",m:"tertunda, macet",e:"支払いが滞る"},
+ {w:"把握",r:"はあく",m:"memahami, menguasai (situasi)",e:"状況を把握する"},
+ {w:"発足",r:"ほっそく",m:"pendirian, peluncuran (organisasi)",e:"新組織が発足する"},
+ {w:"一律",r:"いちりつ",m:"seragam, merata",e:"一律に値上げする"},
+ {w:"概ね",r:"おおむね",m:"pada umumnya, kurang lebih",e:"概ね良好だ"},
+ {w:"甚だしい",r:"はなはだしい",m:"sangat, keterlaluan",e:"誤解も甚だしい"},
+ {w:"妥当",r:"だとう",m:"tepat, wajar",e:"妥当な判断"},
+ {w:"逸脱",r:"いつだつ",m:"penyimpangan",e:"規則から逸脱する"},
+ {w:"緩和",r:"かんわ",m:"pelonggaran, peredaan",e:"規制を緩和する"},
+ {w:"拮抗",r:"きっこう",m:"bersaing seimbang",e:"実力が拮抗する"},
+ {w:"規範",r:"きはん",m:"norma, standar",e:"社会の規範に従う"},
+ {w:"享受",r:"きょうじゅ",m:"menikmati (hak, manfaat)",e:"恩恵を享受する"},
+ {w:"屈指",r:"くっし",m:"terkemuka, papan atas",e:"世界屈指の技術"},
+ {w:"経緯",r:"けいい",m:"kronologi, latar belakang",e:"事件の経緯を説明する"},
+ {w:"健在",r:"けんざい",m:"masih sehat / masih aktif",e:"祖父は今も健在だ"},
+ {w:"誇張",r:"こちょう",m:"melebih-lebihkan",e:"事実を誇張する"},
+ {w:"根底",r:"こんてい",m:"dasar, akar",e:"考えを根底から覆す"},
+ {w:"錯覚",r:"さっかく",m:"ilusi, salah persepsi",e:"目の錯覚"},
+ {w:"示唆",r:"しさ",m:"isyarat, saran tersirat",e:"示唆に富む話"},
+ {w:"執着",r:"しゅうちゃく",m:"keterikatan, obsesi",e:"お金に執着する"},
+ {w:"遂行",r:"すいこう",m:"pelaksanaan (tugas)",e:"任務を遂行する"},
+ {w:"推移",r:"すいい",m:"perubahan, perkembangan",e:"人口の推移"},
+ {w:"折衷",r:"せっちゅう",m:"perpaduan, kompromi",e:"和洋折衷の料理"},
+ {w:"打開",r:"だかい",m:"mencari jalan keluar",e:"局面を打開する"},
+ {w:"秩序",r:"ちつじょ",m:"ketertiban",e:"社会の秩序を守る"},
+ {w:"抵触",r:"ていしょく",m:"melanggar (aturan)",e:"法律に抵触する"},
+ {w:"統括",r:"とうかつ",m:"membawahi, mengawasi",e:"部門を統括する"},
+ {w:"内訳",r:"うちわけ",m:"rincian",e:"費用の内訳"},
+ {w:"捏造",r:"ねつぞう",m:"rekayasa, pemalsuan",e:"データを捏造する"},
+ {w:"破綻",r:"はたん",m:"kebangkrutan, kegagalan",e:"経営が破綻する"},
+ {w:"繁栄",r:"はんえい",m:"kemakmuran",e:"国の繁栄"},
+ {w:"頻繁",r:"ひんぱん",m:"sering",e:"頻繁に連絡を取る"},
+ {w:"赴任",r:"ふにん",m:"pindah tugas (ke tempat baru)",e:"海外に赴任する"},
+ {w:"弊害",r:"へいがい",m:"dampak buruk",e:"制度の弊害"},
+ {w:"翻弄",r:"ほんろう",m:"dipermainkan (nasib dll.)",e:"運命に翻弄される"},
+ {w:"摩擦",r:"まさつ",m:"gesekan, konflik",e:"貿易摩擦"},
+ {w:"模索",r:"もさく",m:"meraba-raba mencari cara",e:"解決策を模索する"},
+ {w:"由緒",r:"ゆいしょ",m:"sejarah (yang bergengsi)",e:"由緒ある寺"},
+ {w:"融通",r:"ゆうずう",m:"fleksibilitas",e:"融通が利かない"},
+ {w:"擁護",r:"ようご",m:"membela, melindungi",e:"人権を擁護する"},
+ {w:"抑制",r:"よくせい",m:"menekan, mengendalikan",e:"物価の上昇を抑制する"},
+ {w:"濫用",r:"らんよう",m:"penyalahgunaan",e:"職権を濫用する"},
+ {w:"和やか",r:"なごやか",m:"damai, akrab",e:"和やかな雰囲気"},
+ {w:"華々しい",r:"はなばなしい",m:"gemilang",e:"華々しいデビュー"},
+ {w:"目覚ましい",r:"めざましい",m:"menakjubkan",e:"目覚ましい進歩"},
+ {w:"侮る",r:"あなどる",m:"meremehkan",e:"相手を侮る"},
+ {w:"嘆く",r:"なげく",m:"meratapi, mengeluh",e:"不運を嘆く"},
+ {w:"退ける",r:"しりぞける",m:"menolak, menyingkirkan",e:"提案を退ける"}
 ];
 
-const store = {
-  get(k,d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d }catch(e){ return d } },
-  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch(e){} }
-};
-let doneG = new Set(store.get("n1_doneG", []));
-let doneV = new Set(store.get("n1_doneV", []));
-const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KANJI = [
+ {k:"鑑",on:"カン",kun:"かんが(みる)",m:"cermin, menilai",x:"鑑賞（かんしょう）apresiasi"},
+ {k:"謙",on:"ケン",kun:"—",m:"rendah hati",x:"謙虚（けんきょ）rendah hati"},
+ {k:"粛",on:"シュク",kun:"—",m:"khidmat, tertib",x:"自粛（じしゅく）menahan diri"},
+ {k:"拙",on:"セツ",kun:"つたな(い)",m:"kikuk, buruk",x:"稚拙（ちせつ）kekanak-kanakan"},
+ {k:"遜",on:"ソン",kun:"—",m:"merendah",x:"謙遜（けんそん）merendah"},
+ {k:"逸",on:"イツ",kun:"そ(れる)",m:"menyimpang, unggul",x:"逸材（いつざい）talenta hebat"},
+ {k:"偏",on:"ヘン",kun:"かたよ(る)",m:"berat sebelah",x:"偏見（へんけん）prasangka"},
+ {k:"譲",on:"ジョウ",kun:"ゆず(る)",m:"menyerahkan, mengalah",x:"譲歩（じょうほ）konsesi"},
+ {k:"潤",on:"ジュン",kun:"うるお(う)",m:"lembap, makmur",x:"利潤（りじゅん）laba"},
+ {k:"擁",on:"ヨウ",kun:"—",m:"merangkul, melindungi",x:"擁護（ようご）membela"},
+ {k:"殊",on:"シュ",kun:"こと",m:"khusus",x:"特殊（とくしゅ）khusus"},
+ {k:"措",on:"ソ",kun:"—",m:"menempatkan",x:"措置（そち）tindakan"},
+ {k:"頻",on:"ヒン",kun:"—",m:"sering",x:"頻度（ひんど）frekuensi"},
+ {k:"稼",on:"カ",kun:"かせ(ぐ)",m:"mencari nafkah",x:"稼働（かどう）beroperasi"},
+ {k:"該",on:"ガイ",kun:"—",m:"yang bersangkutan",x:"該当（がいとう）sesuai, berlaku"},
+ {k:"拘",on:"コウ",kun:"こだわ(る)",m:"terikat, menahan",x:"拘束（こうそく）penahanan"},
+ {k:"懐",on:"カイ",kun:"ふところ・なつ(かしい)",m:"rindu, dada",x:"懐疑（かいぎ）skeptis"},
+ {k:"慎",on:"シン",kun:"つつし(む)",m:"hati-hati",x:"慎重（しんちょう）berhati-hati"},
+ {k:"衰",on:"スイ",kun:"おとろ(える)",m:"melemah",x:"衰退（すいたい）kemunduran"},
+ {k:"遂",on:"スイ",kun:"と(げる)",m:"mencapai, menyelesaikan",x:"遂行（すいこう）pelaksanaan"},
+ {k:"搾",on:"サク",kun:"しぼ(る)",m:"memeras",x:"搾取（さくしゅ）eksploitasi"},
+ {k:"唆",on:"サ",kun:"そそのか(す)",m:"menghasut",x:"示唆（しさ）isyarat"},
+ {k:"弊",on:"ヘイ",kun:"—",m:"buruk, usang; (merendah)",x:"弊社（へいしゃ）perusahaan kami"},
+ {k:"赴",on:"フ",kun:"おもむ(く)",m:"pergi menuju",x:"赴任（ふにん）pindah tugas"},
+ {k:"憂",on:"ユウ",kun:"うれ(える)",m:"cemas, sedih",x:"憂鬱（ゆううつ）murung"},
+ {k:"覆",on:"フク",kun:"おお(う)・くつがえ(す)",m:"menutupi, membalikkan",x:"転覆（てんぷく）terbalik"},
+ {k:"緩",on:"カン",kun:"ゆる(い)",m:"longgar, lambat",x:"緩和（かんわ）pelonggaran"},
+ {k:"疎",on:"ソ",kun:"うと(い)",m:"jarang, renggang",x:"過疎（かそ）depopulasi"},
+ {k:"侮",on:"ブ",kun:"あなど(る)",m:"meremehkan",x:"侮辱（ぶじょく）penghinaan"},
+ {k:"隔",on:"カク",kun:"へだ(てる)",m:"memisahkan, jarak",x:"隔離（かくり）isolasi"}
+];
 
-function updateStats(){
-  document.getElementById("st-g").textContent = `${doneG.size} / ${GRAMMAR.length}`;
-  document.getElementById("st-v").textContent = `${doneV.size} / ${VOCAB.length}`;
-  const q = store.get("n1_lastQuiz", null);
-  document.getElementById("st-q").textContent = q ? `${q} / 10` : "–";
+/* ================= STATE ================= */
+const KEY = "n1dojo_v2";
+const today = () => new Date().toLocaleDateString("sv"); // YYYY-MM-DD lokal
+const defState = () => ({done:{g:[],v:[],k:[]},fav:[],miss:{},days:{},quiz:[],best:null,set:{theme:"auto",goal:20,rate:0.9}});
+let S;
+try { S = Object.assign(defState(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e){ S = defState(); }
+// migrate from v1
+try{
+  const g1 = JSON.parse(localStorage.getItem("n1_doneG")||"[]"), v1 = JSON.parse(localStorage.getItem("n1_doneV")||"[]");
+  if ((g1.length||v1.length) && !S._mig){ S.done.g = [...new Set([...S.done.g,...g1])]; S.done.v = [...new Set([...S.done.v,...v1])]; S._mig = 1; }
+}catch(e){}
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const isDone = (t,id) => S.done[t].includes(id);
+const isFav = (t,id) => S.fav.includes(t+":"+id);
+function toggleDone(t,id){ const a=S.done[t]; const i=a.indexOf(id); if(i<0){a.push(id); activity(); toast("✓ Ditandai sudah hafal");} else a.splice(i,1); save(); refreshAll(); }
+function toggleFav(t,id){ const k=t+":"+id, i=S.fav.indexOf(k); i<0?S.fav.push(k):S.fav.splice(i,1); save(); refreshAll(); }
+function activity(n=1){ const d=today(); S.days[d]=(S.days[d]||0)+n; save(); renderHome(); }
+function streak(){
+  let n=0, d=new Date();
+  if(!S.days[today()]) d.setDate(d.getDate()-1);
+  while(S.days[d.toLocaleDateString("sv")]){ n++; d.setDate(d.getDate()-1); }
+  return n;
 }
 
-/* tabs */
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
-  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
-  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === b.dataset.tab));
-  if (b.dataset.tab === "quiz" && !quizStarted) startQuiz();
+/* ================= UTIL ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
+let toastT;
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),1600); }
+function say(text){
+  if(!("speechSynthesis" in window)) return toast("Browser tidak mendukung audio");
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/〜/g,"")); u.lang="ja-JP"; u.rate=S.set.rate;
+  const v = speechSynthesis.getVoices().find(v=>v.lang.startsWith("ja")); if(v) u.voice=v;
+  speechSynthesis.speak(u);
+}
+function confetti(){
+  const cols=["#c8372d","#d4a017","#2f7d4f","#2d5fc8","#f08"];
+  for(let i=0;i<70;i++){ const c=document.createElement("div"); c.className="confetti";
+    c.style.left=Math.random()*100+"vw"; c.style.background=cols[i%cols.length];
+    c.style.animationDuration=(1.6+Math.random()*1.6)+"s"; c.style.animationDelay=Math.random()*.4+"s";
+    document.body.appendChild(c); setTimeout(()=>c.remove(),3600); }
+}
+
+/* ================= THEME ================= */
+function applyTheme(){
+  const t = S.set.theme==="auto" ? (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light") : S.set.theme;
+  document.documentElement.dataset.theme = t;
+  $("#theme-btn").textContent = t==="dark" ? "☀️" : "🌙";
+}
+$("#theme-btn").onclick = () => { const cur=document.documentElement.dataset.theme; S.set.theme = cur==="dark"?"light":"dark"; save(); applyTheme(); renderSettings(); };
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", applyTheme);
+
+/* ================= TABS ================= */
+function go(tab){
+  $$("nav button").forEach(x => x.classList.toggle("on", x.dataset.tab===tab));
+  $$("main section").forEach(s => s.classList.toggle("on", s.id===tab));
+  if(tab==="quiz" && !Q.active) renderQuizSetup();
+  history.replaceState(null,"","#"+tab);
   window.scrollTo({top:0});
-});
-
-/* grammar */
-function renderGrammar(){
-  const q = document.getElementById("g-search").value.trim().toLowerCase();
-  const list = GRAMMAR.filter(g => !q || (g.p+g.m+g.e+g.t).toLowerCase().includes(q));
-  document.getElementById("g-count").textContent = `${list.length} pola`;
-  document.getElementById("g-list").innerHTML = list.map(g => `
-    <div class="card ${doneG.has(g.p)?"done":""}">
-      <div class="g-head">
-        <div class="g-pat jp">${esc(g.p)}</div>
-        <label class="chk"><input type="checkbox" data-g="${esc(g.p)}" ${doneG.has(g.p)?"checked":""}> Sudah hafal</label>
-      </div>
-      <div class="g-mean">${esc(g.m)}</div>
-      <div class="ex"><div class="jp">${esc(g.e)}</div><div class="tr">${esc(g.t)}</div></div>
-    </div>`).join("");
-  document.querySelectorAll("[data-g]").forEach(c => c.onchange = () => {
-    c.checked ? doneG.add(c.dataset.g) : doneG.delete(c.dataset.g);
-    store.set("n1_doneG",[...doneG]); renderGrammar(); updateStats();
-  });
 }
-document.getElementById("g-search").oninput = renderGrammar;
+$$("nav button").forEach(b => b.onclick = () => go(b.dataset.tab));
+$$("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
 
-/* vocab */
-function renderVocab(){
-  const q = document.getElementById("v-search").value.trim().toLowerCase();
-  const list = VOCAB.filter(v => !q || (v.w+v.r+v.m+v.e).toLowerCase().includes(q));
-  document.getElementById("v-count").textContent = `${list.length} kata`;
-  document.getElementById("v-list").innerHTML = list.map(v => `
-    <div class="card ${doneV.has(v.w)?"done":""}">
-      <div class="g-head">
-        <div><span class="g-pat jp">${esc(v.w)}</span> <span class="jp" style="color:var(--red);margin-left:6px">${esc(v.r)}</span></div>
-        <label class="chk"><input type="checkbox" data-v="${esc(v.w)}" ${doneV.has(v.w)?"checked":""}> Sudah hafal</label>
-      </div>
-      <div style="margin:4px 0">${esc(v.m)}</div>
-      <div class="ex"><div class="jp">${esc(v.e)}</div></div>
-    </div>`).join("");
-  document.querySelectorAll("[data-v]").forEach(c => c.onchange = () => {
-    c.checked ? doneV.add(c.dataset.v) : doneV.delete(c.dataset.v);
-    store.set("n1_doneV",[...doneV]); renderVocab(); updateStats();
-  });
-}
-document.getElementById("v-search").oninput = renderVocab;
+/* ================= HOME ================= */
+function renderHome(){
+  const tot = GRAMMAR.length+VOCAB.length+KANJI.length;
+  const dn = S.done.g.length+S.done.v.length+S.done.k.length;
+  const todayN = S.days[today()]||0, goal=S.set.goal;
+  $("#st-streak").textContent = streak();
+  $("#st-today").textContent = `${Math.min(todayN,goal)} / ${goal}`;
+  $("#st-today-bar").style.width = Math.min(100,todayN/goal*100)+"%";
+  $("#st-total").textContent = Math.round(dn/tot*100)+"%";
+  $("#st-total-bar").style.width = (dn/tot*100)+"%";
+  $("#st-best").textContent = S.best!=null ? S.best+"%" : "–";
 
-/* flashcards */
-let fcOrder = VOCAB.map((_,i)=>i), fcI = 0;
-const shuffle = a => { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
-function showFc(){
-  const v = VOCAB[fcOrder[fcI]];
-  document.getElementById("fc").classList.remove("flip");
-  setTimeout(()=>{
-    document.getElementById("fc-word").textContent = v.w;
-    document.getElementById("fc-read").textContent = v.r;
-    document.getElementById("fc-mean").textContent = v.m;
-    document.getElementById("fc-ex").textContent = v.e;
-  }, 150);
-  document.getElementById("fc-pos").textContent = `${fcI+1} / ${VOCAB.length}`;
-}
-document.getElementById("fc").onclick = e => e.currentTarget.classList.toggle("flip");
-document.getElementById("fc-next").onclick = () => { fcI = (fcI+1)%VOCAB.length; showFc(); };
-document.getElementById("fc-prev").onclick = () => { fcI = (fcI-1+VOCAB.length)%VOCAB.length; showFc(); };
-document.getElementById("fc-shuffle").onclick = () => { shuffle(fcOrder); fcI = 0; showFc(); };
+  const cats=[["📘 Tata bahasa","g",GRAMMAR.length,"var(--red)"],["📗 Kosakata","v",VOCAB.length,"var(--green)"],["🈷️ Kanji","k",KANJI.length,"var(--blue)"]];
+  $("#cat-progress").innerHTML = cats.map(([n,t,l,c])=>`
+    <div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${n}</span><b>${S.done[t].length} / ${l}</b></div>
+    <div class="ring"><span style="width:${S.done[t].length/l*100}%;background:${c}"></span></div></div>`).join("");
 
-/* quiz */
-let quizStarted = false, qs = [], qi = 0, score = 0;
-function makeQuestions(){
-  const pool = [
-    ...GRAMMAR.map(g => ({prompt:g.p, sub:"Arti pola tata bahasa ini?", ans:g.m, src:GRAMMAR.map(x=>x.m)})),
-    ...VOCAB.map(v => ({prompt:v.w, sub:"Arti kata ini? ("+v.r+")", ans:v.m, src:VOCAB.map(x=>x.m)}))
-  ];
-  return shuffle(pool).slice(0,10).map(q => {
-    const wrong = shuffle(q.src.filter(m => m !== q.ans)).slice(0,3);
-    return {...q, opts: shuffle([q.ans, ...wrong])};
-  });
+  const days=["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+  let w=""; for(let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); const k=d.toLocaleDateString("sv");
+    w+=`<div><i class="${S.days[k]?"on":""}" title="${S.days[k]||0} aktivitas"></i>${days[d.getDay()]}</div>`; }
+  $("#week").innerHTML = w;
+
+  const hist = S.quiz.slice(-12);
+  $("#chart").innerHTML = hist.map(p=>`<div class="bar" style="height:${Math.max(4,p)}%"><span>${p}</span></div>`).join("");
+  $("#chart-empty").style.display = hist.length?"none":"block";
+  $("#chart").style.display = hist.length?"flex":"none";
+
+  const hard = Object.entries(S.miss).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  $("#hard-list").innerHTML = hard.length ? hard.map(([id,n])=>{ const it=lookup(id); return it?`<div class="miss"><span class="jp"><b>${esc(it.front)}</b> <span class="muted">${esc(it.mean)}</span></span><span class="pill">${n}× salah</span></div>`:""; }).join("")
+    : `<div class="muted">Belum ada data. Kerjakan kuis dulu ya!</div>`;
 }
-function startQuiz(){ quizStarted = true; qs = makeQuestions(); qi = 0; score = 0; showQ(); }
-function showQ(){
-  const box = document.getElementById("q-box");
-  if (qi >= qs.length){
-    store.set("n1_lastQuiz", score); updateStats();
-    box.innerHTML = `<div class="card" style="text-align:center;padding:32px">
-      <div class="hint">Hasil kuis</div>
-      <div style="font-size:48px;font-weight:700">${score} / ${qs.length}</div>
-      <p>${score>=8?"Mantap! すごい！":score>=5?"Lumayan, terus latihan! 頑張って！":"Ayo ulangi lagi, pasti bisa! ファイト！"}</p>
-      <button class="btn" id="q-again">Main lagi</button></div>`;
-    document.getElementById("q-again").onclick = startQuiz;
+function lookup(id){
+  const [t,...r]=id.split(":"); const key=r.join(":");
+  if(t==="g"){ const x=GRAMMAR.find(g=>g.p===key); return x&&{front:x.p,mean:x.m}; }
+  if(t==="v"){ const x=VOCAB.find(v=>v.w===key); return x&&{front:x.w,mean:x.m}; }
+  if(t==="k"){ const x=KANJI.find(v=>v.k===key); return x&&{front:x.k,mean:x.m}; }
+}
+function renderWotd(){
+  const n = Math.floor(Date.now()/864e5) % VOCAB.length, v = VOCAB[n];
+  $("#wotd-w").textContent=v.w; $("#wotd-r").textContent=v.r; $("#wotd-m").textContent=v.m; $("#wotd-e").textContent=v.e;
+  $("#wotd-say").onclick = () => say(v.w);
+}
+
+/* ================= LISTS ================= */
+const F = {g:"all",v:"all",k:"all"}, H = {g:false,v:false,k:false};
+$$("[data-filter]").forEach(box => box.querySelectorAll(".chip").forEach(c => c.onclick = () => {
+  box.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===c)); F[box.dataset.filter]=c.dataset.f; renderLists();
+}));
+$$("[data-hide]").forEach(c => c.onclick = () => { const t=c.dataset.hide; H[t]=!H[t]; c.classList.toggle("on",H[t]); renderLists(); });
+const pass = (t,id) => F[t]==="all" || (F[t]==="done"&&isDone(t,id)) || (F[t]==="todo"&&!isDone(t,id)) || (F[t]==="fav"&&isFav(t,id));
+const acts = (t,id,sayTxt) => `<div class="acts">
+  <button class="mini" data-say="${esc(sayTxt)}" title="Dengarkan">🔊</button>
+  <button class="mini ${isFav(t,id)?"on-fav":""}" data-fav="${t}|${esc(id)}" title="Favorit">${isFav(t,id)?"★":"☆"}</button>
+  <button class="mini ${isDone(t,id)?"on-done":""}" data-done="${t}|${esc(id)}" title="Sudah hafal">✓</button></div>`;
+
+function renderLists(){
+  // grammar
+  let q=$("#g-search").value.trim().toLowerCase();
+  let L = GRAMMAR.filter(g=>pass("g",g.p) && (!q||(g.p+g.m+g.e+g.t).toLowerCase().includes(q)));
+  $("#g-count").textContent = `${L.length} pola`;
+  $("#g-list").className = H.g?"hide-mean":"";
+  $("#g-list").innerHTML = L.length ? L.map(g=>`<div class="item ${isDone("g",g.p)?"done":""}">
+     <div class="item-h"><div class="t jp">${esc(g.p)}</div>${acts("g",g.p,g.e)}</div>
+     <div class="mean">${esc(g.m)}</div>
+     <div class="ex"><div class="jp">${esc(g.e)}</div><div class="tr">${esc(g.t)}</div></div></div>`).join("") : `<div class="empty">Tidak ada yang cocok 🙃</div>`;
+  // vocab
+  q=$("#v-search").value.trim().toLowerCase();
+  L = VOCAB.filter(v=>pass("v",v.w) && (!q||(v.w+v.r+v.m+v.e).toLowerCase().includes(q)));
+  $("#v-count").textContent = `${L.length} kata`;
+  $("#v-list").className = H.v?"hide-mean":"";
+  $("#v-list").innerHTML = L.length ? L.map(v=>`<div class="item ${isDone("v",v.w)?"done":""}">
+     <div class="item-h"><div><span class="t jp">${esc(v.w)}</span><span class="rd jp">${esc(v.r)}</span></div>${acts("v",v.w,v.w)}</div>
+     <div class="mean plain">${esc(v.m)}</div>
+     <div class="ex"><div class="jp">${esc(v.e)}</div></div></div>`).join("") : `<div class="empty">Tidak ada yang cocok 🙃</div>`;
+  // kanji
+  q=$("#k-search").value.trim().toLowerCase();
+  L = KANJI.filter(k=>pass("k",k.k) && (!q||(k.k+k.on+k.kun+k.m+k.x).toLowerCase().includes(q)));
+  $("#k-count").textContent = `${L.length} kanji`;
+  $("#k-list").className = "kgrid"+(H.k?" hide-mean":"");
+  $("#k-list").innerHTML = L.length ? L.map(k=>`<div class="item kcard ${isDone("k",k.k)?"done":""}">
+     <div class="kj jp">${esc(k.k)}</div>
+     <div class="rr jp">音 ${esc(k.on)} ・ 訓 ${esc(k.kun)}</div>
+     <div class="mean">${esc(k.m)}</div>
+     <div class="small jp tr">${esc(k.x)}</div>
+     ${acts("k",k.k,k.x.split("（")[0])}</div>`).join("") : `<div class="empty">Tidak ada yang cocok 🙃</div>`;
+}
+["#g-search","#v-search","#k-search"].forEach(s=>$(s).oninput=renderLists);
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-say],[data-fav],[data-done]");
+  if (b){
+    if(b.dataset.say) say(b.dataset.say);
+    if(b.dataset.fav){ const [t,id]=b.dataset.fav.split("|"); toggleFav(t,id); }
+    if(b.dataset.done){ const [t,id]=b.dataset.done.split("|"); toggleDone(t,id); }
     return;
   }
-  const q = qs[qi];
-  box.innerHTML = `
-    <div class="q-meta"><span>Soal ${qi+1} / ${qs.length}</span><span>Skor: ${score}</span></div>
-    <div class="prog"><span style="width:${qi/qs.length*100}%"></span></div>
-    <div class="q-prompt jp">${esc(q.prompt)}</div>
-    <div class="q-sub jp">${esc(q.sub)}</div>
-    <div class="opts">${q.opts.map(o=>`<button class="opt">${esc(o)}</button>`).join("")}</div>`;
-  box.querySelectorAll(".opt").forEach(b => b.onclick = () => {
-    const right = b.textContent === q.ans;
-    if (right) score++;
-    box.querySelectorAll(".opt").forEach(x => {
-      x.disabled = true;
-      if (x.textContent === q.ans) x.classList.add("ok");
-    });
-    if (!right) b.classList.add("ng");
-    setTimeout(()=>{ qi++; showQ(); }, right ? 700 : 1500);
+  const hidden = e.target.closest(".hide-mean .item");
+  if (hidden) hidden.classList.toggle("revealed");
+});
+
+/* ================= FLASHCARDS ================= */
+const FC = {deck:"v",scope:"all",order:[],i:0};
+function deckItems(){
+  const d=FC.deck;
+  const base = d==="v" ? VOCAB.map(v=>({id:v.w,front:v.w,read:v.r,mean:v.m,ex:v.e,say:v.w}))
+            : d==="k" ? KANJI.map(k=>({id:k.k,front:k.k,read:`${k.on} ・ ${k.kun}`,mean:k.m,ex:k.x,say:k.x.split("（")[0]}))
+            : GRAMMAR.map(g=>({id:g.p,front:g.p,read:"",mean:g.m,ex:g.e,say:g.e}));
+  return base.filter(x => FC.scope==="all" || (FC.scope==="todo"&&!isDone(d,x.id)) || (FC.scope==="fav"&&isFav(d,x.id)));
+}
+function buildFc(shuf){ const items=deckItems(); FC.items=items; FC.order = shuf?shuffle(items.map((_,i)=>i)):items.map((_,i)=>i); FC.i=0; showFc(); }
+function showFc(){
+  const fc=$("#fc"); fc.classList.remove("flip");
+  if(!FC.items.length){ $("#fc-word").textContent="—"; $("#fc-pos").textContent="Tidak ada kartu di pilihan ini"; ["#fc-read","#fc-mean","#fc-ex"].forEach(s=>$(s).textContent=""); return; }
+  const it = FC.items[FC.order[FC.i]];
+  setTimeout(()=>{ $("#fc-word").textContent=it.front; $("#fc-read").textContent=it.read; $("#fc-mean").textContent=it.mean; $("#fc-ex").textContent=it.ex; }, 160);
+  $("#fc-pos").textContent = `${FC.i+1} / ${FC.items.length}` + (isDone(FC.deck,it.id)?" · ✓ sudah hafal":"");
+}
+const fcCur = () => FC.items[FC.order[FC.i]];
+const fcMove = d => { if(!FC.items.length) return; FC.i=(FC.i+d+FC.items.length)%FC.items.length; showFc(); };
+$("#fc").onclick = () => $("#fc").classList.toggle("flip");
+$("#fc-next").onclick = () => fcMove(1);
+$("#fc-prev").onclick = () => fcMove(-1);
+$("#fc-shuffle").onclick = () => { buildFc(true); toast("🔀 Kartu diacak"); };
+$("#fc-say").onclick = () => fcCur() && say(fcCur().say);
+$("#fc-know").onclick = () => { const it=fcCur(); if(!it) return; if(!isDone(FC.deck,it.id)){ S.done[FC.deck].push(it.id); save(); renderLists(); renderHome(); } activity(); fcMove(1); };
+$("#fc-again").onclick = () => { const it=fcCur(); if(!it) return; const a=S.done[FC.deck], i=a.indexOf(it.id); if(i>=0){a.splice(i,1); save(); renderLists(); renderHome();} activity(); fcMove(1); };
+$$("#fc-deck .chip").forEach(c=>c.onclick=()=>{ $$("#fc-deck .chip").forEach(x=>x.classList.toggle("on",x===c)); FC.deck=c.dataset.d; buildFc(false); });
+$$("#fc-scope .chip").forEach(c=>c.onclick=()=>{ $$("#fc-scope .chip").forEach(x=>x.classList.toggle("on",x===c)); FC.scope=c.dataset.s; buildFc(false); });
+document.addEventListener("keydown", e => {
+  if(e.target.matches("input,select,textarea")) return;
+  if($("#flash").classList.contains("on")){
+    if(e.key===" "){ e.preventDefault(); $("#fc").classList.toggle("flip"); }
+    if(e.key==="ArrowRight") fcMove(1);
+    if(e.key==="ArrowLeft") fcMove(-1);
+    if(e.key.toLowerCase()==="k") $("#fc-know").click();
+    if(e.key.toLowerCase()==="j") $("#fc-again").click();
+  }
+  if($("#quiz").classList.contains("on") && Q.active && /^[1-4]$/.test(e.key)){
+    const o=$$("#q-box .opt")[+e.key-1]; if(o && !o.disabled) o.click();
+  }
+  if($("#quiz").classList.contains("on") && Q.active && e.key==="Enter"){ const n=$("#q-next"); if(n) n.click(); }
+});
+
+/* ================= QUIZ ================= */
+const Q = {active:false, cat:"mix", mode:"mean", n:10, qs:[], i:0, score:0, combo:0, maxCombo:0, wrong:[]};
+const MODES = {mean:"Arti (JP → ID)", rev:"Kebalikan (ID → JP)", read:"Cara baca (kosakata)", fill:"Isi titik-titik (tata bahasa)"};
+function renderQuizSetup(){
+  Q.active=false;
+  const chip=(grp,v,l,cur)=>`<button class="chip ${cur==v?"on":""}" data-${grp}="${v}">${l}</button>`;
+  $("#q-box").innerHTML = `<div class="card setup">
+    <label>Kategori</label><div class="chips">${chip("cat","mix","Campuran",Q.cat)}${chip("cat","g","Tata bahasa",Q.cat)}${chip("cat","v","Kosakata",Q.cat)}${chip("cat","k","Kanji",Q.cat)}${chip("cat","fav","⭐ Favorit",Q.cat)}${chip("cat","miss","😵 Yang sering salah",Q.cat)}</div>
+    <label>Mode soal</label><div class="chips">${Object.entries(MODES).map(([k,l])=>chip("mode",k,l,Q.mode)).join("")}</div>
+    <label>Jumlah soal</label><div class="chips">${[10,20,30].map(n=>chip("n",n,n+" soal",Q.n)).join("")}</div>
+    <div class="muted small" style="margin-top:14px" id="q-note"></div>
+    <div style="margin-top:18px"><button class="btn" id="q-start">Mulai kuis 🚀</button></div></div>`;
+  const note = () => {
+    let s=""; if(Q.mode==="read") s="Mode cara baca hanya memakai kosakata & kanji."; if(Q.mode==="fill") s="Mode isi titik-titik hanya memakai tata bahasa.";
+    $("#q-note").textContent=s;
+  };
+  note();
+  $$("#q-box [data-cat],#q-box [data-mode],#q-box [data-n]").forEach(b=>b.onclick=()=>{
+    if(b.dataset.cat) Q.cat=b.dataset.cat; if(b.dataset.mode) Q.mode=b.dataset.mode; if(b.dataset.n) Q.n=+b.dataset.n;
+    renderQuizSetup();
+  });
+  $("#q-start").onclick = () => startQuiz();
+}
+function poolFor(cat, mode){
+  const G = GRAMMAR.map(g=>({t:"g",id:g.p,front:g.p,mean:g.m,read:null,ex:g.e,k:g.k,tr:g.t}));
+  const V = VOCAB.map(v=>({t:"v",id:v.w,front:v.w,mean:v.m,read:v.r,ex:v.e}));
+  const K = KANJI.map(k=>({t:"k",id:k.k,front:k.k,mean:k.m,read:k.on,ex:k.x}));
+  let p = cat==="g"?G : cat==="v"?V : cat==="k"?K : [...G,...V,...K];
+  if(cat==="fav") p=[...G,...V,...K].filter(x=>isFav(x.t,x.id));
+  if(cat==="miss") p=[...G,...V,...K].filter(x=>S.miss[x.t+":"+x.id]);
+  if(mode==="read") p=p.filter(x=>x.t!=="g");
+  if(mode==="fill") p=p.filter(x=>x.t==="g");
+  return p;
+}
+function startQuiz(custom){
+  const pool = custom || poolFor(Q.cat,Q.mode);
+  if(pool.length<4){ toast("Butuh minimal 4 item untuk kuis ini"); return; }
+  const all = poolFor("mix",Q.mode).length>=4 ? [...GRAMMAR.map(g=>({t:"g",mean:g.m,front:g.p,k:g.k})),...VOCAB.map(v=>({t:"v",mean:v.m,front:v.w,read:v.r})),...KANJI.map(k=>({t:"k",mean:k.m,front:k.k,read:k.on}))] : pool;
+  Q.qs = shuffle(pool).slice(0,Q.n).map(it=>{
+    const same = all.filter(x=>x.t===it.t && x.front!==it.front);
+    let ans, distract, prompt, sub;
+    if(Q.mode==="rev"){ ans=it.front; distract=same.map(x=>x.front); prompt=it.mean; sub="Pilih bahasa Jepang yang tepat"; }
+    else if(Q.mode==="read"){ ans=it.read; distract=[...new Set(same.map(x=>x.read).filter(r=>r&&r!==it.read))]; prompt=it.front; sub=it.t==="k"?"Bacaan on'yomi kanji ini?":"Cara baca kata ini?"; }
+    else if(Q.mode==="fill"){ ans=it.k; distract=[...new Set(same.map(x=>x.k).filter(k=>k!==it.k))]; prompt=esc(it.ex).replace(esc(it.k),'<span class="blank">　</span>'); sub="Isi dengan pola yang tepat"; }
+    else { ans=it.mean; distract=same.map(x=>x.mean); prompt=it.front; sub=it.t==="g"?"Arti pola tata bahasa ini?":it.t==="k"?"Arti kanji ini?":"Arti kata ini?"; }
+    return {it, ans, prompt, sub, html:Q.mode==="fill", opts:shuffle([ans,...shuffle(distract.filter(d=>d!==ans)).slice(0,3)])};
+  });
+  Object.assign(Q,{active:true,i:0,score:0,combo:0,maxCombo:0,wrong:[]});
+  showQ();
+}
+function showQ(){
+  if(Q.i>=Q.qs.length) return showResult();
+  const q=Q.qs[Q.i];
+  $("#q-box").innerHTML = `
+    <div class="q-meta"><span>Soal ${Q.i+1} / ${Q.qs.length}</span><span>${Q.combo>=2?`<span class="combo">🔥 Combo ×${Q.combo}</span> · `:""}Skor: ${Q.score}</span></div>
+    <div class="prog"><span style="width:${Q.i/Q.qs.length*100}%"></span></div>
+    <div class="card">
+      <div class="q-prompt jp">${q.html?q.prompt:esc(q.prompt)}</div>
+      <div class="q-sub">${esc(q.sub)} <button class="mini" style="display:inline-grid;vertical-align:middle;margin-left:6px" id="q-say">🔊</button></div>
+      <div class="opts">${q.opts.map((o,i)=>`<button class="opt jp"><span class="n">${i+1}</span><span>${esc(o)}</span></button>`).join("")}</div>
+      <div class="feedback" id="fb"></div>
+    </div>
+    <div class="row" style="margin-top:14px;justify-content:space-between"><button class="btn ghost" id="q-quit">Keluar</button><span class="muted small">Tekan 1–4 untuk menjawab · Enter untuk lanjut</span></div>`;
+  $("#q-say").onclick = () => say(q.it.t==="g"?q.it.ex:q.it.front);
+  $("#q-quit").onclick = () => renderQuizSetup();
+  $$("#q-box .opt").forEach(b=>b.onclick=()=>{
+    const val=b.querySelector("span:last-child").textContent, right = val===q.ans, id=q.it.t+":"+q.it.id;
+    $$("#q-box .opt").forEach(x=>{ x.disabled=true; if(x.querySelector("span:last-child").textContent===q.ans) x.classList.add("ok"); });
+    if(right){ Q.score++; Q.combo++; Q.maxCombo=Math.max(Q.maxCombo,Q.combo); }
+    else { b.classList.add("ng"); Q.combo=0; Q.wrong.push(q.it); S.miss[id]=(S.miss[id]||0)+1; save(); }
+    activity();
+    const fb=$("#fb"); fb.classList.add("show");
+    fb.innerHTML = `<b>${right?"✅ Benar!":"❌ Kurang tepat"}</b> <span class="jp">${esc(q.it.front)}</span>${q.it.read&&q.it.t!=="g"?` <span class="muted jp">(${esc(q.it.read)})</span>`:""} — ${esc(q.it.mean)}
+      ${q.it.ex?`<div class="jp muted small" style="margin-top:4px">${esc(q.it.ex)}</div>`:""}
+      <div style="margin-top:10px"><button class="btn" id="q-next">${Q.i+1<Q.qs.length?"Lanjut →":"Lihat hasil"}</button></div>`;
+    $("#q-next").onclick = () => { Q.i++; showQ(); };
+    if(right) setTimeout(()=>{ if($("#q-next") && Q.qs[Q.i]===q){ Q.i++; showQ(); } }, 1100);
   });
 }
+function showResult(){
+  Q.active=false;
+  const pct = Math.round(Q.score/Q.qs.length*100);
+  S.quiz.push(pct); if(S.quiz.length>30) S.quiz.shift();
+  const newBest = S.best==null || pct>S.best; if(newBest) S.best=pct; save(); renderHome();
+  if(pct>=80) confetti();
+  const msg = pct===100?"Sempurna! 完璧！":pct>=80?"Mantap! すごい！":pct>=50?"Lumayan, terus latihan! 頑張って！":"Ayo coba lagi, pasti bisa! ファイト！";
+  $("#q-box").innerHTML = `<div class="card" style="text-align:center;padding:32px 20px">
+      <div class="muted">Hasil kuis</div>
+      <div class="result-big">${Q.score} / ${Q.qs.length}</div>
+      <div style="font-size:18px;font-weight:700;margin:6px 0">${pct}% · ${msg}</div>
+      <div class="row" style="margin:10px 0 18px">${newBest?`<span class="pill y">🏆 Rekor baru!</span>`:""}<span class="pill b">🔥 Combo terbaik ×${Q.maxCombo}</span></div>
+      <div class="row">
+        <button class="btn" id="q-again">Main lagi</button>
+        ${Q.wrong.length?`<button class="btn ghost" id="q-retry">Ulangi ${Q.wrong.length} yang salah</button>`:""}
+        <button class="btn ghost" id="q-setup">Ganti pengaturan</button>
+      </div></div>
+    ${Q.wrong.length?`<div class="card" style="margin-top:14px"><h3>Yang perlu diulang</h3>${Q.wrong.map(w=>`<div class="miss"><span class="jp"><b>${esc(w.front)}</b>${w.read&&w.t!=="g"?` <span class="muted">(${esc(w.read)})</span>`:""}</span><span>${esc(w.mean)}</span></div>`).join("")}</div>`:""}`;
+  $("#q-again").onclick = () => startQuiz();
+  $("#q-setup").onclick = () => renderQuizSetup();
+  const r=$("#q-retry"); if(r){ const wr=[...Q.wrong]; r.onclick=()=>{ const n=Q.n; Q.n=wr.length; startQuiz(wr.length>=4?wr:[...wr,...shuffle(poolFor(Q.cat,Q.mode)).filter(x=>!wr.includes(x)).slice(0,4-wr.length)]); Q.n=n; }; }
+}
+$("#quick-review").onclick = () => {
+  if(Object.keys(S.miss).length<4){ toast("Belum cukup data salah, kerjakan kuis dulu"); return go("quiz"); }
+  Q.cat="miss"; Q.mode="mean"; go("quiz"); startQuiz();
+};
 
-renderGrammar(); renderVocab(); showFc(); updateStats();
+/* ================= SETTINGS ================= */
+function renderSettings(){
+  $$("#set-theme .chip").forEach(c=>c.classList.toggle("on",c.dataset.v===S.set.theme));
+  $$("#set-goal .chip").forEach(c=>c.classList.toggle("on",+c.dataset.v===S.set.goal));
+  $$("#set-rate .chip").forEach(c=>c.classList.toggle("on",+c.dataset.v===S.set.rate));
+}
+$$("#set-theme .chip").forEach(c=>c.onclick=()=>{ S.set.theme=c.dataset.v; save(); applyTheme(); renderSettings(); });
+$$("#set-goal .chip").forEach(c=>c.onclick=()=>{ S.set.goal=+c.dataset.v; save(); renderSettings(); renderHome(); });
+$$("#set-rate .chip").forEach(c=>c.onclick=()=>{ S.set.rate=+c.dataset.v; save(); renderSettings(); say("こんにちは"); });
+$("#exp").onclick = () => { const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"})); a.download="n1-dojo-progres.json"; a.click(); toast("⬇️ Progres diekspor"); };
+$("#imp").onchange = e => { const f=e.target.files[0]; if(!f) return; f.text().then(t=>{ try{ S=Object.assign(defState(),JSON.parse(t)); save(); refreshAll(); applyTheme(); renderSettings(); toast("⬆️ Progres diimpor"); }catch(err){ toast("File tidak valid"); } }); };
+$("#reset").onclick = () => {
+  const b=$("#reset");
+  if(b.dataset.c){ const set=S.set; S=defState(); S.set=set; S._mig=1; save(); refreshAll(); b.textContent="🗑️ Reset"; delete b.dataset.c; toast("Progres direset"); }
+  else { b.dataset.c=1; b.textContent="Klik lagi untuk konfirmasi"; setTimeout(()=>{ b.textContent="🗑️ Reset"; delete b.dataset.c; },3000); }
+};
+
+/* ================= INIT ================= */
+function refreshAll(){ renderLists(); renderHome(); if(FC.items) showFc(); }
+applyTheme(); renderSettings(); renderWotd(); renderLists(); renderHome(); buildFc(false);
+if("speechSynthesis" in window) speechSynthesis.getVoices();
+const h = location.hash.slice(1); if(h && document.getElementById(h)) go(h);
 </script>
 </body>
 </html>
