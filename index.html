@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belajar JLPT N1 — YangYang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf7f2; --card:#ffffff; --ink:#1f1d1a; --muted:#6b665e; --line:#e8e2d8;
+    --red:#c8372d; --red-soft:#fbeae8; --green:#2f7d4f; --green-soft:#e6f3ec;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#16140f; --card:#211e18; --ink:#f1ece3; --muted:#a39c90; --line:#363128;
+      --red:#e5574c; --red-soft:#3a1f1c; --green:#5fbf86; --green-soft:#1b3326; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans JP",system-ui,sans-serif;line-height:1.6}
+  .jp{font-family:"Noto Sans JP",sans-serif}
+  header{max-width:880px;margin:0 auto;padding:40px 20px 8px}
+  header .tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
+  h1{font-size:32px;margin:12px 0 4px;letter-spacing:-.5px}
+  header p{color:var(--muted);margin:0}
+  nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+  nav .in{max-width:880px;margin:0 auto;padding:0 20px;display:flex;gap:4px;overflow-x:auto}
+  nav button{background:none;border:none;color:var(--muted);font:inherit;font-weight:600;padding:14px 14px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+  nav button.on{color:var(--red);border-bottom-color:var(--red)}
+  main{max-width:880px;margin:0 auto;padding:24px 20px 60px}
+  section{display:none} section.on{display:block}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  input[type=search]{flex:1;min-width:200px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+  .count{color:var(--muted);font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+  .g-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .g-pat{font-size:22px;font-weight:700}
+  .g-mean{color:var(--red);font-weight:600;margin:2px 0 8px}
+  .ex{border-left:3px solid var(--line);padding-left:12px;margin-top:6px}
+  .ex .jp{font-size:16px}
+  .ex .tr{color:var(--muted);font-size:14px}
+  .chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none;white-space:nowrap}
+  .chk input{accent-color:var(--green);width:16px;height:16px}
+  .card.done{background:var(--green-soft);border-color:transparent}
+  .btn{background:var(--red);color:#fff;border:none;border-radius:10px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer}
+  .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  /* flashcard */
+  .fc-wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
+  .fc{width:100%;max-width:520px;height:280px;perspective:1000px;cursor:pointer}
+  .fc-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+  .fc.flip .fc-in{transform:rotateY(180deg)}
+  .fc-face{position:absolute;inset:0;backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+  .fc-back{transform:rotateY(180deg)}
+  .fc-word{font-size:48px;font-weight:700}
+  .fc-read{font-size:22px;color:var(--red);font-weight:500}
+  .fc-mean{font-size:20px;margin-top:8px}
+  .fc-ex{color:var(--muted);font-size:15px;margin-top:12px}
+  .hint{color:var(--muted);font-size:13px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  /* quiz */
+  .q-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:10px}
+  .q-prompt{font-size:30px;font-weight:700;text-align:center;margin:18px 0 6px}
+  .q-sub{text-align:center;color:var(--muted);margin-bottom:18px}
+  .opts{display:grid;gap:10px}
+  .opt{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;font:inherit;color:var(--ink);cursor:pointer}
+  .opt:hover{border-color:var(--muted)}
+  .opt.ok{background:var(--green-soft);border-color:var(--green);color:var(--ink)}
+  .opt.ng{background:var(--red-soft);border-color:var(--red)}
+  .prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 18px}
+  .prog span{display:block;height:100%;background:var(--green);transition:width .3s}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .stat b{font-size:28px;display:block}
+  .stat span{color:var(--muted);font-size:14px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+  footer a{color:var(--red)}
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">JLPT N1</span>
+  <h1>Belajar N1 bareng YangYang</h1>
+  <p>Tata bahasa, kosakata, dan kuis N1 dengan penjelasan dalam Bahasa Indonesia.</p>
+</header>
+
+<nav><div class="in">
+  <button data-tab="home" class="on">Beranda</button>
+  <button data-tab="grammar">Tata Bahasa</button>
+  <button data-tab="vocab">Kosakata</button>
+  <button data-tab="flash">Flashcard</button>
+  <button data-tab="quiz">Kuis</button>
+</div></nav>
+
+<main>
+  <section id="home" class="on">
+    <div class="stats">
+      <div class="stat"><b id="st-g">0</b><span>Tata bahasa dikuasai</span></div>
+      <div class="stat"><b id="st-v">0</b><span>Kosakata dikuasai</span></div>
+      <div class="stat"><b id="st-q">–</b><span>Skor kuis terakhir</span></div>
+    </div>
+    <div class="card">
+      <b>Cara pakai</b>
+      <ol style="margin:8px 0 0;padding-left:20px">
+        <li><b>Tata Bahasa</b>: pelajari pola + contoh kalimat, centang kalau sudah hafal.</li>
+        <li><b>Kosakata</b>: daftar kata N1, bisa dicari pakai kanji, kana, atau arti.</li>
+        <li><b>Flashcard</b>: klik kartu untuk membalik, latih hafalan.</li>
+        <li><b>Kuis</b>: 10 soal pilihan ganda acak dari tata bahasa &amp; kosakata.</li>
+      </ol>
+      <p class="hint" style="margin-bottom:0">Progres tersimpan otomatis di browser kamu.</p>
+    </div>
+  </section>
+
+  <section id="grammar">
+    <div class="bar">
+      <input type="search" id="g-search" placeholder="Cari pola atau arti… (mis. なり, begitu)">
+      <span class="count" id="g-count"></span>
+    </div>
+    <div id="g-list"></div>
+  </section>
+
+  <section id="vocab">
+    <div class="bar">
+      <input type="search" id="v-search" placeholder="Cari kanji, kana, atau arti…">
+      <span class="count" id="v-count"></span>
+    </div>
+    <div id="v-list"></div>
+  </section>
+
+  <section id="flash">
+    <div class="fc-wrap">
+      <div class="hint" id="fc-pos"></div>
+      <div class="fc" id="fc">
+        <div class="fc-in">
+          <div class="fc-face"><div class="fc-word jp" id="fc-word"></div><div class="hint" style="margin-top:14px">klik untuk lihat arti</div></div>
+          <div class="fc-face fc-back"><div class="fc-read jp" id="fc-read"></div><div class="fc-mean" id="fc-mean"></div><div class="fc-ex jp" id="fc-ex"></div></div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="fc-prev">← Sebelumnya</button>
+        <button class="btn ghost" id="fc-shuffle">Acak</button>
+        <button class="btn" id="fc-next">Berikutnya →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div id="q-box"></div>
+  </section>
+</main>
+
+<footer>Dibuat oleh <a href="https://www.tiktok.com/@myangyang12" target="_blank" rel="noopener">@myangyang12</a> · がんばって！</footer>
+
+<script>
+const GRAMMAR = [
+  {p:"〜をもって", m:"dengan / per (batas waktu, cara resmi)", e:"本日をもって営業を終了いたします。", t:"Per hari ini kami mengakhiri operasional."},
+  {p:"〜をよそに", m:"tanpa memedulikan, mengabaikan", e:"親の心配をよそに、彼は一人で海外へ旅立った。", t:"Tanpa memedulikan kekhawatiran orang tua, dia berangkat ke luar negeri sendirian."},
+  {p:"〜ともなると", m:"kalau sudah (mencapai tingkat/posisi) …", e:"大学生ともなると、自分のことは自分で決めるべきだ。", t:"Kalau sudah jadi mahasiswa, harus memutuskan urusan sendiri."},
+  {p:"〜といえども", m:"meskipun / walaupun (sekalipun)", e:"子供といえども、ルールは守らなければならない。", t:"Meskipun anak-anak, aturan tetap harus ditaati."},
+  {p:"〜ずにはおかない", m:"pasti akan (membuat) …", e:"彼の演説は聴衆を感動させずにはおかない。", t:"Pidatonya pasti akan membuat pendengar terharu."},
+  {p:"〜を禁じ得ない", m:"tidak bisa menahan (perasaan)", e:"被害者の話を聞いて、同情を禁じ得なかった。", t:"Mendengar cerita korban, saya tidak bisa menahan rasa iba."},
+  {p:"〜んばかりに", m:"seakan-akan hampir …", e:"彼女は泣かんばかりに頼んできた。", t:"Dia memohon seakan-akan hampir menangis."},
+  {p:"〜が早いか", m:"begitu … langsung", e:"ベルが鳴るが早いか、生徒たちは教室を飛び出した。", t:"Begitu bel berbunyi, murid-murid langsung berlari keluar kelas."},
+  {p:"〜や否や", m:"begitu … seketika", e:"家に帰るや否や、彼は寝てしまった。", t:"Begitu pulang ke rumah, dia langsung tertidur."},
+  {p:"〜なり", m:"begitu … langsung (tindakan tak terduga)", e:"彼は私の顔を見るなり泣き出した。", t:"Begitu melihat wajah saya, dia langsung menangis."},
+  {p:"〜までもない", m:"tidak perlu sampai …", e:"そんな簡単なことは言うまでもない。", t:"Hal semudah itu tidak perlu dikatakan lagi."},
+  {p:"〜にかたくない", m:"tidak sulit untuk (dibayangkan/dipahami)", e:"彼の苦労は想像にかたくない。", t:"Tidak sulit membayangkan kesulitannya."},
+  {p:"〜を皮切りに", m:"dimulai dari …", e:"東京公演を皮切りに、全国ツアーが始まる。", t:"Dimulai dari konser Tokyo, tur nasional akan dimulai."},
+  {p:"〜ならでは", m:"khas, hanya bisa dari …", e:"これは京都ならではの味だ。", t:"Ini rasa khas Kyoto."},
+  {p:"〜とあって", m:"karena (situasi khusus)", e:"連休とあって、観光地はどこも混雑していた。", t:"Karena libur panjang, tempat wisata di mana-mana penuh."},
+  {p:"〜べく", m:"untuk / demi (tujuan)", e:"試験に合格すべく、毎日勉強している。", t:"Saya belajar setiap hari untuk lulus ujian."},
+  {p:"〜まじき", m:"tidak pantas / tidak boleh dilakukan (oleh …)", e:"それは教師にあるまじき行為だ。", t:"Itu perbuatan yang tidak pantas bagi seorang guru."},
+  {p:"〜きらいがある", m:"punya kecenderungan (buruk)", e:"彼は物事を大げさに言うきらいがある。", t:"Dia cenderung membesar-besarkan sesuatu."},
+  {p:"〜てやまない", m:"sangat / tak henti-hentinya (berharap dll.)", e:"皆様のご健康を願ってやみません。", t:"Saya sangat mendoakan kesehatan Anda semua."},
+  {p:"〜にあって", m:"dalam (situasi/kondisi) …", e:"非常時にあって、冷静な判断が求められる。", t:"Dalam keadaan darurat, dibutuhkan keputusan yang tenang."},
+  {p:"〜をおいて", m:"selain … (tidak ada)", e:"この仕事を任せられるのは彼をおいてほかにいない。", t:"Selain dia, tidak ada orang yang bisa dipercaya untuk pekerjaan ini."},
+  {p:"〜であれ", m:"apa pun / baik … maupun", e:"理由はどうであれ、遅刻は許されない。", t:"Apa pun alasannya, terlambat tidak dibenarkan."},
+  {p:"〜ものを", m:"padahal (seharusnya) … (menyesal)", e:"早く言えばいいものを、どうして黙っていたの？", t:"Padahal bilang saja dari awal, kenapa diam saja?"},
+  {p:"〜に即して", m:"sesuai dengan / berdasarkan (fakta, aturan)", e:"事実に即して報告してください。", t:"Tolong laporkan sesuai dengan fakta."},
+  {p:"〜を余儀なくされる", m:"terpaksa …", e:"台風のため、試合は中止を余儀なくされた。", t:"Karena topan, pertandingan terpaksa dibatalkan."},
+  {p:"〜極まりない", m:"sangat sekali (negatif)", e:"彼の態度は失礼極まりない。", t:"Sikapnya sangat tidak sopan."},
+  {p:"〜たりとも", m:"walau hanya … (pun tidak)", e:"一円たりとも無駄にはできない。", t:"Walau satu yen pun tidak boleh dibuang percuma."},
+  {p:"〜とばかりに", m:"seolah-olah berkata …", e:"彼は今だとばかりに反論を始めた。", t:"Seolah berkata 'sekarang saatnya', dia mulai membantah."},
+  {p:"〜をものともせず", m:"tanpa gentar terhadap …", e:"彼は怪我をものともせず、最後まで走り抜いた。", t:"Tanpa gentar pada cederanya, dia berlari sampai akhir."},
+  {p:"〜に至っては", m:"bahkan (kasus yang paling ekstrem)", e:"兄も遅刻したが、弟に至っては来なかった。", t:"Kakak terlambat, bahkan adiknya tidak datang sama sekali."}
+];
+
+const VOCAB = [
+  {w:"曖昧",r:"あいまい",m:"samar, ambigu",e:"曖昧な返事をする"},
+  {w:"斡旋",r:"あっせん",m:"perantaraan, penyaluran (kerja)",e:"仕事を斡旋する"},
+  {w:"安堵",r:"あんど",m:"lega",e:"無事と聞いて安堵した"},
+  {w:"遺憾",r:"いかん",m:"menyesalkan, disayangkan",e:"遺憾の意を表す"},
+  {w:"意気込み",r:"いきごみ",m:"semangat, tekad",e:"試合への意気込みを語る"},
+  {w:"一環",r:"いっかん",m:"bagian dari (rangkaian)",e:"研修の一環として"},
+  {w:"憤り",r:"いきどおり",m:"kemarahan, kegeraman",e:"不正に憤りを感じる"},
+  {w:"円滑",r:"えんかつ",m:"lancar, mulus",e:"会議を円滑に進める"},
+  {w:"懸念",r:"けねん",m:"kekhawatiran",e:"景気の悪化が懸念される"},
+  {w:"顕著",r:"けんちょ",m:"mencolok, nyata",e:"効果が顕著に表れる"},
+  {w:"貢献",r:"こうけん",m:"kontribusi",e:"社会に貢献する"},
+  {w:"根拠",r:"こんきょ",m:"dasar, alasan (bukti)",e:"根拠のない噂"},
+  {w:"是正",r:"ぜせい",m:"koreksi, perbaikan",e:"格差を是正する"},
+  {w:"措置",r:"そち",m:"tindakan, langkah",e:"適切な措置をとる"},
+  {w:"妥協",r:"だきょう",m:"kompromi",e:"妥協を許さない"},
+  {w:"抜本的",r:"ばっぽんてき",m:"mendasar, radikal",e:"抜本的な改革"},
+  {w:"踏まえる",r:"ふまえる",m:"berdasarkan, mempertimbangkan",e:"現状を踏まえて判断する"},
+  {w:"覆す",r:"くつがえす",m:"membalikkan, menggulingkan",e:"判決を覆す"},
+  {w:"携わる",r:"たずさわる",m:"terlibat dalam (pekerjaan)",e:"教育に携わる"},
+  {w:"培う",r:"つちかう",m:"memupuk, membina",e:"経験を通して培った力"},
+  {w:"賄う",r:"まかなう",m:"menutupi (biaya), mencukupi",e:"生活費をバイトで賄う"},
+  {w:"免れる",r:"まぬがれる",m:"terhindar dari, lolos dari",e:"責任を免れる"},
+  {w:"目論む",r:"もくろむ",m:"merencanakan (diam-diam)",e:"一攫千金を目論む"},
+  {w:"漠然",r:"ばくぜん",m:"samar-samar, tidak jelas",e:"漠然とした不安"},
+  {w:"煩わしい",r:"わずらわしい",m:"merepotkan, menjengkelkan",e:"煩わしい手続き"},
+  {w:"潔い",r:"いさぎよい",m:"ksatria, berbesar hati (mengakui)",e:"潔く負けを認める"},
+  {w:"著しい",r:"いちじるしい",m:"mencolok, luar biasa",e:"著しい成長"},
+  {w:"紛れもない",r:"まぎれもない",m:"tidak diragukan lagi",e:"紛れもない事実"},
+  {w:"頑な",r:"かたくな",m:"keras kepala, kukuh",e:"頑なに拒む"},
+  {w:"赴く",r:"おもむく",m:"pergi menuju, bertugas ke",e:"現地に赴く"},
+  {w:"阻む",r:"はばむ",m:"menghalangi",e:"行く手を阻む"},
+  {w:"促す",r:"うながす",m:"mendorong, mendesak",e:"注意を促す"},
+  {w:"滞る",r:"とどこおる",m:"tertunda, macet (pembayaran dll.)",e:"支払いが滞る"},
+  {w:"把握",r:"はあく",m:"memahami, menguasai (situasi)",e:"状況を把握する"},
+  {w:"発足",r:"ほっそく",m:"pendirian, peluncuran (organisasi)",e:"新組織が発足する"},
+  {w:"一律",r:"いちりつ",m:"seragam, merata",e:"一律に値上げする"},
+  {w:"概ね",r:"おおむね",m:"pada umumnya, kurang lebih",e:"概ね良好だ"},
+  {w:"甚だしい",r:"はなはだしい",m:"sangat, keterlaluan",e:"誤解も甚だしい"},
+  {w:"妥当",r:"だとう",m:"tepat, wajar",e:"妥当な判断"},
+  {w:"逸脱",r:"いつだつ",m:"penyimpangan",e:"規則から逸脱する"}
+];
+
+const store = {
+  get(k,d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d }catch(e){ return d } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch(e){} }
+};
+let doneG = new Set(store.get("n1_doneG", []));
+let doneV = new Set(store.get("n1_doneV", []));
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function updateStats(){
+  document.getElementById("st-g").textContent = `${doneG.size} / ${GRAMMAR.length}`;
+  document.getElementById("st-v").textContent = `${doneV.size} / ${VOCAB.length}`;
+  const q = store.get("n1_lastQuiz", null);
+  document.getElementById("st-q").textContent = q ? `${q} / 10` : "–";
+}
+
+/* tabs */
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === b.dataset.tab));
+  if (b.dataset.tab === "quiz" && !quizStarted) startQuiz();
+  window.scrollTo({top:0});
+});
+
+/* grammar */
+function renderGrammar(){
+  const q = document.getElementById("g-search").value.trim().toLowerCase();
+  const list = GRAMMAR.filter(g => !q || (g.p+g.m+g.e+g.t).toLowerCase().includes(q));
+  document.getElementById("g-count").textContent = `${list.length} pola`;
+  document.getElementById("g-list").innerHTML = list.map(g => `
+    <div class="card ${doneG.has(g.p)?"done":""}">
+      <div class="g-head">
+        <div class="g-pat jp">${esc(g.p)}</div>
+        <label class="chk"><input type="checkbox" data-g="${esc(g.p)}" ${doneG.has(g.p)?"checked":""}> Sudah hafal</label>
+      </div>
+      <div class="g-mean">${esc(g.m)}</div>
+      <div class="ex"><div class="jp">${esc(g.e)}</div><div class="tr">${esc(g.t)}</div></div>
+    </div>`).join("");
+  document.querySelectorAll("[data-g]").forEach(c => c.onchange = () => {
+    c.checked ? doneG.add(c.dataset.g) : doneG.delete(c.dataset.g);
+    store.set("n1_doneG",[...doneG]); renderGrammar(); updateStats();
+  });
+}
+document.getElementById("g-search").oninput = renderGrammar;
+
+/* vocab */
+function renderVocab(){
+  const q = document.getElementById("v-search").value.trim().toLowerCase();
+  const list = VOCAB.filter(v => !q || (v.w+v.r+v.m+v.e).toLowerCase().includes(q));
+  document.getElementById("v-count").textContent = `${list.length} kata`;
+  document.getElementById("v-list").innerHTML = list.map(v => `
+    <div class="card ${doneV.has(v.w)?"done":""}">
+      <div class="g-head">
+        <div><span class="g-pat jp">${esc(v.w)}</span> <span class="jp" style="color:var(--red);margin-left:6px">${esc(v.r)}</span></div>
+        <label class="chk"><input type="checkbox" data-v="${esc(v.w)}" ${doneV.has(v.w)?"checked":""}> Sudah hafal</label>
+      </div>
+      <div style="margin:4px 0">${esc(v.m)}</div>
+      <div class="ex"><div class="jp">${esc(v.e)}</div></div>
+    </div>`).join("");
+  document.querySelectorAll("[data-v]").forEach(c => c.onchange = () => {
+    c.checked ? doneV.add(c.dataset.v) : doneV.delete(c.dataset.v);
+    store.set("n1_doneV",[...doneV]); renderVocab(); updateStats();
+  });
+}
+document.getElementById("v-search").oninput = renderVocab;
+
+/* flashcards */
+let fcOrder = VOCAB.map((_,i)=>i), fcI = 0;
+const shuffle = a => { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
+function showFc(){
+  const v = VOCAB[fcOrder[fcI]];
+  document.getElementById("fc").classList.remove("flip");
+  setTimeout(()=>{
+    document.getElementById("fc-word").textContent = v.w;
+    document.getElementById("fc-read").textContent = v.r;
+    document.getElementById("fc-mean").textContent = v.m;
+    document.getElementById("fc-ex").textContent = v.e;
+  }, 150);
+  document.getElementById("fc-pos").textContent = `${fcI+1} / ${VOCAB.length}`;
+}
+document.getElementById("fc").onclick = e => e.currentTarget.classList.toggle("flip");
+document.getElementById("fc-next").onclick = () => { fcI = (fcI+1)%VOCAB.length; showFc(); };
+document.getElementById("fc-prev").onclick = () => { fcI = (fcI-1+VOCAB.length)%VOCAB.length; showFc(); };
+document.getElementById("fc-shuffle").onclick = () => { shuffle(fcOrder); fcI = 0; showFc(); };
+
+/* quiz */
+let quizStarted = false, qs = [], qi = 0, score = 0;
+function makeQuestions(){
+  const pool = [
+    ...GRAMMAR.map(g => ({prompt:g.p, sub:"Arti pola tata bahasa ini?", ans:g.m, src:GRAMMAR.map(x=>x.m)})),
+    ...VOCAB.map(v => ({prompt:v.w, sub:"Arti kata ini? ("+v.r+")", ans:v.m, src:VOCAB.map(x=>x.m)}))
+  ];
+  return shuffle(pool).slice(0,10).map(q => {
+    const wrong = shuffle(q.src.filter(m => m !== q.ans)).slice(0,3);
+    return {...q, opts: shuffle([q.ans, ...wrong])};
+  });
+}
+function startQuiz(){ quizStarted = true; qs = makeQuestions(); qi = 0; score = 0; showQ(); }
+function showQ(){
+  const box = document.getElementById("q-box");
+  if (qi >= qs.length){
+    store.set("n1_lastQuiz", score); updateStats();
+    box.innerHTML = `<div class="card" style="text-align:center;padding:32px">
+      <div class="hint">Hasil kuis</div>
+      <div style="font-size:48px;font-weight:700">${score} / ${qs.length}</div>
+      <p>${score>=8?"Mantap! すごい！":score>=5?"Lumayan, terus latihan! 頑張って！":"Ayo ulangi lagi, pasti bisa! ファイト！"}</p>
+      <button class="btn" id="q-again">Main lagi</button></div>`;
+    document.getElementById("q-again").onclick = startQuiz;
+    return;
+  }
+  const q = qs[qi];
+  box.innerHTML = `
+    <div class="q-meta"><span>Soal ${qi+1} / ${qs.length}</span><span>Skor: ${score}</span></div>
+    <div class="prog"><span style="width:${qi/qs.length*100}%"></span></div>
+    <div class="q-prompt jp">${esc(q.prompt)}</div>
+    <div class="q-sub jp">${esc(q.sub)}</div>
+    <div class="opts">${q.opts.map(o=>`<button class="opt">${esc(o)}</button>`).join("")}</div>`;
+  box.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    const right = b.textContent === q.ans;
+    if (right) score++;
+    box.querySelectorAll(".opt").forEach(x => {
+      x.disabled = true;
+      if (x.textContent === q.ans) x.classList.add("ok");
+    });
+    if (!right) b.classList.add("ng");
+    setTimeout(()=>{ qi++; showQ(); }, right ? 700 : 1500);
+  });
+}
+
+renderGrammar(); renderVocab(); showFc(); updateStats();
+</script>
+</body>
+</html>
