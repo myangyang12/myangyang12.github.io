@@ -63,7 +63,9 @@ h3{font-size:16px;margin:0 0 10px}
 /* cards & grid */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
 .grid{display:grid;gap:14px}
-.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.stat b small{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0}
+@media(max-width:480px){.g4{grid-template-columns:1fr 1fr;gap:10px}.stat-time{grid-column:span 2}.stat b{font-size:24px}.g4 .stat{padding:14px}}
 .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .stat b{font-size:30px;display:block;line-height:1.1;letter-spacing:-1px}
 .stat .lbl{color:var(--muted);font-size:13px;margin-top:4px}
@@ -177,6 +179,33 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 .credit{font-size:12px;line-height:1.25;color:var(--muted);text-align:right;margin-right:4px}
 .credit b{color:var(--ink);font-weight:700}
 @media(max-width:480px){.credit{font-size:10px;margin-right:0}.top .icon-btn{width:36px;height:36px;font-size:16px}}
+
+.cal-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.cal-nav{display:flex;gap:6px;align-items:center}
+.cal-nav b{min-width:130px;text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-h{text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding-bottom:2px}
+.cal-d{height:62px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;position:relative;padding:2px;color:var(--ink)}
+.cal-d span{font-size:14px;font-weight:700;line-height:1.1}
+.cal-d small{font-size:10px;color:var(--muted);line-height:1.1;min-height:11px}
+.cal-d i{position:absolute;top:1px;right:3px;font-size:9px;font-style:normal}
+.cal-d.l1{background:color-mix(in srgb,var(--green) 18%,var(--card))}
+.cal-d.l2{background:color-mix(in srgb,var(--green) 38%,var(--card))}
+.cal-d.l3{background:color-mix(in srgb,var(--green) 62%,var(--card));color:#fff}
+.cal-d.l4{background:var(--green);color:#fff}
+.cal-d.l3 small,.cal-d.l4 small{color:rgba(255,255,255,.85)}
+.cal-d.today{outline:2px solid var(--red);outline-offset:1px}
+.cal-d.sel{box-shadow:0 0 0 3px var(--gold)}
+.cal-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.cal-sum div{background:var(--bg2);border-radius:12px;padding:10px;text-align:center}
+.cal-sum b{display:block;font-size:16px}
+.cal-sum span{font-size:11px;color:var(--muted)}
+.cal-detail{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--bg2);font-size:14px}
+.cal-split{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:4px;color:var(--muted)}
+.cal-split b{color:var(--ink)}
+.cal-legend{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted)}
+.cal-legend i{width:12px;height:12px;border-radius:3px;display:inline-block;background:var(--bg2);border:1px solid var(--line)}
+@media(max-width:480px){.cal{gap:3px}.cal-d{height:auto;aspect-ratio:1/1;border-radius:7px}.cal-d span{font-size:12px}.cal-d small{font-size:9px}.cal-sum{grid-template-columns:repeat(2,1fr)}}
 .lang-tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;box-shadow:var(--shadow)}
 .lang-tabs .lt{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;font-weight:700;font-size:14px;color:var(--muted);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
 .lang-tabs .lt:hover{color:var(--ink);background:var(--bg2)}
@@ -220,9 +249,20 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
     <div class="card stat"><b id="st-today">0 / 20</b><div class="lbl">⚡ Target hari ini</div><div class="ring"><span id="st-today-bar" style="background:var(--gold)"></span></div></div>
     <div class="card stat"><b id="st-total">0%</b><div class="lbl">🎓 Total dikuasai</div><div class="ring"><span id="st-total-bar" style="background:var(--green)"></span></div></div>
     <div class="card stat"><b id="st-best">–</b><div class="lbl">🏆 Skor kuis terbaik</div></div>
+    <div class="card stat stat-time"><b id="st-time">0 / 30 mnt</b><div class="lbl">⏱️ Waktu belajar hari ini</div><div class="ring"><span id="st-time-bar" style="background:var(--blue)"></span></div><div class="lbl" id="st-time-sub" style="margin-top:6px"></div></div>
   </div>
 
-  <div class="card" style="margin-bottom:14px">
+    <div class="card" style="margin-bottom:14px">
+    <div class="cal-top">
+      <h3 style="margin:0">📅 Kalender belajar</h3>
+      <div class="cal-nav"><button class="mini" id="cal-prev">‹</button><b id="cal-title"></b><button class="mini" id="cal-next">›</button><button class="chip" id="cal-today">Hari ini</button></div>
+    </div>
+    <div class="cal" id="cal"></div>
+    <div class="cal-legend" style="margin-top:10px">Sedikit <i></i><i class="cal-d l1" style="aspect-ratio:auto;padding:0"></i><i class="cal-d l2" style="aspect-ratio:auto;padding:0"></i><i class="cal-d l3" style="aspect-ratio:auto;padding:0"></i><i class="cal-d l4" style="aspect-ratio:auto;padding:0"></i> Banyak · 🎯 = target waktu tercapai</div>
+    <div class="cal-sum" id="cal-sum"></div>
+    <div class="cal-detail" id="cal-detail"></div>
+  </div>
+<div class="card" style="margin-bottom:14px">
     <div class="item-h"><span class="pill">✨ Kata hari ini</span><button class="mini" id="wotd-say" title="Dengarkan">🔊</button></div>
     <div class="wotd" style="margin-top:12px">
       <div class="big jp" id="wotd-w"></div>
@@ -418,6 +458,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
         <button class="chip" data-v="0">Tampilkan saat tombol ditekan</button>
         <button class="chip" data-v="1">Selalu tampilkan</button>
       </div>
+      <label>Target waktu belajar per hari</label>
+      <div class="chips" id="set-time"><button class="chip" data-v="15">15 mnt</button><button class="chip" data-v="30">30 mnt</button><button class="chip" data-v="45">45 mnt</button><button class="chip" data-v="60">60 mnt</button><button class="chip" data-v="90">90 mnt</button></div>
       <label>Kecepatan suara</label>
       <div class="chips" id="set-rate">
         <button class="chip" data-v="0.7">Lambat</button>
@@ -940,6 +982,66 @@ function refreshAll(){ renderLists(); renderExam(); renderHome(); if(FC.items) s
 applyTheme(); renderSettings(); renderWotd(); renderLists(); renderExam(); renderHome(); buildFc(false);
 
 const h = location.hash.slice(1); if(h && document.getElementById(h)) go(h);
+
+const LANG="jp";
+/* ================= WAKTU BELAJAR & KALENDER (dipakai bersama halaman Jepang & Inggris) ================= */
+const TKEY = "dojo_time_v1";
+const CAL = { y:new Date().getFullYear(), m:new Date().getMonth(), sel:today(), last:Date.now() };
+function tLoad(){ try{ return Object.assign({days:{},goal:30}, JSON.parse(localStorage.getItem(TKEY))||{}); }catch(e){ return {days:{},goal:30}; } }
+function tSave(T){ try{ localStorage.setItem(TKEY, JSON.stringify(T)); }catch(e){} }
+const fmtMin = s => { const m=Math.round(s/60); return m>=60 ? `${Math.floor(m/60)} j ${m%60} mnt` : `${m} mnt`; };
+["pointerdown","keydown","touchstart","scroll","wheel"].forEach(ev=>addEventListener(ev,()=>{ CAL.last=Date.now(); },{passive:true}));
+setInterval(()=>{
+  const playing = typeof AUD!=="undefined" && AUD.cur && !AUD.cur.paused;
+  if(document.visibilityState!=="visible") return;
+  if(Date.now()-CAL.last>90000 && !playing) return;          // tidak dihitung kalau diam > 90 detik
+  const T=tLoad(), d=today(); T.days[d]=T.days[d]||{jp:0,en:0}; T.days[d][LANG]+=5; tSave(T);
+  if(document.getElementById("home")?.classList.contains("on")) renderTimeStat();
+},5000);
+function otherActs(d){
+  const get=k=>{ try{ return (JSON.parse(localStorage.getItem(k))||{}).days?.[d]||0; }catch(e){ return 0; } };
+  return {jp:get("n1dojo_v2"), en:get("en_dojo_v1")};
+}
+function renderTimeStat(){
+  const T=tLoad(), t=T.days[today()]||{jp:0,en:0}, sec=t.jp+t.en, g=T.goal*60;
+  const el=document.getElementById("st-time"); if(!el) return;
+  el.innerHTML=`${Math.round(sec/60)} <small>/ ${T.goal} mnt</small>`;
+  document.getElementById("st-time-bar").style.width=Math.min(100,sec/g*100)+"%";
+  document.getElementById("st-time-sub").textContent=`🇯🇵 ${Math.round(t.jp/60)} · 🇬🇧 ${Math.round(t.en/60)} mnt`;
+  renderCalendar();
+}
+function renderCalendar(){
+  const box=document.getElementById("cal"); if(!box) return;
+  const T=tLoad(), g=T.goal*60, first=new Date(CAL.y,CAL.m,1), nDays=new Date(CAL.y,CAL.m+1,0).getDate();
+  const lead=(first.getDay()+6)%7; // mulai Senin
+  const bulan=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+  document.getElementById("cal-title").textContent=`${bulan[CAL.m]} ${CAL.y}`;
+  let cells=["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(x=>`<div class="cal-h">${x}</div>`).join("");
+  for(let i=0;i<lead;i++) cells+=`<div></div>`;
+  let tot=0, days=0, best=0;
+  for(let d=1; d<=nDays; d++){
+    const key=new Date(CAL.y,CAL.m,d).toLocaleDateString("sv"), t=T.days[key]||{jp:0,en:0}, sec=t.jp+t.en, acts=otherActs(key);
+    const studied = sec>=60 || acts.jp+acts.en>0;
+    if(sec>0){ tot+=sec; best=Math.max(best,sec); } if(studied) days++;
+    const lvl = sec===0 ? (studied?1:0) : sec>=g ? 4 : sec>=g*.6 ? 3 : sec>=g*.3 ? 2 : 1;
+    cells+=`<button class="cal-d l${lvl} ${key===today()?"today":""} ${key===CAL.sel?"sel":""}" data-day="${key}" title="${key}">
+      <span>${d}</span><small>${sec>=60?Math.round(sec/60)+"m":studied?"✓":""}</small>${sec>=g?'<i>🎯</i>':""}</button>`;
+  }
+  box.innerHTML=cells;
+  box.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{ CAL.sel=b.dataset.day; renderCalendar(); });
+  document.getElementById("cal-sum").innerHTML=`<div><b>${fmtMin(tot)}</b><span>Total bulan ini</span></div><div><b>${days} hari</b><span>Hari belajar</span></div><div><b>${days?fmtMin(tot/days):"0 mnt"}</b><span>Rata-rata/hari</span></div><div><b>${fmtMin(best)}</b><span>Rekor harian</span></div>`;
+  const t=T.days[CAL.sel]||{jp:0,en:0}, a=otherActs(CAL.sel), dt=new Date(CAL.sel+"T00:00");
+  const hari=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+  document.getElementById("cal-detail").innerHTML=`<b>${hari[dt.getDay()]}, ${dt.getDate()} ${bulan[dt.getMonth()]} ${dt.getFullYear()}</b>
+    <div class="cal-split"><span>🇯🇵 Jepang: <b>${fmtMin(t.jp)}</b> · ${a.jp} aktivitas</span><span>🇬🇧 Inggris: <b>${fmtMin(t.en)}</b> · ${a.en} aktivitas</span><span>⏱️ Total: <b>${fmtMin(t.jp+t.en)}</b> ${t.jp+t.en>=g?"· 🎯 target tercapai":""}</span></div>`;
+}
+document.getElementById("cal-prev").onclick=()=>{ CAL.m--; if(CAL.m<0){CAL.m=11;CAL.y--;} renderCalendar(); };
+document.getElementById("cal-next").onclick=()=>{ CAL.m++; if(CAL.m>11){CAL.m=0;CAL.y++;} renderCalendar(); };
+document.getElementById("cal-today").onclick=()=>{ const n=new Date(); CAL.y=n.getFullYear(); CAL.m=n.getMonth(); CAL.sel=today(); renderCalendar(); };
+function renderTimeGoal(){ const T=tLoad(); document.querySelectorAll("#set-time .chip").forEach(c=>c.classList.toggle("on",+c.dataset.v===T.goal)); }
+document.querySelectorAll("#set-time .chip").forEach(c=>c.onclick=()=>{ const T=tLoad(); T.goal=+c.dataset.v; tSave(T); renderTimeGoal(); renderTimeStat(); });
+renderTimeGoal(); renderTimeStat();
+
 </script>
 </body>
 </html>
