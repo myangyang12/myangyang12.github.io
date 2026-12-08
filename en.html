@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Dojo — Belajar Bahasa Inggris bareng YangYang</title>
+<meta name="description" content="Belajar bahasa Inggris percakapan sehari-hari: kosakata, frasa, grammar, flashcard, dan kuis dengan arti Bahasa Indonesia.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232d6fd6'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>A</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f4ee; --bg2:#efeae1; --card:#ffffff; --ink:#1d1b18; --muted:#6f695f; --line:#e6dfd3;
+  --red:#c8372d; --red2:#a92a21; --red-soft:#fbe9e6; --green:#2f7d4f; --green-soft:#e3f2e9;
+  --gold:#d4a017; --gold-soft:#fdf4dc; --blue:#2d5fc8; --blue-soft:#e7eefc;
+  --shadow:0 1px 2px rgba(30,20,10,.04),0 4px 16px rgba(30,20,10,.05);
+  --r:16px;
+}
+[data-theme="dark"]{
+  --bg:#13110d; --bg2:#1b1813; --card:#201c16; --ink:#f2ede4; --muted:#a8a093; --line:#342e25;
+  --red:#ec5a4e; --red2:#ff7366; --red-soft:#3a1f1b; --green:#5ec489; --green-soft:#183022;
+  --gold:#f0c040; --gold-soft:#3a3016; --blue:#7aa2ff; --blue-soft:#1c2540;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+.jp{font-family:"Noto Sans JP",sans-serif}
+button{font:inherit;color:inherit}
+a{color:var(--red)}
+
+/* header */
+.hero{background:radial-gradient(1200px 300px at 80% -50%,var(--red-soft),transparent),var(--bg);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero::after{content:"日本語能力試験";position:absolute;right:-10px;bottom:-34px;font-family:"Noto Sans JP";font-weight:900;font-size:110px;color:var(--ink);opacity:.035;white-space:nowrap;pointer-events:none}
+.hero .in{max-width:960px;margin:0 auto;padding:22px 20px 26px;position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.3px}
+.brand .logo{width:34px;height:34px;border-radius:10px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:"Noto Sans JP";font-weight:900}
+.icon-btn.on{border-color:var(--red);background:var(--red-soft)}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;font-size:18px}
+.hero h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:26px 0 8px;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{color:var(--muted);margin:0;max-width:560px}
+
+/* nav */
+nav{border-bottom:1px solid var(--line);background:var(--bg)}
+nav .in{max-width:960px;margin:0 auto;padding:16px 20px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+nav .in button{flex:0 0 calc((100% - 30px)/4)}
+nav button{background:var(--card);border:1.5px solid var(--line);border-radius:14px;color:var(--ink);font-weight:700;font-size:14px;padding:14px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:var(--shadow);transition:transform .12s,border-color .15s,background .15s}
+nav button .ic{font-size:26px;line-height:1}
+nav button:hover{border-color:var(--muted);transform:translateY(-2px)}
+nav button.on{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+@media(max-width:480px){nav .in{gap:8px;padding:12px}nav .in button{flex-basis:calc((100% - 24px)/4)}nav button{font-size:12px;padding:11px 4px}nav button .ic{font-size:22px}}
+
+main{max-width:960px;margin:0 auto;padding:24px 20px 70px}
+section{display:none;animation:fade .25s ease} section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:22px;margin:0 0 14px;letter-spacing:-.4px}
+h3{font-size:16px;margin:0 0 10px}
+.muted{color:var(--muted)} .small{font-size:13px}
+
+/* cards & grid */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.stat b{font-size:30px;display:block;line-height:1.1;letter-spacing:-1px}
+.stat .lbl{color:var(--muted);font-size:13px;margin-top:4px}
+.ring{height:7px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-top:10px}
+.ring span{display:block;height:100%;border-radius:99px;transition:width .5s}
+
+.wotd{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.wotd .big{font-size:52px;font-weight:900;line-height:1}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--red-soft);color:var(--red)}
+.pill.g{background:var(--green-soft);color:var(--green)} .pill.y{background:var(--gold-soft);color:var(--gold)} .pill.b{background:var(--blue-soft);color:var(--blue)}
+
+.chart{display:flex;align-items:flex-end;gap:6px;height:110px;padding-top:6px}
+.chart .bar{flex:1;background:var(--red);border-radius:6px 6px 2px 2px;min-height:4px;position:relative;opacity:.85}
+.chart .bar span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted)}
+.week{display:flex;gap:6px}
+.week div{flex:1;text-align:center;font-size:11px;color:var(--muted)}
+.week i{display:block;height:28px;border-radius:8px;background:var(--bg2);margin-bottom:4px}
+.week i.on{background:var(--green)}
+
+/* toolbar */
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+input[type=search],select{padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+input[type=search]{flex:1;min-width:200px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);padding:7px 12px;border-radius:99px;cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--muted);font-size:13px;margin-left:auto}
+
+/* item cards */
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:10px;transition:background .2s,border-color .2s}
+.item.done{background:var(--green-soft);border-color:transparent}
+.item-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.item .t{font-size:22px;font-weight:700}
+.item .rd{color:var(--red);font-weight:500;margin-left:8px}
+.item .mean{color:var(--red);font-weight:600;margin:2px 0 8px}
+.item .mean.plain{color:var(--ink);font-weight:500}
+.hide-mean .mean,.hide-mean .tr{filter:blur(6px);cursor:pointer;user-select:none;transition:filter .2s}
+.hide-mean .revealed .mean,.hide-mean .revealed .tr{filter:none}
+.ex{border-left:3px solid var(--line);padding-left:12px;margin-top:6px}
+.ex .jp{font-size:16px}
+.ex .tr{color:var(--muted);font-size:14px;margin-top:4px}
+.tr-btn{margin-top:6px;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:99px;padding:3px 11px;font-size:12px;font-weight:700;cursor:pointer}
+.tr-btn:hover{color:var(--ink);border-color:var(--muted)}
+.tr-btn.on{background:var(--blue-soft);color:var(--blue);border-color:transparent}
+.tr .auto{font-size:11px;opacity:.7}
+.fc-tr{margin-top:8px;font-size:14px;color:var(--muted)}
+.acts{display:flex;gap:4px;align-items:center;flex-shrink:0}
+.mini{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;font-size:15px;transition:transform .1s}
+.mini:active{transform:scale(.92)}
+.mini.on-fav{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
+.mini.on-done{background:var(--green);border-color:var(--green);color:#fff}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.kcard{text-align:center;padding:18px 14px}
+.kcard .kj{font-size:clamp(30px,6vw,40px);font-weight:700;line-height:1.2;word-break:keep-all}
+.kcard .rr{font-size:13px;color:var(--muted);margin:6px 0}
+.kcard .acts{justify-content:center;margin-top:10px}
+
+/* buttons */
+.btn{background:var(--red);color:#fff;border:none;border-radius:12px;padding:12px 20px;font-weight:700;cursor:pointer;transition:background .15s,transform .1s}
+.btn:hover{background:var(--red2)} .btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--bg2)}
+.btn.green{background:var(--green)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* flashcards */
+.fc-wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
+.fc{width:100%;max-width:560px;height:320px;perspective:1200px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;box-shadow:var(--shadow)}
+.fc-back{transform:rotateY(180deg);background:linear-gradient(160deg,var(--card),var(--red-soft))}
+.fc-word{font-size:clamp(34px,8vw,60px);font-weight:800}
+.fc-read{font-size:22px;color:var(--red);font-weight:500}
+.fc-mean{font-size:20px;margin-top:8px;font-weight:600}
+.fc-ex{color:var(--muted);font-size:15px;margin-top:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;font-size:11px;background:var(--card)}
+
+/* quiz */
+.setup label{display:block;font-weight:700;font-size:14px;margin:14px 0 8px}
+.q-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:8px}
+.prog{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:0 0 18px}
+.prog span{display:block;height:100%;background:var(--green);transition:width .3s}
+.q-prompt{font-size:clamp(24px,6vw,38px);font-weight:800;text-align:center;margin:20px 0 6px;line-height:1.35}
+.q-prompt .blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--red);margin:0 4px}
+.q-sub{text-align:center;color:var(--muted);margin-bottom:20px}
+.opts{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:640px){.opts{grid-template-columns:1fr 1fr}}
+.opt{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;display:flex;gap:10px;align-items:center;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--muted)}
+.opt .n{width:24px;height:24px;border-radius:7px;background:var(--bg2);display:grid;place-items:center;font-size:12px;font-weight:700;flex-shrink:0;color:var(--muted)}
+.opt.ok{background:var(--green-soft);border-color:var(--green)}
+.opt.ng{background:var(--red-soft);border-color:var(--red)}
+.feedback{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--bg2);display:none}
+.feedback.show{display:block}
+.combo{font-weight:800;color:var(--gold)}
+.result-big{font-size:64px;font-weight:900;letter-spacing:-2px;line-height:1}
+.miss{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.miss:last-child{border-bottom:none}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-weight:600;font-size:14px;transition:transform .3s;z-index:50;box-shadow:var(--shadow)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40px;border-top:1px solid var(--line)}
+.confetti{position:fixed;top:-10px;width:9px;height:14px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+
+.lang-tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;box-shadow:var(--shadow)}
+.lang-tabs .lt{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;font-weight:700;font-size:14px;color:var(--muted);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.lang-tabs .lt:hover{color:var(--ink);background:var(--bg2)}
+.lang-tabs .lt.on{background:var(--red);color:#fff}
+@media(max-width:480px){.lang-tabs .lt{padding:7px 10px;font-size:13px}.lt-full{display:none}}
+
+:root{--red:#2d6fd6;--red2:#1f58b5;--red-soft:#e6eefc}
+[data-theme="dark"]{--red:#6f9dff;--red2:#8db2ff;--red-soft:#1c2846}
+.hero::after{content:"Practice makes perfect";font-family:"Plus Jakarta Sans",sans-serif;font-size:90px;bottom:-24px}
+</style>
+</head>
+<body>
+
+<div class="hero"><div class="in">
+  <div class="top">
+    <div class="lang-tabs">
+      <a class="lt" href="index.html">🇯🇵 <span><span class="lt-full">Bahasa </span>Jepang</span></a>
+      <a class="lt on" href="en.html">🇬🇧 <span><span class="lt-full">Bahasa </span>Inggris</span></a>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="icon-btn" id="theme-btn" title="Ganti tema">🌙</button>
+      <button class="icon-btn" id="settings-btn" title="Pengaturan">⚙️</button>
+    </div>
+  </div>
+  <h1>Ngobrol <em>bahasa Inggris</em><br>dengan percaya diri.</h1>
+  <p>Kosakata, frasa, dan grammar percakapan sehari-hari dengan arti Bahasa Indonesia, plus flashcard, kuis, audio, dan pelacak progres.</p>
+</div></div>
+
+<nav><div class="in">
+  <button data-tab="home" class="on"><span class="ic">🏠</span><span>Beranda</span></button>
+  <button data-tab="vocab"><span class="ic">📗</span><span>Kosakata</span></button>
+  <button data-tab="phrase"><span class="ic">💬</span><span>Frasa</span></button>
+  <button data-tab="grammar"><span class="ic">📘</span><span>Grammar</span></button>
+  <button data-tab="flash"><span class="ic">🃏</span><span>Flashcard</span></button>
+  <button data-tab="quiz"><span class="ic">🎯</span><span>Kuis</span></button>
+</div></nav>
+
+<main>
+<section id="home" class="on">
+  <div class="grid g4" style="margin-bottom:14px">
+    <div class="card stat"><b id="st-streak">0</b><div class="lbl">🔥 Hari beruntun</div></div>
+    <div class="card stat"><b id="st-today">0 / 20</b><div class="lbl">⚡ Target hari ini</div><div class="ring"><span id="st-today-bar" style="background:var(--gold)"></span></div></div>
+    <div class="card stat"><b id="st-total">0%</b><div class="lbl">🎓 Total dikuasai</div><div class="ring"><span id="st-total-bar" style="background:var(--green)"></span></div></div>
+    <div class="card stat"><b id="st-best">–</b><div class="lbl">🏆 Skor kuis terbaik</div></div>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="item-h"><span class="pill">✨ Frasa hari ini</span><button class="mini" id="potd-say" title="Dengarkan">🔊</button></div>
+    <div style="margin-top:12px">
+      <div style="font-size:clamp(24px,5vw,34px);font-weight:800;letter-spacing:-.5px" id="potd-p"></div>
+      <div style="font-weight:600;color:var(--red);margin-top:4px" id="potd-m"></div>
+      <div class="muted small" id="potd-c"></div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-bottom:14px">
+    <div class="card"><h3>Progres per kategori</h3><div id="cat-progress"></div></div>
+    <div class="card">
+      <h3>Aktivitas 7 hari terakhir</h3><div class="week" id="week"></div>
+      <h3 style="margin-top:18px">Riwayat skor kuis</h3><div class="chart" id="chart"></div>
+      <div class="muted small" id="chart-empty">Belum ada kuis. Coba di menu Kuis!</div>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>😵 Paling sering salah</h3><div id="hard-list" class="small"></div></div>
+    <div class="card">
+      <h3>🚀 Mulai cepat</h3>
+      <div class="row" style="justify-content:flex-start">
+        <button class="btn" data-go="quiz">Kuis 10 soal</button>
+        <button class="btn ghost" data-go="flash">Flashcard</button>
+        <button class="btn ghost" id="quick-listen">🎧 Latihan dengar</button>
+      </div>
+      <p class="muted small" style="margin-bottom:0">Tips: tekan 🔊 untuk mendengar pengucapan, ⭐ untuk favorit, dan ✓ kalau sudah hafal.</p>
+    </div>
+  </div>
+</section>
+
+<section id="vocab">
+  <h2>📗 Kosakata percakapan</h2>
+  <div class="bar"><input type="search" id="v-search" placeholder="Cari kata atau arti…"><select id="v-cat"><option value="">Semua topik</option></select></div>
+  <div class="bar">
+    <div class="chips" data-filter="v">
+      <button class="chip on" data-f="all">Semua</button><button class="chip" data-f="todo">Belum hafal</button>
+      <button class="chip" data-f="done">Sudah hafal</button><button class="chip" data-f="fav">⭐ Favorit</button>
+    </div>
+    <button class="chip" data-hide="v">🙈 Sembunyikan arti</button><span class="count" id="v-count"></span>
+  </div>
+  <div id="v-list"></div>
+</section>
+
+<section id="phrase">
+  <h2>💬 Frasa sehari-hari</h2>
+  <div class="bar"><input type="search" id="p-search" placeholder="Cari frasa atau arti…"><select id="p-cat"><option value="">Semua situasi</option></select></div>
+  <div class="bar">
+    <div class="chips" data-filter="p">
+      <button class="chip on" data-f="all">Semua</button><button class="chip" data-f="todo">Belum hafal</button>
+      <button class="chip" data-f="done">Sudah hafal</button><button class="chip" data-f="fav">⭐ Favorit</button>
+    </div>
+    <button class="chip" data-hide="p">🙈 Sembunyikan arti</button><span class="count" id="p-count"></span>
+  </div>
+  <div id="p-list"></div>
+</section>
+
+<section id="grammar">
+  <h2>📘 Grammar penting</h2>
+  <div class="bar"><input type="search" id="g-search" placeholder="Cari grammar…"></div>
+  <div class="bar">
+    <div class="chips" data-filter="g">
+      <button class="chip on" data-f="all">Semua</button><button class="chip" data-f="todo">Belum hafal</button>
+      <button class="chip" data-f="done">Sudah hafal</button><button class="chip" data-f="fav">⭐ Favorit</button>
+    </div>
+    <span class="count" id="g-count"></span>
+  </div>
+  <div id="g-list"></div>
+</section>
+
+<section id="flash">
+  <h2>🃏 Flashcard</h2>
+  <div class="bar">
+    <div class="chips" id="fc-deck"><button class="chip on" data-d="v">Kosakata</button><button class="chip" data-d="p">Frasa</button><button class="chip" data-d="g">Grammar</button></div>
+    <div class="chips" id="fc-scope"><button class="chip on" data-s="all">Semua</button><button class="chip" data-s="todo">Belum hafal</button><button class="chip" data-s="fav">⭐ Favorit</button></div>
+  </div>
+  <div class="fc-wrap">
+    <div class="muted small" id="fc-pos"></div>
+    <div class="fc" id="fc"><div class="fc-in">
+      <div class="fc-face"><div class="fc-word" id="fc-word"></div><div class="muted small" style="margin-top:16px">klik / tekan <span class="kbd">Spasi</span> untuk membalik</div></div>
+      <div class="fc-face fc-back"><div class="fc-mean" id="fc-mean"></div><div class="fc-ex" id="fc-ex"></div><div class="fc-tr" id="fc-tr"></div></div>
+    </div></div>
+    <div class="row">
+      <button class="btn ghost" id="fc-prev">←</button><button class="btn ghost" id="fc-say">🔊</button>
+      <button class="btn ghost" id="fc-shuffle">🔀 Acak</button><button class="btn ghost" id="fc-again">😕 Belum tahu</button>
+      <button class="btn green" id="fc-know">✓ Sudah tahu</button><button class="btn ghost" id="fc-next">→</button>
+    </div>
+    <div class="muted small">Keyboard: <span class="kbd">←</span> <span class="kbd">→</span> pindah · <span class="kbd">Spasi</span> balik · <span class="kbd">K</span> sudah tahu · <span class="kbd">J</span> belum tahu</div>
+  </div>
+</section>
+
+<section id="quiz"><h2>🎯 Kuis</h2><div id="q-box"></div></section>
+
+<section id="settings">
+  <h2>⚙️ Pengaturan</h2>
+  <div class="grid g2">
+    <div class="card setup">
+      <h3>Tampilan & belajar</h3>
+      <label>Tema</label>
+      <div class="chips" id="set-theme"><button class="chip" data-v="auto">Otomatis</button><button class="chip" data-v="light">Terang</button><button class="chip" data-v="dark">Gelap</button></div>
+      <label>Target harian (aktivitas)</label>
+      <div class="chips" id="set-goal"><button class="chip" data-v="10">10</button><button class="chip" data-v="20">20</button><button class="chip" data-v="40">40</button><button class="chip" data-v="60">60</button></div>
+      <label>Arti contoh kalimat</label>
+      <div class="chips" id="set-tr"><button class="chip" data-v="0">Tampilkan saat tombol ditekan</button><button class="chip" data-v="1">Selalu tampilkan</button></div>
+      <label>Kecepatan suara</label>
+      <div class="chips" id="set-rate"><button class="chip" data-v="0.75">Lambat</button><button class="chip" data-v="0.95">Normal</button><button class="chip" data-v="1.1">Cepat</button></div>
+      <label>Logat / suara</label>
+      <div class="chips" id="set-accent"><button class="chip" data-v="en-US">🇺🇸 Amerika</button><button class="chip" data-v="en-GB">🇬🇧 Inggris</button></div>
+      <div class="muted small" id="voice-info" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <h3>Data progres</h3>
+      <p class="muted small">Progres bahasa Inggris disimpan terpisah dari bahasa Jepang, di browser ini.</p>
+      <div class="row" style="justify-content:flex-start">
+        <button class="btn ghost" id="exp">⬇️ Ekspor</button>
+        <label class="btn ghost" style="display:inline-block">⬆️ Impor<input type="file" id="imp" accept="application/json" hidden></label>
+        <button class="btn ghost" id="reset" style="color:var(--red)">🗑️ Reset</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>Dibuat oleh <a href="https://www.tiktok.com/@myangyang12" target="_blank" rel="noopener">@myangyang12</a> · Keep going! 💪</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const EN_VOCAB = [
+ // Sehari-hari
+ {w:"wake up",c:"Sehari-hari",m:"bangun tidur",e:"I usually wake up at six.",t:"Saya biasanya bangun jam enam."},
+ {w:"get ready",c:"Sehari-hari",m:"bersiap-siap",e:"Give me ten minutes to get ready.",t:"Beri aku sepuluh menit untuk bersiap."},
+ {w:"commute",c:"Sehari-hari",m:"perjalanan pulang-pergi kerja",e:"My commute takes about an hour.",t:"Perjalanan ke kantor saya makan waktu sekitar satu jam."},
+ {w:"errand",c:"Sehari-hari",m:"urusan kecil (belanja, ke bank, dll.)",e:"I have a few errands to run this afternoon.",t:"Saya ada beberapa urusan kecil sore ini."},
+ {w:"chore",c:"Sehari-hari",m:"pekerjaan rumah tangga",e:"Doing the laundry is my least favorite chore.",t:"Mencuci baju adalah pekerjaan rumah yang paling tidak saya suka."},
+ {w:"laundry",c:"Sehari-hari",m:"cucian, mencuci pakaian",e:"I'll do the laundry tonight.",t:"Aku akan mencuci baju malam ini."},
+ {w:"groceries",c:"Sehari-hari",m:"bahan makanan / belanjaan dapur",e:"Can you help me carry the groceries?",t:"Bisa bantu aku bawa belanjaan?"},
+ {w:"schedule",c:"Sehari-hari",m:"jadwal",e:"My schedule is pretty busy this week.",t:"Jadwal saya cukup padat minggu ini."},
+ {w:"appointment",c:"Sehari-hari",m:"janji temu (dokter, dll.)",e:"I have a dentist appointment on Friday.",t:"Saya ada janji ke dokter gigi hari Jumat."},
+ {w:"weekend",c:"Sehari-hari",m:"akhir pekan",e:"Any plans for the weekend?",t:"Ada rencana akhir pekan ini?"},
+ {w:"day off",c:"Sehari-hari",m:"hari libur (dari kerja)",e:"Tomorrow is my day off.",t:"Besok hari libur saya."},
+ {w:"nap",c:"Sehari-hari",m:"tidur siang sebentar",e:"I took a short nap after lunch.",t:"Saya tidur sebentar setelah makan siang."},
+ {w:"stay up",c:"Sehari-hari",m:"begadang, tidak tidur",e:"I stayed up late watching a movie.",t:"Saya begadang nonton film."},
+ {w:"exhausted",c:"Sehari-hari",m:"sangat lelah",e:"I'm exhausted after my twelve-hour shift.",t:"Saya capek banget setelah shift dua belas jam."},
+ {w:"shift",c:"Sehari-hari",m:"giliran kerja, shift",e:"I work the night shift this week.",t:"Minggu ini saya kerja shift malam."},
+ // Perasaan
+ {w:"excited",c:"Perasaan",m:"bersemangat, antusias",e:"I'm so excited about the trip!",t:"Aku semangat sekali soal perjalanan itu!"},
+ {w:"nervous",c:"Perasaan",m:"gugup",e:"I always get nervous before an interview.",t:"Saya selalu gugup sebelum wawancara."},
+ {w:"annoyed",c:"Perasaan",m:"kesal, jengkel",e:"He was annoyed because the train was late.",t:"Dia kesal karena keretanya terlambat."},
+ {w:"relieved",c:"Perasaan",m:"lega",e:"I was relieved to hear you got home safely.",t:"Aku lega dengar kamu sampai rumah dengan selamat."},
+ {w:"disappointed",c:"Perasaan",m:"kecewa",e:"She was disappointed with the results.",t:"Dia kecewa dengan hasilnya."},
+ {w:"embarrassed",c:"Perasaan",m:"malu",e:"I was so embarrassed when I tripped.",t:"Aku malu sekali waktu tersandung."},
+ {w:"confused",c:"Perasaan",m:"bingung",e:"I'm a bit confused. Can you explain again?",t:"Aku agak bingung. Bisa jelaskan lagi?"},
+ {w:"grateful",c:"Perasaan",m:"bersyukur, berterima kasih",e:"I'm really grateful for your help.",t:"Saya sangat berterima kasih atas bantuanmu."},
+ {w:"homesick",c:"Perasaan",m:"rindu kampung halaman",e:"I sometimes feel homesick living abroad.",t:"Kadang aku kangen kampung halaman karena tinggal di luar negeri."},
+ {w:"bored",c:"Perasaan",m:"bosan",e:"I'm bored. Let's go somewhere.",t:"Aku bosan. Ayo pergi ke suatu tempat."},
+ {w:"worried",c:"Perasaan",m:"khawatir",e:"Don't be worried, everything will be fine.",t:"Jangan khawatir, semuanya akan baik-baik saja."},
+ {w:"upset",c:"Perasaan",m:"sedih / marah, kecewa",e:"Are you upset with me?",t:"Kamu marah sama aku?"},
+ {w:"proud",c:"Perasaan",m:"bangga",e:"I'm proud of you for passing the test.",t:"Aku bangga kamu lulus ujian."},
+ {w:"scared",c:"Perasaan",m:"takut",e:"My little brother is scared of the dark.",t:"Adik laki-laki saya takut gelap."},
+ {w:"stressed out",c:"Perasaan",m:"stres berat",e:"I'm stressed out about the exam.",t:"Aku stres soal ujiannya."},
+ // Makanan
+ {w:"starving",c:"Makanan",m:"lapar sekali",e:"I'm starving. Let's eat!",t:"Aku lapar banget. Ayo makan!"},
+ {w:"full",c:"Makanan",m:"kenyang",e:"No more, thanks. I'm full.",t:"Sudah, terima kasih. Aku kenyang."},
+ {w:"delicious",c:"Makanan",m:"lezat",e:"This ramen is delicious!",t:"Ramen ini enak sekali!"},
+ {w:"spicy",c:"Makanan",m:"pedas",e:"Is this dish very spicy?",t:"Apakah masakan ini pedas sekali?"},
+ {w:"leftovers",c:"Makanan",m:"sisa makanan",e:"We can have the leftovers for lunch.",t:"Kita bisa makan sisa makanan untuk makan siang."},
+ {w:"takeout",c:"Makanan",m:"makanan dibawa pulang",e:"Let's get takeout tonight.",t:"Malam ini beli makanan bungkus saja."},
+ {w:"recipe",c:"Makanan",m:"resep",e:"Can you share the recipe?",t:"Boleh bagi resepnya?"},
+ {w:"order",c:"Makanan",m:"memesan; pesanan",e:"Are you ready to order?",t:"Sudah siap memesan?"},
+ {w:"bill / check",c:"Makanan",m:"tagihan (di restoran)",e:"Could we have the check, please?",t:"Boleh minta tagihannya?"},
+ {w:"tip",c:"Makanan",m:"uang tip",e:"Do people tip in Japan?",t:"Apakah orang memberi tip di Jepang?"},
+ {w:"vegetarian",c:"Makanan",m:"vegetarian",e:"Do you have any vegetarian options?",t:"Ada pilihan vegetarian?"},
+ {w:"allergic",c:"Makanan",m:"alergi",e:"I'm allergic to peanuts.",t:"Saya alergi kacang tanah."},
+ {w:"snack",c:"Makanan",m:"camilan",e:"I bought some snacks for the trip.",t:"Aku beli camilan untuk perjalanan."},
+ {w:"craving",c:"Makanan",m:"sedang ingin sekali (makanan)",e:"I'm craving something sweet.",t:"Aku lagi pengen sesuatu yang manis."},
+ {w:"portion",c:"Makanan",m:"porsi",e:"The portions here are huge.",t:"Porsinya di sini besar sekali."},
+ // Perjalanan
+ {w:"luggage",c:"Perjalanan",m:"bagasi, koper",e:"Where can I pick up my luggage?",t:"Di mana saya bisa mengambil bagasi?"},
+ {w:"boarding pass",c:"Perjalanan",m:"kartu naik pesawat",e:"Please show your boarding pass.",t:"Silakan tunjukkan boarding pass Anda."},
+ {w:"delay",c:"Perjalanan",m:"penundaan, terlambat",e:"Our flight has a two-hour delay.",t:"Penerbangan kami tertunda dua jam."},
+ {w:"round trip",c:"Perjalanan",m:"pulang-pergi",e:"A round trip ticket is cheaper.",t:"Tiket pulang-pergi lebih murah."},
+ {w:"one-way",c:"Perjalanan",m:"sekali jalan",e:"Just a one-way ticket, please.",t:"Tiket sekali jalan saja."},
+ {w:"reservation",c:"Perjalanan",m:"reservasi, pemesanan",e:"I have a reservation under the name Yang.",t:"Saya sudah reservasi atas nama Yang."},
+ {w:"check in",c:"Perjalanan",m:"check-in, mendaftar masuk",e:"What time can we check in?",t:"Jam berapa kita bisa check-in?"},
+ {w:"check out",c:"Perjalanan",m:"check-out; melihat-lihat",e:"Check out is at eleven.",t:"Check-out jam sebelas."},
+ {w:"sightseeing",c:"Perjalanan",m:"jalan-jalan wisata",e:"We went sightseeing in Kyoto.",t:"Kami jalan-jalan wisata di Kyoto."},
+ {w:"souvenir",c:"Perjalanan",m:"oleh-oleh, cendera mata",e:"I bought souvenirs for my family.",t:"Aku beli oleh-oleh untuk keluarga."},
+ {w:"directions",c:"Perjalanan",m:"petunjuk arah",e:"Could you give me directions to the station?",t:"Bisa kasih petunjuk arah ke stasiun?"},
+ {w:"get lost",c:"Perjalanan",m:"tersesat",e:"I got lost on my way here.",t:"Aku tersesat di jalan ke sini."},
+ {w:"transfer",c:"Perjalanan",m:"transit, pindah kereta",e:"You need to transfer at Shinjuku.",t:"Kamu harus pindah kereta di Shinjuku."},
+ {w:"fare",c:"Perjalanan",m:"ongkos (transportasi)",e:"How much is the bus fare?",t:"Berapa ongkos bus?"},
+ {w:"passport",c:"Perjalanan",m:"paspor",e:"Don't forget your passport.",t:"Jangan lupa paspormu."},
+ // Belanja
+ {w:"on sale",c:"Belanja",m:"sedang diskon",e:"These shoes are on sale.",t:"Sepatu ini sedang diskon."},
+ {w:"discount",c:"Belanja",m:"potongan harga",e:"Is there a student discount?",t:"Ada diskon pelajar?"},
+ {w:"receipt",c:"Belanja",m:"struk, kuitansi",e:"Can I have a receipt, please?",t:"Boleh minta struknya?"},
+ {w:"refund",c:"Belanja",m:"pengembalian uang",e:"I'd like a refund for this item.",t:"Saya ingin uang kembali untuk barang ini."},
+ {w:"exchange",c:"Belanja",m:"menukar (barang)",e:"Can I exchange this for a bigger size?",t:"Bisa saya tukar dengan ukuran lebih besar?"},
+ {w:"try on",c:"Belanja",m:"mencoba (pakaian)",e:"Can I try this on?",t:"Boleh saya coba ini?"},
+ {w:"fitting room",c:"Belanja",m:"kamar pas",e:"Where is the fitting room?",t:"Di mana kamar pasnya?"},
+ {w:"out of stock",c:"Belanja",m:"stok habis",e:"Sorry, that model is out of stock.",t:"Maaf, model itu stoknya habis."},
+ {w:"affordable",c:"Belanja",m:"terjangkau",e:"This phone is good and affordable.",t:"HP ini bagus dan harganya terjangkau."},
+ {w:"expensive",c:"Belanja",m:"mahal",e:"It's a bit too expensive for me.",t:"Itu agak terlalu mahal buat saya."},
+ {w:"cash",c:"Belanja",m:"uang tunai",e:"Do you take cash or only card?",t:"Bisa bayar tunai atau hanya kartu?"},
+ {w:"second-hand",c:"Belanja",m:"bekas",e:"I bought a second-hand laptop.",t:"Aku beli laptop bekas."},
+ {w:"bargain",c:"Belanja",m:"barang murah / menawar",e:"This jacket was a real bargain.",t:"Jaket ini benar-benar murah."},
+ {w:"browse",c:"Belanja",m:"melihat-lihat",e:"I'm just browsing, thanks.",t:"Saya cuma lihat-lihat, terima kasih."},
+ {w:"deliver",c:"Belanja",m:"mengantarkan",e:"Can you deliver it to my address?",t:"Bisa diantar ke alamat saya?"},
+ // Kerja
+ {w:"colleague",c:"Kerja",m:"rekan kerja",e:"My colleagues are very friendly.",t:"Rekan kerja saya sangat ramah."},
+ {w:"boss",c:"Kerja",m:"atasan, bos",e:"I need to ask my boss first.",t:"Saya perlu tanya atasan dulu."},
+ {w:"deadline",c:"Kerja",m:"tenggat waktu",e:"The deadline is next Monday.",t:"Tenggatnya Senin depan."},
+ {w:"meeting",c:"Kerja",m:"rapat",e:"I'm in a meeting right now.",t:"Saya sedang rapat sekarang."},
+ {w:"overtime",c:"Kerja",m:"lembur",e:"I worked overtime yesterday.",t:"Kemarin saya lembur."},
+ {w:"salary",c:"Kerja",m:"gaji",e:"The salary is paid monthly.",t:"Gajinya dibayar bulanan."},
+ {w:"apply for",c:"Kerja",m:"melamar (pekerjaan)",e:"I'm going to apply for that job.",t:"Saya akan melamar pekerjaan itu."},
+ {w:"interview",c:"Kerja",m:"wawancara",e:"How did your interview go?",t:"Bagaimana wawancaramu?"},
+ {w:"experience",c:"Kerja",m:"pengalaman",e:"Do you have any experience in sales?",t:"Kamu punya pengalaman di penjualan?"},
+ {w:"responsible for",c:"Kerja",m:"bertanggung jawab atas",e:"I'm responsible for quality control.",t:"Saya bertanggung jawab atas kontrol kualitas."},
+ {w:"busy",c:"Kerja",m:"sibuk",e:"Sorry, I'm a bit busy right now.",t:"Maaf, saya agak sibuk sekarang."},
+ {w:"take a break",c:"Kerja",m:"istirahat sebentar",e:"Let's take a ten-minute break.",t:"Ayo istirahat sepuluh menit."},
+ {w:"quit",c:"Kerja",m:"berhenti (kerja), keluar",e:"He quit his job last month.",t:"Dia berhenti kerja bulan lalu."},
+ {w:"promotion",c:"Kerja",m:"kenaikan jabatan",e:"Congratulations on your promotion!",t:"Selamat atas kenaikan jabatanmu!"},
+ {w:"day shift / night shift",c:"Kerja",m:"shift siang / shift malam",e:"Are you on the day shift or the night shift?",t:"Kamu shift siang atau shift malam?"},
+ // Kesehatan
+ {w:"headache",c:"Kesehatan",m:"sakit kepala",e:"I have a terrible headache.",t:"Kepala saya sakit sekali."},
+ {w:"fever",c:"Kesehatan",m:"demam",e:"She has a high fever.",t:"Dia demam tinggi."},
+ {w:"sore throat",c:"Kesehatan",m:"sakit tenggorokan",e:"I've had a sore throat since yesterday.",t:"Tenggorokan saya sakit sejak kemarin."},
+ {w:"cough",c:"Kesehatan",m:"batuk",e:"You should see a doctor about that cough.",t:"Sebaiknya periksakan batukmu ke dokter."},
+ {w:"catch a cold",c:"Kesehatan",m:"masuk angin, pilek",e:"I think I caught a cold.",t:"Sepertinya aku kena pilek."},
+ {w:"medicine",c:"Kesehatan",m:"obat",e:"Did you take your medicine?",t:"Kamu sudah minum obat?"},
+ {w:"pharmacy",c:"Kesehatan",m:"apotek",e:"Is there a pharmacy near here?",t:"Ada apotek di dekat sini?"},
+ {w:"hurt",c:"Kesehatan",m:"sakit; melukai",e:"My back hurts.",t:"Punggungku sakit."},
+ {w:"dizzy",c:"Kesehatan",m:"pusing (berputar)",e:"I feel dizzy when I stand up.",t:"Saya pusing kalau berdiri."},
+ {w:"recover",c:"Kesehatan",m:"pulih, sembuh",e:"I hope you recover soon.",t:"Semoga cepat pulih."},
+ {w:"work out",c:"Kesehatan",m:"berolahraga",e:"I work out three times a week.",t:"Saya olahraga tiga kali seminggu."},
+ {w:"healthy",c:"Kesehatan",m:"sehat",e:"I'm trying to eat healthy.",t:"Saya sedang berusaha makan sehat."},
+ // Rumah
+ {w:"rent",c:"Rumah",m:"sewa; menyewa",e:"The rent here is quite high.",t:"Sewa di sini cukup mahal."},
+ {w:"landlord",c:"Rumah",m:"pemilik rumah/kos",e:"I need to call my landlord about the leak.",t:"Saya harus telepon pemilik rumah soal kebocoran."},
+ {w:"neighbor",c:"Rumah",m:"tetangga",e:"My neighbors are quiet.",t:"Tetangga saya tenang."},
+ {w:"move in / move out",c:"Rumah",m:"pindah masuk / pindah keluar",e:"We're moving out next month.",t:"Kami pindah keluar bulan depan."},
+ {w:"furniture",c:"Rumah",m:"perabot",e:"The apartment comes with furniture.",t:"Apartemennya sudah ada perabotnya."},
+ {w:"clean up",c:"Rumah",m:"membereskan, bersih-bersih",e:"Let's clean up before the guests arrive.",t:"Ayo beres-beres sebelum tamu datang."},
+ {w:"take out the trash",c:"Rumah",m:"membuang sampah",e:"Can you take out the trash?",t:"Bisa buang sampahnya?"},
+ {w:"broken",c:"Rumah",m:"rusak",e:"The air conditioner is broken.",t:"AC-nya rusak."},
+ {w:"fix",c:"Rumah",m:"memperbaiki",e:"Can you fix my bike?",t:"Bisa perbaiki sepedaku?"},
+ {w:"plug in",c:"Rumah",m:"mencolokkan (listrik)",e:"Is the charger plugged in?",t:"Chargernya sudah dicolok?"},
+ // Waktu & frekuensi
+ {w:"usually",c:"Waktu",m:"biasanya",e:"I usually take the train.",t:"Saya biasanya naik kereta."},
+ {w:"sometimes",c:"Waktu",m:"kadang-kadang",e:"I sometimes cook at home.",t:"Kadang saya masak di rumah."},
+ {w:"rarely",c:"Waktu",m:"jarang",e:"I rarely watch TV.",t:"Saya jarang nonton TV."},
+ {w:"lately",c:"Waktu",m:"belakangan ini",e:"I've been really busy lately.",t:"Belakangan ini saya sibuk sekali."},
+ {w:"so far",c:"Waktu",m:"sejauh ini",e:"So far, so good.",t:"Sejauh ini lancar."},
+ {w:"in a while",c:"Waktu",m:"sebentar lagi; sudah lama",e:"I haven't seen him in a while.",t:"Sudah lama aku tidak ketemu dia."},
+ {w:"right away",c:"Waktu",m:"segera",e:"I'll do it right away.",t:"Saya kerjakan segera."},
+ {w:"eventually",c:"Waktu",m:"akhirnya (lama-lama)",e:"You'll get used to it eventually.",t:"Lama-lama kamu akan terbiasa."},
+ {w:"on time",c:"Waktu",m:"tepat waktu",e:"The train arrived on time.",t:"Keretanya tiba tepat waktu."},
+ {w:"in advance",c:"Waktu",m:"sebelumnya, di muka",e:"Please book in advance.",t:"Silakan pesan lebih dulu."},
+ {w:"the day after tomorrow",c:"Waktu",m:"lusa",e:"Let's meet the day after tomorrow.",t:"Ayo ketemu lusa."},
+ {w:"meanwhile",c:"Waktu",m:"sementara itu",e:"Meanwhile, I'll prepare the drinks.",t:"Sementara itu, aku siapkan minumannya."},
+ // Kata kerja penting
+ {w:"borrow",c:"Kata kerja",m:"meminjam",e:"Can I borrow your pen?",t:"Boleh pinjam pulpenmu?"},
+ {w:"lend",c:"Kata kerja",m:"meminjamkan",e:"Could you lend me some money?",t:"Bisa pinjamkan aku uang?"},
+ {w:"remind",c:"Kata kerja",m:"mengingatkan",e:"Please remind me to call her.",t:"Tolong ingatkan aku untuk telepon dia."},
+ {w:"suggest",c:"Kata kerja",m:"menyarankan",e:"What do you suggest?",t:"Apa saranmu?"},
+ {w:"recommend",c:"Kata kerja",m:"merekomendasikan",e:"Can you recommend a good restaurant?",t:"Bisa rekomendasikan restoran yang enak?"},
+ {w:"explain",c:"Kata kerja",m:"menjelaskan",e:"Let me explain.",t:"Biar saya jelaskan."},
+ {w:"mention",c:"Kata kerja",m:"menyebutkan",e:"He didn't mention it.",t:"Dia tidak menyebutkannya."},
+ {w:"bother",c:"Kata kerja",m:"mengganggu, repot",e:"Sorry to bother you.",t:"Maaf mengganggu."},
+ {w:"afford",c:"Kata kerja",m:"sanggup membayar",e:"I can't afford a new car.",t:"Saya tidak sanggup beli mobil baru."},
+ {w:"manage to",c:"Kata kerja",m:"berhasil (dengan usaha)",e:"I managed to finish on time.",t:"Saya berhasil selesai tepat waktu."},
+ {w:"realize",c:"Kata kerja",m:"menyadari",e:"I didn't realize it was so late.",t:"Aku tidak sadar sudah selarut ini."},
+ {w:"decide",c:"Kata kerja",m:"memutuskan",e:"Have you decided yet?",t:"Sudah memutuskan?"},
+ {w:"agree",c:"Kata kerja",m:"setuju",e:"I totally agree with you.",t:"Aku setuju sekali denganmu."},
+ {w:"complain",c:"Kata kerja",m:"mengeluh",e:"He always complains about the weather.",t:"Dia selalu mengeluh soal cuaca."},
+ {w:"pretend",c:"Kata kerja",m:"berpura-pura",e:"She pretended not to see me.",t:"Dia pura-pura tidak melihatku."},
+ {w:"expect",c:"Kata kerja",m:"mengharapkan, menduga",e:"I didn't expect to see you here.",t:"Aku tidak menyangka ketemu kamu di sini."},
+ {w:"hesitate",c:"Kata kerja",m:"ragu-ragu",e:"Don't hesitate to ask.",t:"Jangan ragu untuk bertanya."},
+ {w:"appreciate",c:"Kata kerja",m:"menghargai",e:"I appreciate your help.",t:"Saya menghargai bantuanmu."},
+ {w:"cancel",c:"Kata kerja",m:"membatalkan",e:"I had to cancel the reservation.",t:"Saya harus membatalkan reservasinya."},
+ {w:"postpone",c:"Kata kerja",m:"menunda",e:"Can we postpone the meeting?",t:"Bisa kita tunda rapatnya?"},
+ // Kata sifat
+ {w:"awesome",c:"Kata sifat",m:"keren, luar biasa",e:"That concert was awesome!",t:"Konser itu keren banget!"},
+ {w:"awful",c:"Kata sifat",m:"buruk sekali",e:"The weather is awful today.",t:"Cuaca hari ini jelek sekali."},
+ {w:"crowded",c:"Kata sifat",m:"penuh sesak",e:"The train was really crowded.",t:"Keretanya penuh sekali."},
+ {w:"convenient",c:"Kata sifat",m:"praktis, nyaman",e:"Convenience stores are so convenient.",t:"Minimarket sangat praktis."},
+ {w:"inconvenient",c:"Kata sifat",m:"merepotkan, tidak praktis",e:"Is tomorrow inconvenient for you?",t:"Apakah besok merepotkan buatmu?"},
+ {w:"available",c:"Kata sifat",m:"tersedia; ada waktu",e:"Are you available this evening?",t:"Kamu ada waktu malam ini?"},
+ {w:"familiar",c:"Kata sifat",m:"tidak asing, kenal",e:"Your face looks familiar.",t:"Wajahmu kayak kenal."},
+ {w:"polite",c:"Kata sifat",m:"sopan",e:"Japanese people are very polite.",t:"Orang Jepang sangat sopan."},
+ {w:"rude",c:"Kata sifat",m:"tidak sopan, kasar",e:"It's rude to talk on the phone on the train.",t:"Tidak sopan menelepon di kereta."},
+ {w:"easygoing",c:"Kata sifat",m:"santai, mudah bergaul",e:"My roommate is very easygoing.",t:"Teman sekamarku orangnya santai."},
+ {w:"reliable",c:"Kata sifat",m:"dapat diandalkan",e:"She's very reliable.",t:"Dia sangat bisa diandalkan."},
+ {w:"exhausting",c:"Kata sifat",m:"melelahkan",e:"Moving house is exhausting.",t:"Pindahan rumah itu melelahkan."},
+ {w:"messy",c:"Kata sifat",m:"berantakan",e:"Sorry, my room is messy.",t:"Maaf, kamarku berantakan."},
+ {w:"cozy",c:"Kata sifat",m:"nyaman, hangat",e:"What a cozy café!",t:"Kafe yang nyaman sekali!"},
+ {w:"weird",c:"Kata sifat",m:"aneh",e:"That's weird. It worked yesterday.",t:"Aneh. Kemarin bisa."},
+ {w:"obvious",c:"Kata sifat",m:"jelas, kentara",e:"The answer is obvious.",t:"Jawabannya jelas."},
+ {w:"worth it",c:"Kata sifat",m:"sepadan, layak",e:"The view was worth the climb.",t:"Pemandangannya sepadan dengan pendakiannya."},
+ // Phrasal verbs
+ {w:"pick up",c:"Phrasal verb",m:"menjemput; mengambil",e:"I'll pick you up at seven.",t:"Aku jemput kamu jam tujuh."},
+ {w:"drop off",c:"Phrasal verb",m:"mengantar (menurunkan)",e:"Can you drop me off at the station?",t:"Bisa turunkan aku di stasiun?"},
+ {w:"look for",c:"Phrasal verb",m:"mencari",e:"I'm looking for my keys.",t:"Aku sedang mencari kunciku."},
+ {w:"look forward to",c:"Phrasal verb",m:"menantikan",e:"I'm looking forward to seeing you.",t:"Aku tidak sabar ketemu kamu."},
+ {w:"find out",c:"Phrasal verb",m:"mengetahui, mencari tahu",e:"I'll find out and let you know.",t:"Nanti aku cari tahu dan kabari kamu."},
+ {w:"figure out",c:"Phrasal verb",m:"memahami, menemukan cara",e:"I can't figure out how to use this.",t:"Aku tidak paham cara pakai ini."},
+ {w:"run out of",c:"Phrasal verb",m:"kehabisan",e:"We've run out of milk.",t:"Susu kita habis."},
+ {w:"give up",c:"Phrasal verb",m:"menyerah",e:"Don't give up!",t:"Jangan menyerah!"},
+ {w:"hang out",c:"Phrasal verb",m:"nongkrong, main bersama",e:"Do you want to hang out this weekend?",t:"Mau main bareng akhir pekan ini?"},
+ {w:"catch up",c:"Phrasal verb",m:"mengejar; ngobrol kabar",e:"Let's grab coffee and catch up.",t:"Ayo ngopi sambil ngobrol kabar."},
+ {w:"turn on / turn off",c:"Phrasal verb",m:"menyalakan / mematikan",e:"Could you turn off the lights?",t:"Bisa matikan lampunya?"},
+ {w:"turn down",c:"Phrasal verb",m:"menolak; mengecilkan",e:"She turned down the offer.",t:"Dia menolak tawaran itu."},
+ {w:"show up",c:"Phrasal verb",m:"muncul, datang",e:"He didn't show up to the party.",t:"Dia tidak datang ke pesta."},
+ {w:"come up with",c:"Phrasal verb",m:"memikirkan (ide)",e:"She came up with a great idea.",t:"Dia punya ide bagus."},
+ {w:"get along with",c:"Phrasal verb",m:"akur dengan",e:"I get along well with my coworkers.",t:"Saya akur dengan rekan kerja."},
+ {w:"put off",c:"Phrasal verb",m:"menunda",e:"Stop putting off your homework.",t:"Berhenti menunda PR-mu."},
+ {w:"set up",c:"Phrasal verb",m:"memasang, menyiapkan",e:"I set up the new router.",t:"Aku memasang router baru."},
+ {w:"fill out",c:"Phrasal verb",m:"mengisi (formulir)",e:"Please fill out this form.",t:"Silakan isi formulir ini."},
+ {w:"get over",c:"Phrasal verb",m:"pulih dari, melupakan",e:"It took me weeks to get over the flu.",t:"Butuh berminggu-minggu untuk sembuh dari flu."},
+ {w:"hold on",c:"Phrasal verb",m:"tunggu sebentar",e:"Hold on, let me check.",t:"Tunggu, aku cek dulu."},
+ {w:"go on",c:"Phrasal verb",m:"terjadi; lanjutkan",e:"What's going on?",t:"Ada apa?"},
+ {w:"calm down",c:"Phrasal verb",m:"tenang",e:"Calm down, it's not a big deal.",t:"Tenang, bukan masalah besar."},
+ {w:"cheer up",c:"Phrasal verb",m:"menghibur; jangan sedih",e:"Cheer up! Tomorrow is another day.",t:"Semangat! Besok masih ada hari."},
+ {w:"work out (2)",c:"Phrasal verb",m:"berhasil, beres",e:"Don't worry, it'll work out.",t:"Jangan khawatir, nanti juga beres."},
+ {w:"end up",c:"Phrasal verb",m:"akhirnya (malah)",e:"We ended up staying home.",t:"Akhirnya kami malah di rumah saja."}
+];
+
+const EN_PHRASES = [
+ {p:"How's it going?",c:"Sapaan",m:"Apa kabar? (santai)"},
+ {p:"What's up?",c:"Sapaan",m:"Ada apa? / Apa kabar? (sangat santai)"},
+ {p:"Long time no see!",c:"Sapaan",m:"Lama tidak ketemu!"},
+ {p:"Nice to meet you.",c:"Sapaan",m:"Senang berkenalan denganmu."},
+ {p:"How have you been?",c:"Sapaan",m:"Bagaimana kabarmu selama ini?"},
+ {p:"Not bad, thanks. And you?",c:"Sapaan",m:"Lumayan, terima kasih. Kamu?"},
+ {p:"See you later!",c:"Sapaan",m:"Sampai nanti!"},
+ {p:"Take care!",c:"Sapaan",m:"Jaga diri ya!"},
+ {p:"Have a nice day!",c:"Sapaan",m:"Semoga harimu menyenangkan!"},
+ {p:"Where are you from?",c:"Basa-basi",m:"Kamu berasal dari mana?"},
+ {p:"What do you do?",c:"Basa-basi",m:"Kamu kerja apa?"},
+ {p:"How long have you lived here?",c:"Basa-basi",m:"Sudah berapa lama tinggal di sini?"},
+ {p:"What do you do for fun?",c:"Basa-basi",m:"Apa hobimu / biasanya ngapain buat senang-senang?"},
+ {p:"Nice weather today, isn't it?",c:"Basa-basi",m:"Cuacanya bagus ya hari ini?"},
+ {p:"Are you busy these days?",c:"Basa-basi",m:"Lagi sibuk belakangan ini?"},
+ {p:"Sounds good!",c:"Setuju/Tidak",m:"Oke, kedengarannya bagus!"},
+ {p:"I think so too.",c:"Setuju/Tidak",m:"Aku juga berpikir begitu."},
+ {p:"That makes sense.",c:"Setuju/Tidak",m:"Masuk akal."},
+ {p:"I'm not sure about that.",c:"Setuju/Tidak",m:"Aku kurang yakin soal itu."},
+ {p:"I see your point, but…",c:"Setuju/Tidak",m:"Aku paham maksudmu, tapi…"},
+ {p:"Exactly!",c:"Setuju/Tidak",m:"Tepat sekali!"},
+ {p:"No way!",c:"Setuju/Tidak",m:"Masa sih! / Tidak mungkin!"},
+ {p:"It's up to you.",c:"Setuju/Tidak",m:"Terserah kamu."},
+ {p:"Either is fine.",c:"Setuju/Tidak",m:"Yang mana saja boleh."},
+ {p:"Could you say that again?",c:"Bertanya",m:"Bisa ulangi lagi?"},
+ {p:"What does this mean?",c:"Bertanya",m:"Ini artinya apa?"},
+ {p:"How do you say this in English?",c:"Bertanya",m:"Bagaimana mengatakan ini dalam bahasa Inggris?"},
+ {p:"Could you speak a little slower?",c:"Bertanya",m:"Bisa bicara sedikit lebih pelan?"},
+ {p:"Do you know where the station is?",c:"Bertanya",m:"Kamu tahu di mana stasiunnya?"},
+ {p:"What time is it?",c:"Bertanya",m:"Jam berapa sekarang?"},
+ {p:"Is there a … near here?",c:"Bertanya",m:"Apakah ada … di dekat sini?"},
+ {p:"Can I ask you something?",c:"Bertanya",m:"Boleh aku tanya sesuatu?"},
+ {p:"A table for two, please.",c:"Restoran",m:"Meja untuk dua orang."},
+ {p:"Can I see the menu?",c:"Restoran",m:"Boleh lihat menunya?"},
+ {p:"What do you recommend?",c:"Restoran",m:"Apa yang kamu rekomendasikan?"},
+ {p:"I'll have the chicken, please.",c:"Restoran",m:"Saya pesan ayamnya."},
+ {p:"Could I get some water?",c:"Restoran",m:"Boleh minta air?"},
+ {p:"For here or to go?",c:"Restoran",m:"Makan di sini atau dibawa pulang?"},
+ {p:"Can we split the bill?",c:"Restoran",m:"Bisa bayar masing-masing?"},
+ {p:"It's on me.",c:"Restoran",m:"Aku yang traktir."},
+ {p:"How much is this?",c:"Belanja",m:"Ini berapa harganya?"},
+ {p:"Do you have this in a different color?",c:"Belanja",m:"Ada warna lain?"},
+ {p:"Can I pay by card?",c:"Belanja",m:"Bisa bayar pakai kartu?"},
+ {p:"I'll take it.",c:"Belanja",m:"Saya ambil yang ini."},
+ {p:"Do you need a bag?",c:"Belanja",m:"Perlu kantong?"},
+ {p:"Could you give me a discount?",c:"Belanja",m:"Bisa kasih diskon?"},
+ {p:"How do I get to …?",c:"Perjalanan",m:"Bagaimana cara ke …?"},
+ {p:"Which platform does the train leave from?",c:"Perjalanan",m:"Keretanya berangkat dari peron mana?"},
+ {p:"Is this seat taken?",c:"Perjalanan",m:"Kursi ini ada yang duduki?"},
+ {p:"How long does it take?",c:"Perjalanan",m:"Berapa lama waktunya?"},
+ {p:"Could you take a picture of us?",c:"Perjalanan",m:"Bisa fotokan kami?"},
+ {p:"I'd like to check in, please.",c:"Perjalanan",m:"Saya ingin check-in."},
+ {p:"Can I leave my bags here?",c:"Perjalanan",m:"Boleh saya titip tas di sini?"},
+ {p:"Could you help me with this?",c:"Minta tolong",m:"Bisa bantu saya dengan ini?"},
+ {p:"Do you mind if I open the window?",c:"Minta tolong",m:"Keberatan kalau saya buka jendela?"},
+ {p:"Would you mind waiting a moment?",c:"Minta tolong",m:"Bisa tunggu sebentar?"},
+ {p:"Can you do me a favor?",c:"Minta tolong",m:"Boleh minta tolong?"},
+ {p:"Let me know if you need anything.",c:"Minta tolong",m:"Kabari aku kalau butuh sesuatu."},
+ {p:"I'm sorry I'm late.",c:"Minta maaf",m:"Maaf saya terlambat."},
+ {p:"My bad.",c:"Minta maaf",m:"Salahku. (santai)"},
+ {p:"I didn't mean to.",c:"Minta maaf",m:"Aku tidak sengaja."},
+ {p:"No worries.",c:"Minta maaf",m:"Tidak apa-apa / santai saja."},
+ {p:"Don't worry about it.",c:"Minta maaf",m:"Jangan dipikirkan."},
+ {p:"Thank you so much!",c:"Terima kasih",m:"Terima kasih banyak!"},
+ {p:"I really appreciate it.",c:"Terima kasih",m:"Saya sangat menghargainya."},
+ {p:"You're welcome.",c:"Terima kasih",m:"Sama-sama."},
+ {p:"Anytime!",c:"Terima kasih",m:"Kapan saja! (sama-sama)"},
+ {p:"That's very kind of you.",c:"Terima kasih",m:"Baik sekali kamu."},
+ {p:"I'm so happy for you!",c:"Perasaan",m:"Aku ikut senang untukmu!"},
+ {p:"That's too bad.",c:"Perasaan",m:"Sayang sekali."},
+ {p:"I can't believe it!",c:"Perasaan",m:"Aku tidak percaya!"},
+ {p:"I'm a bit tired today.",c:"Perasaan",m:"Hari ini aku agak capek."},
+ {p:"I'm in a good mood.",c:"Perasaan",m:"Suasana hatiku sedang bagus."},
+ {p:"Hello, this is Yang speaking.",c:"Telepon",m:"Halo, ini Yang yang berbicara."},
+ {p:"Could I speak to …?",c:"Telepon",m:"Boleh bicara dengan …?"},
+ {p:"Can I call you back later?",c:"Telepon",m:"Boleh aku telepon balik nanti?"},
+ {p:"Sorry, you're breaking up.",c:"Telepon",m:"Maaf, suaramu putus-putus."},
+ {p:"I'll text you.",c:"Telepon",m:"Nanti aku kirim pesan."},
+ {p:"Are you free on Saturday?",c:"Ajakan",m:"Kamu kosong hari Sabtu?"},
+ {p:"Do you want to grab lunch?",c:"Ajakan",m:"Mau makan siang bareng?"},
+ {p:"Why don't we go to the movies?",c:"Ajakan",m:"Bagaimana kalau kita nonton film?"},
+ {p:"I'd love to!",c:"Ajakan",m:"Aku mau sekali!"},
+ {p:"Maybe next time.",c:"Ajakan",m:"Mungkin lain kali."},
+ {p:"I'm afraid I can't make it.",c:"Ajakan",m:"Sayangnya aku tidak bisa datang."},
+ {p:"Let's meet at the station at six.",c:"Ajakan",m:"Ayo ketemu di stasiun jam enam."},
+ {p:"I'm running late.",c:"Kerja",m:"Aku agak terlambat."},
+ {p:"I'll get back to you.",c:"Kerja",m:"Nanti saya kabari lagi."},
+ {p:"Could you send me the details?",c:"Kerja",m:"Bisa kirim detailnya?"},
+ {p:"I'm on it.",c:"Kerja",m:"Sedang saya kerjakan."},
+ {p:"Let's call it a day.",c:"Kerja",m:"Cukup untuk hari ini."},
+ {p:"Good job!",c:"Kerja",m:"Kerja bagus!"}
+];
+
+const EN_GRAMMAR = [
+ {p:"Present Simple",k:"works",m:"Kebiasaan, fakta, rutinitas. Orang ketiga tunggal (he/she/it) + -s.",e:"She works at a hospital.",t:"Dia bekerja di rumah sakit."},
+ {p:"Present Continuous",k:"am cooking",m:"Sedang terjadi sekarang: am/is/are + -ing.",e:"I am cooking dinner right now.",t:"Aku sedang masak makan malam sekarang."},
+ {p:"Past Simple",k:"visited",m:"Kejadian selesai di masa lalu (kata kerja bentuk ke-2).",e:"We visited Osaka last year.",t:"Kami mengunjungi Osaka tahun lalu."},
+ {p:"Past Continuous",k:"was sleeping",m:"Sedang terjadi di suatu waktu lampau: was/were + -ing.",e:"I was sleeping when you called.",t:"Aku sedang tidur waktu kamu telepon."},
+ {p:"Present Perfect",k:"have been",m:"Pengalaman atau hal yang berhubungan dengan sekarang: have/has + V3.",e:"I have been to Tokyo twice.",t:"Aku sudah pernah ke Tokyo dua kali."},
+ {p:"Present Perfect Continuous",k:"have been studying",m:"Sudah berlangsung dari dulu sampai sekarang: have been + -ing.",e:"I have been studying English for two years.",t:"Aku sudah belajar bahasa Inggris selama dua tahun."},
+ {p:"will (masa depan)",k:"will",m:"Keputusan spontan, janji, prediksi.",e:"I will help you with that.",t:"Aku akan bantu kamu."},
+ {p:"be going to",k:"am going to",m:"Rencana yang sudah diputuskan.",e:"I am going to buy a new phone.",t:"Aku mau beli HP baru."},
+ {p:"can / could",k:"Could",m:"Kemampuan; could lebih sopan untuk meminta.",e:"Could you open the door?",t:"Bisakah kamu membuka pintunya?"},
+ {p:"should",k:"should",m:"Saran: sebaiknya.",e:"You should get some rest.",t:"Sebaiknya kamu istirahat."},
+ {p:"have to / must",k:"have to",m:"Keharusan.",e:"I have to work tomorrow.",t:"Besok aku harus kerja."},
+ {p:"don't have to",k:"don't have to",m:"Tidak perlu (bukan larangan).",e:"You don't have to bring anything.",t:"Kamu tidak perlu bawa apa-apa."},
+ {p:"used to",k:"used to",m:"Kebiasaan di masa lalu yang sekarang sudah tidak.",e:"I used to live in Jakarta.",t:"Dulu aku tinggal di Jakarta."},
+ {p:"be used to + -ing",k:"used to working",m:"Sudah terbiasa dengan sesuatu.",e:"I'm used to working long shifts.",t:"Aku sudah terbiasa kerja shift panjang."},
+ {p:"Comparatives",k:"cheaper than",m:"Membandingkan dua hal: -er than / more … than.",e:"The bus is cheaper than the train.",t:"Bus lebih murah daripada kereta."},
+ {p:"Superlatives",k:"the best",m:"Paling: the -est / the most …",e:"This is the best ramen in town.",t:"Ini ramen paling enak di kota."},
+ {p:"First Conditional",k:"If it rains",m:"Kemungkinan nyata: If + present, will + V1.",e:"If it rains, we will stay home.",t:"Kalau hujan, kita di rumah saja."},
+ {p:"Second Conditional",k:"If I had",m:"Andai-andai (tidak nyata sekarang): If + past, would + V1.",e:"If I had more time, I would travel more.",t:"Kalau aku punya lebih banyak waktu, aku akan lebih sering jalan-jalan."},
+ {p:"too / enough",k:"too",m:"too = terlalu; enough = cukup.",e:"This coffee is too hot to drink.",t:"Kopi ini terlalu panas untuk diminum."},
+ {p:"so / such",k:"so",m:"so + kata sifat; such + (a) kata benda: sangat.",e:"The movie was so good!",t:"Filmnya bagus sekali!"},
+ {p:"Gerund (-ing) setelah kata kerja",k:"enjoy cooking",m:"Kata kerja seperti enjoy, finish, mind diikuti -ing.",e:"I enjoy cooking on weekends.",t:"Aku suka masak di akhir pekan."},
+ {p:"to + infinitive",k:"want to learn",m:"Kata kerja seperti want, need, decide diikuti to + V1.",e:"I want to learn English.",t:"Aku ingin belajar bahasa Inggris."},
+ {p:"Question tags",k:"isn't it",m:"Pertanyaan konfirmasi di akhir kalimat: …, isn't it? / …, don't you?",e:"It's cold today, isn't it?",t:"Hari ini dingin ya?"},
+ {p:"Indirect questions",k:"where the station is",m:"Pertanyaan sopan: Do you know + kata tanya + subjek + kata kerja.",e:"Do you know where the station is?",t:"Kamu tahu di mana stasiunnya?"},
+ {p:"Passive voice",k:"was built",m:"Kalimat pasif: be + V3.",e:"This temple was built in 1200.",t:"Kuil ini dibangun pada tahun 1200."},
+ {p:"Relative clause (who/which/that)",k:"who lives",m:"Menjelaskan orang/benda: who (orang), which/that (benda).",e:"I have a friend who lives in Osaka.",t:"Aku punya teman yang tinggal di Osaka."},
+ {p:"Prepositions of time (at/on/in)",k:"on",m:"at + jam, on + hari/tanggal, in + bulan/tahun.",e:"Let's meet on Friday at 7.",t:"Ayo ketemu hari Jumat jam 7."},
+ {p:"Countable / Uncountable",k:"much",m:"many + benda bisa dihitung, much + tidak bisa dihitung.",e:"How much water do you drink?",t:"Berapa banyak air yang kamu minum?"},
+ {p:"would like",k:"would like",m:"Cara sopan untuk 'mau'.",e:"I would like a cup of coffee, please.",t:"Saya mau secangkir kopi."},
+ {p:"Let's / Why don't we",k:"Why don't we",m:"Mengajak / mengusulkan.",e:"Why don't we take a taxi?",t:"Bagaimana kalau kita naik taksi?"}
+];
+
+/* ================= STATE ================= */
+const KEY = "en_dojo_v1";
+const today = () => new Date().toLocaleDateString("sv");
+const defState = () => ({done:{v:[],p:[],g:[]},fav:[],miss:{},days:{},quiz:[],best:null,set:{theme:"auto",goal:20,rate:0.95,showTr:false,accent:"en-US"}});
+let S;
+try { S = Object.assign(defState(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e){ S = defState(); }
+S.done = Object.assign({v:[],p:[],g:[]}, S.done); S.set = Object.assign(defState().set, S.set);
+try{ const jp=JSON.parse(localStorage.getItem("n1dojo_v2")||"null"); if(jp && !localStorage.getItem(KEY)) S.set.theme=jp.set?.theme||"auto"; }catch(e){}
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+
+const V = EN_VOCAB.map(x=>({...x,id:x.w}));
+const P = EN_PHRASES.map(x=>({...x,id:x.p}));
+const G = EN_GRAMMAR.map(x=>({...x,id:x.p}));
+const DATA = {v:V,p:P,g:G};
+const isDone = (t,id) => S.done[t].includes(id);
+const isFav = (t,id) => S.fav.includes(t+":"+id);
+function toggleDone(t,id){ const a=S.done[t], i=a.indexOf(id); if(i<0){ a.push(id); activity(); toast("✓ Ditandai sudah hafal"); } else a.splice(i,1); save(); refreshAll(); }
+function toggleFav(t,id){ const k=t+":"+id, i=S.fav.indexOf(k); i<0?S.fav.push(k):S.fav.splice(i,1); save(); refreshAll(); }
+function activity(n=1){ const d=today(); S.days[d]=(S.days[d]||0)+n; save(); renderHome(); }
+function streak(){ let n=0, d=new Date(); if(!S.days[today()]) d.setDate(d.getDate()-1); while(S.days[d.toLocaleDateString("sv")]){ n++; d.setDate(d.getDate()-1); } return n; }
+
+/* ================= UTIL ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
+let toastT;
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),1600); }
+function confetti(){ const cols=["#2d6fd6","#d4a017","#2f7d4f","#c8372d","#8a4fff"];
+  for(let i=0;i<70;i++){ const c=document.createElement("div"); c.className="confetti"; c.style.left=Math.random()*100+"vw"; c.style.background=cols[i%cols.length];
+    c.style.animationDuration=(1.6+Math.random()*1.6)+"s"; c.style.animationDelay=Math.random()*.4+"s"; document.body.appendChild(c); setTimeout(()=>c.remove(),3600); } }
+function trBlock(text){ if(!text) return ""; const show=!!S.set.showTr;
+  return `<button class="tr-btn ${show?"on":""}" data-trbtn>🇮🇩 ${show?"Sembunyikan arti":"Arti"}</button><div class="tr" ${show?"":"hidden"}>${esc(text)}</div>`; }
+
+/* ================= AUDIO (suara bahasa Inggris bawaan perangkat) ================= */
+const TTS = { synth: "speechSynthesis" in window ? speechSynthesis : null, voice:null };
+const GOOD = /samantha|alex|ava|allison|aaron|nicky|google us english|google uk english|daniel|serena|kate|arthur|martha|microsoft (aria|jenny|guy|sonia|ryan|libby)|natural|enhanced|premium/i;
+function pickVoice(){
+  if(!TTS.synth) return; const vs=TTS.synth.getVoices(), acc=S.set.accent.toLowerCase();
+  const en=vs.filter(v=>v.lang.replace("_","-").toLowerCase().startsWith("en"));
+  const same=en.filter(v=>v.lang.replace("_","-").toLowerCase()===acc);
+  TTS.voice = same.find(v=>GOOD.test(v.name)) || same.find(v=>v.localService) || same[0] || en.find(v=>GOOD.test(v.name)) || en[0] || null;
+  const vi=$("#voice-info"); if(vi) vi.textContent = TTS.voice ? `Suara dipakai: ${TTS.voice.name}` : "Perangkat ini belum punya suara bahasa Inggris.";
+}
+if(TTS.synth){ pickVoice(); TTS.synth.addEventListener?.("voiceschanged", pickVoice); setTimeout(pickVoice,500); }
+function say(text){
+  text=String(text).replace(/…/g,"").replace(/\s*\/\s*/g,", ").replace(/\(2\)/,"").trim();
+  if(!TTS.synth){ toast("Browser ini tidak mendukung audio"); return; }
+  if(!TTS.voice) pickVoice();
+  const u=new SpeechSynthesisUtterance(text); u.lang=S.set.accent; if(TTS.voice) u.voice=TTS.voice; u.rate=S.set.rate;
+  window.__u=u;
+  if(TTS.synth.speaking||TTS.synth.pending) TTS.synth.cancel();
+  try{ TTS.synth.resume(); }catch(e){}
+  TTS.synth.speak(u);
+}
+
+/* ================= THEME ================= */
+function applyTheme(){ const t = S.set.theme==="auto" ? (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light") : S.set.theme;
+  document.documentElement.dataset.theme=t; $("#theme-btn").textContent = t==="dark"?"☀️":"🌙"; }
+$("#theme-btn").onclick = () => { S.set.theme = document.documentElement.dataset.theme==="dark"?"light":"dark"; save(); applyTheme(); renderSettings(); };
+
+/* ================= TABS ================= */
+function go(tab){
+  $$("nav button").forEach(x=>x.classList.toggle("on",x.dataset.tab===tab));
+  $("#settings-btn").classList.toggle("on",tab==="settings");
+  $$("main section").forEach(s=>s.classList.toggle("on",s.id===tab));
+  if(tab==="quiz" && !Q.active) renderQuizSetup();
+  history.replaceState(null,"","#"+tab);
+  const m=document.querySelector("main"); if(window.scrollY>m.offsetTop) window.scrollTo({top:m.offsetTop-10});
+}
+$$("nav button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
+$("#settings-btn").onclick=()=>go("settings");
+$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+/* ================= HOME ================= */
+function renderHome(){
+  const tot=V.length+P.length+G.length, dn=S.done.v.length+S.done.p.length+S.done.g.length, todayN=S.days[today()]||0, goal=S.set.goal;
+  $("#st-streak").textContent=streak();
+  $("#st-today").textContent=`${Math.min(todayN,goal)} / ${goal}`; $("#st-today-bar").style.width=Math.min(100,todayN/goal*100)+"%";
+  $("#st-total").textContent=Math.round(dn/tot*100)+"%"; $("#st-total-bar").style.width=(dn/tot*100)+"%";
+  $("#st-best").textContent=S.best!=null?S.best+"%":"–";
+  const cats=[["📗 Kosakata","v",V.length,"var(--green)"],["💬 Frasa","p",P.length,"var(--red)"],["📘 Grammar","g",G.length,"var(--gold)"]];
+  $("#cat-progress").innerHTML=cats.map(([n,t,l,c])=>`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${n}</span><b>${S.done[t].length} / ${l}</b></div><div class="ring"><span style="width:${S.done[t].length/l*100}%;background:${c}"></span></div></div>`).join("");
+  const days=["Min","Sen","Sel","Rab","Kam","Jum","Sab"]; let w="";
+  for(let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); const k=d.toLocaleDateString("sv"); w+=`<div><i class="${S.days[k]?"on":""}"></i>${days[d.getDay()]}</div>`; }
+  $("#week").innerHTML=w;
+  const hist=S.quiz.slice(-12);
+  $("#chart").innerHTML=hist.map(p=>`<div class="bar" style="height:${Math.max(4,p)}%"><span>${p}</span></div>`).join("");
+  $("#chart-empty").style.display=hist.length?"none":"block"; $("#chart").style.display=hist.length?"flex":"none";
+  const hard=Object.entries(S.miss).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  $("#hard-list").innerHTML=hard.length?hard.map(([id,n])=>{ const [t,...r]=id.split(":"); const it=DATA[t]?.find(x=>x.id===r.join(":")); return it?`<div class="miss"><span><b>${esc(it.w||it.p)}</b> <span class="muted">${esc(it.m)}</span></span><span class="pill">${n}× salah</span></div>`:""; }).join(""):`<div class="muted">Belum ada data. Kerjakan kuis dulu ya!</div>`;
+}
+function renderPotd(){ const p=P[Math.floor(Date.now()/864e5)%P.length];
+  $("#potd-p").textContent=p.p; $("#potd-m").textContent=p.m; $("#potd-c").textContent="Situasi: "+p.c; $("#potd-say").onclick=()=>say(p.p); }
+
+/* ================= LISTS ================= */
+const F={v:"all",p:"all",g:"all"}, H={v:false,p:false}, LIM={v:120,p:200};
+$$("[data-filter]").forEach(box=>box.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{ box.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===c)); F[box.dataset.filter]=c.dataset.f; renderLists(); }));
+$$("[data-hide]").forEach(c=>c.onclick=()=>{ const t=c.dataset.hide; H[t]=!H[t]; c.classList.toggle("on",H[t]); renderLists(); });
+const pass=(t,id)=>F[t]==="all"||(F[t]==="done"&&isDone(t,id))||(F[t]==="todo"&&!isDone(t,id))||(F[t]==="fav"&&isFav(t,id));
+const acts=(t,id,sayTxt)=>`<div class="acts"><button class="mini" data-say="${esc(sayTxt)}" title="Dengarkan">🔊</button><button class="mini ${isFav(t,id)?"on-fav":""}" data-fav="${t}|${esc(id)}" title="Favorit">${isFav(t,id)?"★":"☆"}</button><button class="mini ${isDone(t,id)?"on-done":""}" data-done="${t}|${esc(id)}" title="Sudah hafal">✓</button></div>`;
+const sayBtn=t=>`<button class="mini" style="display:inline-grid;width:28px;height:28px;font-size:13px;vertical-align:middle" data-say="${esc(t)}" title="Dengarkan kalimat">🔊</button>`;
+(()=>{ $("#v-cat").innerHTML+= [...new Set(V.map(x=>x.c))].map(c=>`<option>${c}</option>`).join("");
+       $("#p-cat").innerHTML+= [...new Set(P.map(x=>x.c))].map(c=>`<option>${c}</option>`).join(""); })();
+function renderLists(){
+  let q=$("#v-search").value.trim().toLowerCase(), c=$("#v-cat").value;
+  let L=V.filter(x=>pass("v",x.id)&&(!c||x.c===c)&&(!q||(x.w+x.m+x.e).toLowerCase().includes(q)));
+  $("#v-count").textContent=`${L.length} kata`; $("#v-list").className=H.v?"hide-mean":"";
+  $("#v-list").innerHTML=L.length?L.slice(0,LIM.v).map(x=>`<div class="item ${isDone("v",x.id)?"done":""}">
+    <div class="item-h"><div><span class="t">${esc(x.w.replace(" (2)",""))}</span> <span class="pill b" style="margin-left:6px">${esc(x.c)}</span></div>${acts("v",x.id,x.w)}</div>
+    <div class="mean plain">${esc(x.m)}</div>
+    <div class="ex"><div>${esc(x.e)} ${sayBtn(x.e)}</div>${trBlock(x.t)}</div></div>`).join(""):`<div class="empty">Tidak ada yang cocok 🙃</div>`;
+  q=$("#p-search").value.trim().toLowerCase(); c=$("#p-cat").value;
+  L=P.filter(x=>pass("p",x.id)&&(!c||x.c===c)&&(!q||(x.p+x.m).toLowerCase().includes(q)));
+  $("#p-count").textContent=`${L.length} frasa`; $("#p-list").className=H.p?"hide-mean":"";
+  $("#p-list").innerHTML=L.length?L.map(x=>`<div class="item ${isDone("p",x.id)?"done":""}">
+    <div class="item-h"><div class="t" style="font-size:20px">${esc(x.p)}</div>${acts("p",x.id,x.p)}</div>
+    <div class="mean plain">${esc(x.m)}</div><span class="pill y">${esc(x.c)}</span></div>`).join(""):`<div class="empty">Tidak ada yang cocok 🙃</div>`;
+  q=$("#g-search").value.trim().toLowerCase();
+  L=G.filter(x=>pass("g",x.id)&&(!q||(x.p+x.m+x.e).toLowerCase().includes(q)));
+  $("#g-count").textContent=`${L.length} materi`;
+  $("#g-list").innerHTML=L.length?L.map(x=>`<div class="item ${isDone("g",x.id)?"done":""}">
+    <div class="item-h"><div class="t">${esc(x.p)}</div>${acts("g",x.id,x.e)}</div>
+    <div class="mean">${esc(x.m)}</div>
+    <div class="ex"><div>${esc(x.e).replace(esc(x.k),`<b style="color:var(--red)">${esc(x.k)}</b>`)} ${sayBtn(x.e)}</div>${trBlock(x.t)}</div></div>`).join(""):`<div class="empty">Tidak ada yang cocok 🙃</div>`;
+}
+["#v-search","#p-search","#g-search"].forEach(s=>$(s).oninput=renderLists);
+["#v-cat","#p-cat"].forEach(s=>$(s).onchange=renderLists);
+document.addEventListener("click",e=>{
+  const tb=e.target.closest("[data-trbtn]");
+  if(tb){ e.stopPropagation(); const d=tb.nextElementSibling; d.hidden=!d.hidden; tb.classList.toggle("on",!d.hidden); tb.textContent="🇮🇩 "+(d.hidden?"Arti":"Sembunyikan arti"); return; }
+  const b=e.target.closest("[data-say],[data-fav],[data-done]");
+  if(b){ if(b.dataset.say) say(b.dataset.say);
+    if(b.dataset.fav){ const [t,id]=b.dataset.fav.split("|"); toggleFav(t,id); }
+    if(b.dataset.done){ const [t,id]=b.dataset.done.split("|"); toggleDone(t,id); } return; }
+  const hidden=e.target.closest(".hide-mean .item"); if(hidden) hidden.classList.toggle("revealed");
+});
+
+/* ================= FLASHCARDS ================= */
+const FC={deck:"v",scope:"all",order:[],i:0,items:[]};
+function deckItems(){ const d=FC.deck;
+  const base = d==="v"?V.map(x=>({id:x.id,front:x.w.replace(" (2)",""),mean:x.m,ex:x.e,tr:x.t,say:x.w}))
+             : d==="p"?P.map(x=>({id:x.id,front:x.p,mean:x.m,ex:"Situasi: "+x.c,tr:"",say:x.p}))
+             : G.map(x=>({id:x.id,front:x.p,mean:x.m,ex:x.e,tr:x.t,say:x.e}));
+  return base.filter(x=>FC.scope==="all"||(FC.scope==="todo"&&!isDone(d,x.id))||(FC.scope==="fav"&&isFav(d,x.id))); }
+function buildFc(sh){ FC.items=deckItems(); FC.order=sh?shuffle(FC.items.map((_,i)=>i)):FC.items.map((_,i)=>i); FC.i=0; showFc(); }
+function showFc(){ $("#fc").classList.remove("flip");
+  if(!FC.items.length){ $("#fc-word").textContent="—"; $("#fc-pos").textContent="Tidak ada kartu di pilihan ini"; ["#fc-mean","#fc-ex","#fc-tr"].forEach(s=>$(s).textContent=""); return; }
+  const it=FC.items[FC.order[FC.i]];
+  setTimeout(()=>{ $("#fc-word").textContent=it.front; $("#fc-mean").textContent=it.mean; $("#fc-ex").textContent=it.ex; $("#fc-tr").innerHTML=trBlock(it.tr); },160);
+  $("#fc-pos").textContent=`${FC.i+1} / ${FC.items.length}`+(isDone(FC.deck,it.id)?" · ✓ sudah hafal":""); }
+const fcCur=()=>FC.items[FC.order[FC.i]];
+const fcMove=d=>{ if(!FC.items.length) return; FC.i=(FC.i+d+FC.items.length)%FC.items.length; showFc(); };
+$("#fc").onclick=e=>{ if(e.target.closest("[data-trbtn]")) return; $("#fc").classList.toggle("flip"); };
+$("#fc-next").onclick=()=>fcMove(1); $("#fc-prev").onclick=()=>fcMove(-1);
+$("#fc-shuffle").onclick=()=>{ buildFc(true); toast("🔀 Kartu diacak"); };
+$("#fc-say").onclick=()=>fcCur()&&say(fcCur().say);
+$("#fc-know").onclick=()=>{ const it=fcCur(); if(!it) return; if(!isDone(FC.deck,it.id)){ S.done[FC.deck].push(it.id); save(); renderLists(); } activity(); fcMove(1); };
+$("#fc-again").onclick=()=>{ const it=fcCur(); if(!it) return; const a=S.done[FC.deck], i=a.indexOf(it.id); if(i>=0){ a.splice(i,1); save(); renderLists(); } activity(); fcMove(1); };
+$$("#fc-deck .chip").forEach(c=>c.onclick=()=>{ $$("#fc-deck .chip").forEach(x=>x.classList.toggle("on",x===c)); FC.deck=c.dataset.d; buildFc(false); });
+$$("#fc-scope .chip").forEach(c=>c.onclick=()=>{ $$("#fc-scope .chip").forEach(x=>x.classList.toggle("on",x===c)); FC.scope=c.dataset.s; buildFc(false); });
+document.addEventListener("keydown",e=>{
+  if(e.target.matches("input,select,textarea")) return;
+  if($("#flash").classList.contains("on")){
+    if(e.key===" "){ e.preventDefault(); $("#fc").classList.toggle("flip"); }
+    if(e.key==="ArrowRight") fcMove(1); if(e.key==="ArrowLeft") fcMove(-1);
+    if(e.key.toLowerCase()==="k") $("#fc-know").click(); if(e.key.toLowerCase()==="j") $("#fc-again").click(); }
+  if($("#quiz").classList.contains("on")&&Q.active&&/^[1-4]$/.test(e.key)){ const o=$$("#q-box .opt")[+e.key-1]; if(o&&!o.disabled) o.click(); }
+  if($("#quiz").classList.contains("on")&&Q.active&&e.key==="Enter"){ const n=$("#q-next"); if(n) n.click(); }
+});
+
+/* ================= QUIZ ================= */
+const Q={active:false,cat:"mix",mode:"mean",n:10,qs:[],i:0,score:0,combo:0,maxCombo:0,wrong:[]};
+const MODES={mean:"Arti (EN → ID)",rev:"Kebalikan (ID → EN)",listen:"🎧 Dengarkan",fill:"Isi kalimat"};
+function pool(cat){
+  const all=[...V.map(x=>({t:"v",id:x.id,front:x.w.replace(" (2)",""),mean:x.m,ex:x.e,tr:x.t})),
+             ...P.map(x=>({t:"p",id:x.id,front:x.p,mean:x.m,ex:"",tr:""})),
+             ...G.map(x=>({t:"g",id:x.id,front:x.p,mean:x.m,ex:x.e,tr:x.t,k:x.k}))];
+  let p = cat==="mix"?all.filter(x=>x.t!=="g") : cat==="fav"?all.filter(x=>isFav(x.t,x.id)) : cat==="miss"?all.filter(x=>S.miss[x.t+":"+x.id]) : all.filter(x=>x.t===cat);
+  if(Q.mode==="fill") p=p.filter(x=>x.t==="g"||(x.t==="v"&&blankable(x)));
+  if(Q.mode==="mean"||Q.mode==="rev") p=p.filter(x=>x.t!=="g"||Q.mode==="mean");
+  return {p,all};
+}
+function blankable(x){ const w=x.front.split(" / ")[0]; return new RegExp("\\b"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i").test(x.ex); }
+function renderQuizSetup(){
+  Q.active=false; const chip=(g,v,l,cur)=>`<button class="chip ${cur==v?"on":""}" data-${g}="${v}">${l}</button>`;
+  $("#q-box").innerHTML=`<div class="card setup">
+    <label>Kategori</label><div class="chips">${chip("cat","mix","Campuran",Q.cat)}${chip("cat","v","Kosakata",Q.cat)}${chip("cat","p","Frasa",Q.cat)}${chip("cat","g","Grammar",Q.cat)}${chip("cat","fav","⭐ Favorit",Q.cat)}${chip("cat","miss","😵 Yang sering salah",Q.cat)}</div>
+    <label>Mode soal</label><div class="chips">${Object.entries(MODES).map(([k,l])=>chip("mode",k,l,Q.mode)).join("")}</div>
+    <label>Jumlah soal</label><div class="chips">${[10,20,30].map(n=>chip("n",n,n+" soal",Q.n)).join("")}</div>
+    <div class="muted small" style="margin-top:14px">${Q.mode==="listen"?"Dengarkan suaranya, lalu pilih yang kamu dengar.":Q.mode==="fill"?"Lengkapi kalimat dengan kata/grammar yang tepat.":""}</div>
+    <div style="margin-top:18px"><button class="btn" id="q-start">Mulai kuis 🚀</button></div></div>`;
+  $$("#q-box [data-cat],#q-box [data-mode],#q-box [data-n]").forEach(b=>b.onclick=()=>{ if(b.dataset.cat) Q.cat=b.dataset.cat; if(b.dataset.mode) Q.mode=b.dataset.mode; if(b.dataset.n) Q.n=+b.dataset.n; renderQuizSetup(); });
+  $("#q-start").onclick=()=>startQuiz();
+}
+function startQuiz(custom){
+  const {p,all}=pool(Q.cat); const src=custom||p;
+  if(src.length<4){ toast("Butuh minimal 4 item untuk kuis ini"); return; }
+  Q.qs=shuffle(src).slice(0,Q.n).map(it=>{
+    const same=all.filter(x=>x.t===it.t&&x.front!==it.front);
+    let ans,dis,prompt,sub,html=false;
+    if(Q.mode==="rev"){ ans=it.front; dis=same.map(x=>x.front); prompt=it.mean; sub="Pilih bahasa Inggris yang tepat"; }
+    else if(Q.mode==="listen"){ ans=it.front; dis=same.map(x=>x.front); prompt="🎧"; sub="Tekan 🔊 lalu pilih yang kamu dengar"; }
+    else if(Q.mode==="fill"){
+      if(it.t==="g"){ ans=it.k; dis=G.filter(x=>x.k!==it.k).map(x=>x.k); prompt=esc(it.ex).replace(esc(it.k),'<span class="blank">　</span>'); }
+      else { const w=it.front.split(" / ")[0]; ans=w; dis=V.filter(x=>x.w!==it.front&&x.c===V.find(v=>v.id===it.id).c).map(x=>x.w.split(" / ")[0].replace(" (2)",""));
+        prompt=esc(it.ex).replace(new RegExp("\\b"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i"),'<span class="blank">　</span>'); }
+      html=true; sub="Isi bagian yang kosong"; }
+    else { ans=it.mean; dis=same.map(x=>x.mean); prompt=it.front; sub=it.t==="p"?"Arti frasa ini?":it.t==="g"?"Fungsi grammar ini?":"Arti kata ini?"; }
+    return {it,ans,prompt,sub,html,opts:shuffle([ans,...shuffle([...new Set(dis)].filter(d=>d!==ans)).slice(0,3)])};
+  });
+  Object.assign(Q,{active:true,i:0,score:0,combo:0,maxCombo:0,wrong:[]}); showQ();
+}
+function showQ(){
+  if(Q.i>=Q.qs.length) return showResult();
+  const q=Q.qs[Q.i], sayText = Q.mode==="fill"||q.it.t==="g" ? (q.it.ex||q.it.front) : q.it.front;
+  $("#q-box").innerHTML=`<div class="q-meta"><span>Soal ${Q.i+1} / ${Q.qs.length}</span><span>${Q.combo>=2?`<span class="combo">🔥 Combo ×${Q.combo}</span> · `:""}Skor: ${Q.score}</span></div>
+    <div class="prog"><span style="width:${Q.i/Q.qs.length*100}%"></span></div>
+    <div class="card"><div class="q-prompt">${q.html?q.prompt:esc(q.prompt)}</div>
+      <div class="q-sub">${esc(q.sub)} ${Q.mode==="fill"?"":`<button class="mini" style="display:inline-grid;vertical-align:middle;margin-left:6px" id="q-say">🔊</button>`}</div>
+      <div class="opts">${q.opts.map((o,i)=>`<button class="opt"><span class="n">${i+1}</span><span>${esc(o)}</span></button>`).join("")}</div>
+      <div class="feedback" id="fb"></div></div>
+    <div class="row" style="margin-top:14px;justify-content:space-between"><button class="btn ghost" id="q-quit">Keluar</button><span class="muted small">Tekan 1–4 untuk menjawab · Enter untuk lanjut</span></div>`;
+  const qs=$("#q-say"); if(qs) qs.onclick=()=>say(sayText);
+  if(Q.mode==="listen") say(sayText);
+  $("#q-quit").onclick=()=>renderQuizSetup();
+  $$("#q-box .opt").forEach(b=>b.onclick=()=>{
+    const val=b.querySelector("span:last-child").textContent, right=val===q.ans, id=q.it.t+":"+q.it.id;
+    $$("#q-box .opt").forEach(x=>{ x.disabled=true; if(x.querySelector("span:last-child").textContent===q.ans) x.classList.add("ok"); });
+    if(right){ Q.score++; Q.combo++; Q.maxCombo=Math.max(Q.maxCombo,Q.combo); } else { b.classList.add("ng"); Q.combo=0; Q.wrong.push(q.it); S.miss[id]=(S.miss[id]||0)+1; save(); }
+    activity();
+    const fb=$("#fb"); fb.classList.add("show");
+    fb.innerHTML=`<b>${right?"✅ Benar!":"❌ Kurang tepat"}</b> ${esc(q.it.front)} — ${esc(q.it.mean)}
+      ${q.it.ex?`<div class="muted small" style="margin-top:4px">${esc(q.it.ex)}</div>${trBlock(q.it.tr)}`:""}
+      <div style="margin-top:10px"><button class="btn" id="q-next">${Q.i+1<Q.qs.length?"Lanjut →":"Lihat hasil"}</button></div>`;
+    $("#q-next").onclick=()=>{ Q.i++; showQ(); };
+    if(right) setTimeout(()=>{ if($("#q-next")&&Q.qs[Q.i]===q){ Q.i++; showQ(); } },1100);
+  });
+}
+function showResult(){
+  Q.active=false; const pct=Math.round(Q.score/Q.qs.length*100);
+  S.quiz.push(pct); if(S.quiz.length>30) S.quiz.shift(); const nb=S.best==null||pct>S.best; if(nb) S.best=pct; save(); renderHome(); if(pct>=80) confetti();
+  const msg=pct===100?"Perfect! Sempurna!":pct>=80?"Great job! Mantap!":pct>=50?"Not bad! Terus latihan!":"Keep trying! Pasti bisa!";
+  $("#q-box").innerHTML=`<div class="card" style="text-align:center;padding:32px 20px"><div class="muted">Hasil kuis</div>
+    <div class="result-big">${Q.score} / ${Q.qs.length}</div><div style="font-size:18px;font-weight:700;margin:6px 0">${pct}% · ${msg}</div>
+    <div class="row" style="margin:10px 0 18px">${nb?`<span class="pill y">🏆 Rekor baru!</span>`:""}<span class="pill b">🔥 Combo terbaik ×${Q.maxCombo}</span></div>
+    <div class="row"><button class="btn" id="q-again">Main lagi</button>${Q.wrong.length?`<button class="btn ghost" id="q-retry">Ulangi ${Q.wrong.length} yang salah</button>`:""}<button class="btn ghost" id="q-setup">Ganti pengaturan</button></div></div>
+    ${Q.wrong.length?`<div class="card" style="margin-top:14px"><h3>Yang perlu diulang</h3>${Q.wrong.map(w=>`<div class="miss"><b>${esc(w.front)}</b><span>${esc(w.mean)}</span></div>`).join("")}</div>`:""}`;
+  $("#q-again").onclick=()=>startQuiz(); $("#q-setup").onclick=()=>renderQuizSetup();
+  const r=$("#q-retry"); if(r){ const wr=[...Q.wrong]; r.onclick=()=>{ const n=Q.n; Q.n=Math.max(4,wr.length); startQuiz(wr.length>=4?wr:[...wr,...shuffle(pool(Q.cat).p).filter(x=>!wr.includes(x)).slice(0,4-wr.length)]); Q.n=n; }; }
+}
+$("#quick-listen").onclick=()=>{ Q.cat="mix"; Q.mode="listen"; go("quiz"); startQuiz(); };
+
+/* ================= SETTINGS ================= */
+function renderSettings(){
+  $$("#set-theme .chip").forEach(c=>c.classList.toggle("on",c.dataset.v===S.set.theme));
+  $$("#set-goal .chip").forEach(c=>c.classList.toggle("on",+c.dataset.v===S.set.goal));
+  $$("#set-rate .chip").forEach(c=>c.classList.toggle("on",+c.dataset.v===S.set.rate));
+  $$("#set-tr .chip").forEach(c=>c.classList.toggle("on",+c.dataset.v===(S.set.showTr?1:0)));
+  $$("#set-accent .chip").forEach(c=>c.classList.toggle("on",c.dataset.v===S.set.accent));
+}
+$$("#set-theme .chip").forEach(c=>c.onclick=()=>{ S.set.theme=c.dataset.v; save(); applyTheme(); renderSettings(); });
+$$("#set-goal .chip").forEach(c=>c.onclick=()=>{ S.set.goal=+c.dataset.v; save(); renderSettings(); renderHome(); });
+$$("#set-rate .chip").forEach(c=>c.onclick=()=>{ S.set.rate=+c.dataset.v; save(); renderSettings(); say("Hello! Nice to meet you."); });
+$$("#set-tr .chip").forEach(c=>c.onclick=()=>{ S.set.showTr=c.dataset.v==="1"; save(); renderSettings(); refreshAll(); });
+$$("#set-accent .chip").forEach(c=>c.onclick=()=>{ S.set.accent=c.dataset.v; save(); pickVoice(); renderSettings(); say("Hello! Nice to meet you."); });
+$("#exp").onclick=()=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"})); a.download="english-dojo-progres.json"; a.click(); toast("⬇️ Progres diekspor"); };
+$("#imp").onchange=e=>{ const f=e.target.files[0]; if(!f) return; f.text().then(t=>{ try{ S=Object.assign(defState(),JSON.parse(t)); save(); refreshAll(); applyTheme(); renderSettings(); toast("⬆️ Progres diimpor"); }catch(err){ toast("File tidak valid"); } }); };
+$("#reset").onclick=()=>{ const b=$("#reset");
+  if(b.dataset.c){ const set=S.set; S=defState(); S.set=set; save(); refreshAll(); b.textContent="🗑️ Reset"; delete b.dataset.c; toast("Progres direset"); }
+  else { b.dataset.c=1; b.textContent="Klik lagi untuk konfirmasi"; setTimeout(()=>{ b.textContent="🗑️ Reset"; delete b.dataset.c; },3000); } };
+
+/* ================= INIT ================= */
+function refreshAll(){ renderLists(); renderHome(); if(FC.items) showFc(); }
+applyTheme(); renderSettings(); renderPotd(); renderLists(); renderHome(); buildFc(false);
+const h0=location.hash.slice(1); if(h0&&document.getElementById(h0)) go(h0);
+
+</script>
+</body>
+</html>

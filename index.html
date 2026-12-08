@@ -173,13 +173,22 @@ input[type=search]{flex:1;min-width:200px}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40px;border-top:1px solid var(--line)}
 .confetti{position:fixed;top:-10px;width:9px;height:14px;z-index:60;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+
+.lang-tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;box-shadow:var(--shadow)}
+.lang-tabs .lt{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;font-weight:700;font-size:14px;color:var(--muted);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.lang-tabs .lt:hover{color:var(--ink);background:var(--bg2)}
+.lang-tabs .lt.on{background:var(--red);color:#fff}
+@media(max-width:480px){.lang-tabs .lt{padding:7px 10px;font-size:13px}.lt-full{display:none}}
 </style>
 </head>
 <body>
 
 <div class="hero"><div class="in">
   <div class="top">
-    <div class="brand"><div class="logo">一</div>N1 Dojo</div>
+    <div class="lang-tabs">
+      <a class="lt on" href="index.html">🇯🇵 <span><span class="lt-full">Bahasa </span>Jepang</span></a>
+      <a class="lt" href="en.html">🇬🇧 <span><span class="lt-full">Bahasa </span>Inggris</span></a>
+    </div>
     <div style="display:flex;gap:8px">
       <button class="icon-btn" id="theme-btn" title="Ganti tema">🌙</button>
       <button class="icon-btn" id="settings-btn" title="Pengaturan">⚙️</button>
