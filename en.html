@@ -255,7 +255,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
   </div>
     <div class="card" style="margin-bottom:14px">
     <div class="cal-top">
-      <h3 style="margin:0">📅 Kalender belajar</h3>
+      <h3 style="margin:0">📅 Kalender belajar bahasa Inggris</h3>
       <div class="cal-nav"><button class="mini" id="cal-prev">‹</button><b id="cal-title"></b><button class="mini" id="cal-next">›</button><button class="chip" id="cal-today">Hari ini</button></div>
     </div>
     <div class="cal" id="cal"></div>
@@ -1034,17 +1034,18 @@ function otherActs(d){
   const get=k=>{ try{ return (JSON.parse(localStorage.getItem(k))||{}).days?.[d]||0; }catch(e){ return 0; } };
   return {jp:get("n1dojo_v2")+actOthers("jp",d), en:get("en_dojo_v1")+actOthers("en",d)};
 }
+const goalOf = T => T["goal_"+LANG] || T.goal || 30;
 function renderTimeStat(){
-  const T=tLoad(), t=tDay(T,today()), sec=t.jp+t.en, g=T.goal*60;
+  const T=tLoad(), t=tDay(T,today()), sec=t[LANG], g=goalOf(T)*60;
   const el=document.getElementById("st-time"); if(!el) return;
-  el.innerHTML=`${Math.round(sec/60)} <small>/ ${T.goal} mnt</small>`;
+  el.innerHTML=`${Math.round(sec/60)} <small>/ ${goalOf(T)} mnt</small>`;
   document.getElementById("st-time-bar").style.width=Math.min(100,sec/g*100)+"%";
-  document.getElementById("st-time-sub").textContent=`🇯🇵 ${Math.round(t.jp/60)} · 🇬🇧 ${Math.round(t.en/60)} mnt`;
+  document.getElementById("st-time-sub").textContent=(LANG==="jp"?"🇯🇵 Bahasa Jepang":"🇬🇧 Bahasa Inggris");
   renderCalendar();
 }
 function renderCalendar(){
   const box=document.getElementById("cal"); if(!box) return;
-  const T=tLoad(), g=T.goal*60, first=new Date(CAL.y,CAL.m,1), nDays=new Date(CAL.y,CAL.m+1,0).getDate();
+  const T=tLoad(), g=goalOf(T)*60, first=new Date(CAL.y,CAL.m,1), nDays=new Date(CAL.y,CAL.m+1,0).getDate();
   const lead=(first.getDay()+6)%7; // mulai Senin
   const bulan=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
   document.getElementById("cal-title").textContent=`${bulan[CAL.m]} ${CAL.y}`;
@@ -1052,8 +1053,8 @@ function renderCalendar(){
   for(let i=0;i<lead;i++) cells+=`<div></div>`;
   let tot=0, days=0, best=0;
   for(let d=1; d<=nDays; d++){
-    const key=new Date(CAL.y,CAL.m,d).toLocaleDateString("sv"), t=tDay(T,key), sec=t.jp+t.en, acts=otherActs(key);
-    const studied = sec>=60 || acts.jp+acts.en>0;
+    const key=new Date(CAL.y,CAL.m,d).toLocaleDateString("sv"), t=tDay(T,key), sec=t[LANG], acts=otherActs(key)[LANG];
+    const studied = sec>=60 || acts>0;
     if(sec>0){ tot+=sec; best=Math.max(best,sec); } if(studied) days++;
     const lvl = sec===0 ? (studied?1:0) : sec>=g ? 4 : sec>=g*.6 ? 3 : sec>=g*.3 ? 2 : 1;
     cells+=`<button class="cal-d l${lvl} ${key===today()?"today":""} ${key===CAL.sel?"sel":""}" data-day="${key}" title="${key}">
@@ -1065,13 +1066,13 @@ function renderCalendar(){
   const t=tDay(T,CAL.sel), a=otherActs(CAL.sel), dt=new Date(CAL.sel+"T00:00");
   const hari=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
   document.getElementById("cal-detail").innerHTML=`<b>${hari[dt.getDay()]}, ${dt.getDate()} ${bulan[dt.getMonth()]} ${dt.getFullYear()}</b>
-    <div class="cal-split"><span>🇯🇵 Jepang: <b>${fmtMin(t.jp)}</b> · ${a.jp} aktivitas</span><span>🇬🇧 Inggris: <b>${fmtMin(t.en)}</b> · ${a.en} aktivitas</span><span>⏱️ Total: <b>${fmtMin(t.jp+t.en)}</b> ${t.jp+t.en>=g?"· 🎯 target tercapai":""}</span></div>`;
+    <div class="cal-split"><span>⏱️ Waktu kuis: <b>${fmtMin(t[LANG])}</b></span><span>📚 ${a[LANG]} aktivitas</span>${t[LANG]>=g?"<span>🎯 target tercapai</span>":""}</div>`;
 }
 document.getElementById("cal-prev").onclick=()=>{ CAL.m--; if(CAL.m<0){CAL.m=11;CAL.y--;} renderCalendar(); };
 document.getElementById("cal-next").onclick=()=>{ CAL.m++; if(CAL.m>11){CAL.m=0;CAL.y++;} renderCalendar(); };
 document.getElementById("cal-today").onclick=()=>{ const n=new Date(); CAL.y=n.getFullYear(); CAL.m=n.getMonth(); CAL.sel=today(); renderCalendar(); };
-function renderTimeGoal(){ const T=tLoad(); document.querySelectorAll("#set-time .chip").forEach(c=>c.classList.toggle("on",+c.dataset.v===T.goal)); }
-document.querySelectorAll("#set-time .chip").forEach(c=>c.onclick=()=>{ const T=tLoad(); T.goal=+c.dataset.v; tSave(T); renderTimeGoal(); renderTimeStat(); });
+function renderTimeGoal(){ const T=tLoad(); document.querySelectorAll("#set-time .chip").forEach(c=>c.classList.toggle("on",+c.dataset.v===goalOf(T))); }
+document.querySelectorAll("#set-time .chip").forEach(c=>c.onclick=()=>{ const T=tLoad(); T["goal_"+LANG]=+c.dataset.v; tSave(T); renderTimeGoal(); renderTimeStat(); });
 renderTimeGoal(); renderTimeStat();
 
 
