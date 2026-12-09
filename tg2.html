@@ -249,7 +249,7 @@ rt{font-size:9px;color:var(--muted);font-weight:400;letter-spacing:-.3px;white-s
 .pkg span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
 @media(max-width:760px){.pkg-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.pkg-grid{gap:8px}.pkg{padding:12px 14px}.pkg b{font-size:15px}}
-.qtbl-wrap{overflow-x:auto;margin:10px 0}.qtbl-cap{font-size:13px;margin-bottom:4px}.qtbl{border-collapse:collapse;font-size:13px;min-width:440px}.qtbl th,.qtbl td{border:1px solid var(--line,#888);padding:4px 8px;text-align:right;white-space:nowrap}.qtbl th{text-align:center;font-weight:600}.qtbl td.l{text-align:left}.qimg{margin:10px 0;overflow-x:auto}.qimg img{max-width:100%;height:auto;background:#fff;border-radius:6px;padding:6px;display:block}</style>
+.qtbl-wrap{overflow-x:auto;margin:10px 0}.qtbl-cap{font-size:13px;margin-bottom:4px}.qtbl{border-collapse:collapse;font-size:13px;min-width:440px}.qtbl th,.qtbl td{border:1px solid var(--line,#888);padding:4px 8px;text-align:right;white-space:nowrap}.qtbl th{text-align:center;font-weight:600}.qtbl td.l{text-align:left}.qimg{margin:10px 0;overflow-x:auto}.qimg img{max-width:100%;height:auto;background:#fff;border-radius:6px;padding:6px;display:block}.qkey{margin-top:6px;padding:6px 10px;border-radius:8px;background:rgba(34,197,94,.12);font-size:14px}</style>
 </head>
 <body>
 <div class="hero"><div class="in">
@@ -355,7 +355,7 @@ function renderPkg(){
       <div class="qopts">${q.o.map((o,i)=>{
         let cls=""; if(answered){ if(i===q.a) cls="ok"; else if(i===ans) cls="ng"; }
         return `<button class="qo ${cls}" data-q="${q.n}" data-i="${i}" ${answered?"disabled":""}><span class="k">${KANA[i]}</span><span><div class="qo-jp jp">${o[0]}</div><div class="qo-id">${escH(o[1])}</div></span></button>`; }).join("")}</div>
-      ${answered?`<div class="qex"><b>${q.a<0?"ℹ️ Kunci belum tersedia":okq?"✅ Benar!":"❌ Kurang tepat. Jawaban: "+KANA[q.a]}</b><div style="margin-top:4px">${escH(q.e)}</div>${q.c===0&&q.a>=0?'<div class="qwarn">Kunci jawaban ini dari pembahasan kami dan belum dicocokkan dengan kunci resmi.</div>':""}</div>`:""}
+      ${answered?`<div class="qex"><b>${q.a<0?"ℹ️ Kunci belum tersedia":okq?"✅ Benar!":"❌ Kurang tepat. Jawaban: "+KANA[q.a]}</b>${q.a>=0?`<div class="qkey">🔑 Kunci jawaban: <b>${KANA[q.a]}</b> (${escH(q.o[q.a][1])})</div>`:""}<div style="margin-top:4px">${escH(q.e)}</div>${q.c===0&&q.a>=0?'<div class="qwarn">Kunci jawaban ini dari pembahasan kami dan belum dicocokkan dengan kunci resmi.</div>':""}</div>`:""}
     </div>`; }).join("") || `<div class="card empty">Tidak ada soal yang salah 🎉</div>`;
   const all=st.done===st.scored;
   $("#pv-result").innerHTML = all ? `<div class="muted">Hasil paket ${id}</div><div class="result-big">${st.ok} / ${st.scored}</div><div style="font-size:18px;font-weight:700;margin:6px 0 14px">${Math.round(st.ok/st.scored*100)}% · ${st.ok/st.scored>=.65?"Mencapai 65% 🎉":"Belum mencapai 65%, ayo ulangi!"}</div><div class="row"><button class="btn" id="pv-retry-wrong">Ulangi yang salah</button><button class="btn ghost" id="pv-retry">Ulangi semua</button></div>`
