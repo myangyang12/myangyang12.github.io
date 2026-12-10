@@ -259,7 +259,7 @@ rt{font-size:9px;color:var(--muted);font-weight:400;letter-spacing:-.3px;white-s
 .ks-t3{text-align:center;font-style:italic;font-size:12.5px;color:#333;margin:0 0 18px}
 .ks-paper hr{border:none;border-top:1.5px solid #bbb;margin:22px 0}
 .ks-sn{color:#3b6ea5;font-weight:700;font-size:17px;margin:0 0 4px}
-.ks-q{line-height:2.2;margin:0}
+.ks-q{line-height:2.2;margin:0}.ks-sub{padding-left:24px}.ks-qi .ks-sub{margin-top:6px}.ks-paper .qimg{text-align:center}.ks-paper .qimg img{display:inline-block}
 .ks-qi{margin:6px 0 4px}
 .ks-paper ul{margin:4px 0 8px;padding-left:22px}
 .ks-paper li{line-height:2.1;margin:2px 0}
@@ -417,10 +417,11 @@ function openPkg(id){ const p=PKGS.find(x=>x.id===id); if(!p) return;
 function closePkg(){ renderPkgGrid(); $("#pkg-list").hidden=false; $("#pkg-view").hidden=true; history.replaceState(null,"","#bc"); }
 $$("[data-pkg]").forEach(b=>b.onclick=()=>openPkg(b.dataset.pkg));
 $("#pkg-back").onclick=closePkg;
+const ksLines=(pre,L)=>L.map((l,i)=>i?(/^<div class="qimg">/.test(l)?l:`<div class="ks-sub">${l}</div>`):`<div>${pre}${l}</div>`).join("");
 const FW=n=>String(n).replace(/[0-9]/g,d=>String.fromCharCode(d.charCodeAt(0)+0xFEE0));
 function ksDoc(id){ const p=PKGS.find(x=>x.id===id), D=PKGDATA[id]; const y=parseInt(id), era=id.length===3?"平成":"令和", term=id.endsWith("A")?"前期":"後期";
   let h=`<p class="ks-t1">ビジネス・キャリア検定試験 ３級 生産管理オペレーション</p><p class="ks-t2">${era}${FW(y)}年度 ${term} — Soal, Terjemahan &amp; Penjelasan (${D.length} Soal)</p><p class="ks-t3">Soal asli dalam bahasa Jepang (dengan furigana di atas kanji), terjemahan Bahasa Indonesia, kunci jawaban, dan penjelasan materi.</p><hr>`;
-  h+=D.map(q=>`<p class="ks-sn">Soal ${q.n}</p><p class="ks-q"><b>Soal:</b> ${q.jp}</p><p class="ks-qi">${escH(q.id).replace(/\n/g,"<br>")}</p><ul>${q.o.map((o,i)=>`<li><b>${KANA[i]}.</b> ${o[0]} (${escH(o[1])})</li>`).join("")}</ul><p class="ks-key"><b>Kunci Jawaban: ${KANA[q.a]}</b> (${escH(q.k)})</p><p class="ks-exh">Penjelasan Materi &amp; Alasan:</p><p class="ks-ex">${escH(q.e)}</p>`).join("<hr>");
+  h+=D.map(q=>`<p class="ks-sn">Soal ${q.n}</p><div class="ks-q">${ksLines("<b>Soal:</b> ",q.jp.split("<br>"))}</div><div class="ks-qi">${ksLines("",escH(q.id).split("\n"))}</div><ul>${q.o.map((o,i)=>`<li><b>${KANA[i]}.</b> ${o[0]} (${escH(o[1])})</li>`).join("")}</ul><p class="ks-key"><b>Kunci Jawaban: ${KANA[q.a]}</b> (${escH(q.k)})</p><p class="ks-exh">Penjelasan Materi &amp; Alasan:</p><p class="ks-ex">${escH(q.e)}</p>`).join("<hr>");
   h+=`<hr><p class="ks-h2">Kunci Jawaban Cepat</p><table class="ks-qt">`; for(let r=0;r<D.length;r+=4){ h+="<tr>"+D.slice(r,r+4).map(q=>`<td>${q.n}. ${KANA[q.a]}</td>`).join("")+"</tr>"; } h+="</table>";
   return h; }
 $("#ks-grid").innerHTML=PKGS.map(p=>`<button class="pkg" data-ks="${p.id}"><b class="jp">${p.title}</b><span>Baca · ${p.n} soal</span></button>`).join("");
