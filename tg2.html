@@ -249,7 +249,29 @@ rt{font-size:9px;color:var(--muted);font-weight:400;letter-spacing:-.3px;white-s
 .pkg span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
 @media(max-width:760px){.pkg-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.pkg-grid{gap:8px}.pkg{padding:12px 14px}.pkg b{font-size:15px}}
-.qtbl-wrap{overflow-x:auto;margin:10px 0}.qtbl-cap{font-size:13px;margin-bottom:4px}.qtbl{border-collapse:collapse;font-size:13px;min-width:440px}.qtbl th,.qtbl td{border:1px solid var(--line,#888);padding:4px 8px;text-align:right;white-space:nowrap}.qtbl th{text-align:center;font-weight:600}.qtbl td.l{text-align:left}.qimg{margin:10px 0;overflow-x:auto}.qimg img{max-width:100%;height:auto;background:#fff;border-radius:6px;padding:6px;display:block}.qkey{margin-top:6px;padding:6px 10px;border-radius:8px;background:rgba(34,197,94,.12);font-size:14px}</style>
+.qtbl-wrap{overflow-x:auto;margin:10px 0}.qtbl-cap{font-size:13px;margin-bottom:4px}.qtbl{border-collapse:collapse;font-size:13px;min-width:440px}.qtbl th,.qtbl td{border:1px solid var(--line,#888);padding:4px 8px;text-align:right;white-space:nowrap}.qtbl th{text-align:center;font-weight:600}.qtbl td.l{text-align:left}.qimg{margin:10px 0;overflow-x:auto}.qimg img{max-width:100%;height:auto;background:#fff;border-radius:6px;padding:6px;display:block}.qkey{margin-top:6px;padding:6px 10px;border-radius:8px;background:rgba(34,197,94,.12);font-size:14px}.ks-note{color:var(--muted);font-size:14px;margin:0 0 6px}
+.ks-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.ks-head h3{margin:0;font-size:18px}
+.ks-paper{background:#fff;color:#1a1a1a;border-radius:8px;padding:48px 56px;box-shadow:var(--shadow);font-family:"Noto Sans JP","Plus Jakarta Sans",sans-serif;font-size:14px;line-height:1.75;max-width:820px;margin:0 auto}
+.ks-paper rt{color:#555;font-size:8px}
+.ks-t1{text-align:center;font-weight:700;font-size:19px;margin:0}
+.ks-t2{text-align:center;font-weight:700;font-size:15px;margin:6px 0 4px}
+.ks-t3{text-align:center;font-style:italic;font-size:12.5px;color:#333;margin:0 0 18px}
+.ks-paper hr{border:none;border-top:1.5px solid #bbb;margin:22px 0}
+.ks-sn{color:#3b6ea5;font-weight:700;font-size:17px;margin:0 0 4px}
+.ks-q{line-height:2.2;margin:0}
+.ks-qi{margin:6px 0 4px}
+.ks-paper ul{margin:4px 0 8px;padding-left:22px}
+.ks-paper li{line-height:2.1;margin:2px 0}
+.ks-paper .qimg img{background:#fff;padding:0}
+.ks-key{margin:8px 0 6px}
+.ks-exh{font-weight:700;margin:6px 0 4px}
+.ks-ex{margin:0}
+.ks-qt{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+.ks-qt td{border:1px solid #333;text-align:center;padding:3px 6px;font-weight:700}
+.ks-h2{color:#3b6ea5;font-weight:700;font-size:17px;margin:0 0 6px}
+@media(max-width:640px){.ks-paper{padding:24px 16px;font-size:13.5px}}
+</style>
 </head>
 <body>
 <div class="hero"><div class="in">
@@ -270,6 +292,7 @@ rt{font-size:9px;color:var(--muted);font-weight:400;letter-spacing:-.3px;white-s
 
 <nav><div class="in">
   <button data-tab="bc" class="on"><span class="ic">📋</span><span>Soal Bisnis Karir</span></button>
+  <button data-tab="ks"><span class="ic">📚</span><span>Kumpulan Soal</span></button>
 </div></nav>
 
 <main>
@@ -300,6 +323,18 @@ rt{font-size:9px;color:var(--muted);font-weight:400;letter-spacing:-.3px;white-s
     <div id="pv-empty" class="card" hidden style="text-align:center;padding:40px 20px"><div style="font-size:42px">🛠️</div><h3 style="margin:10px 0 6px">Soal untuk paket ini belum ditambahkan</h3></div>
     <div id="pv-list"></div>
     <div id="pv-result" class="card" style="text-align:center;padding:28px 20px;margin-top:14px"></div>
+  </div>
+</section>
+<section id="ks">
+  <div id="ks-list">
+    <h2>📚 Kumpulan Soal</h2>
+    <p class="ks-note">Pilih paket untuk membaca soalnya di penampil web.</p>
+    <p class="ks-note" style="margin-bottom:16px">Catatan: soal hanya bisa dibaca di sini, tidak bisa diunduh sebagai file.</p>
+    <div class="pkg-grid" id="ks-grid"></div>
+  </div>
+  <div id="ks-view" hidden>
+    <div class="ks-head"><h3 class="jp" id="ks-title"></h3><button class="btn ghost" id="ks-back">← Kembali ke daftar</button></div>
+    <div class="ks-paper" id="ks-doc"></div>
   </div>
 </section>
 </main>
@@ -382,8 +417,21 @@ function openPkg(id){ const p=PKGS.find(x=>x.id===id); if(!p) return;
 function closePkg(){ renderPkgGrid(); $("#pkg-list").hidden=false; $("#pkg-view").hidden=true; history.replaceState(null,"","#bc"); }
 $$("[data-pkg]").forEach(b=>b.onclick=()=>openPkg(b.dataset.pkg));
 $("#pkg-back").onclick=closePkg;
+const FW=n=>String(n).replace(/[0-9]/g,d=>String.fromCharCode(d.charCodeAt(0)+0xFEE0));
+function ksDoc(id){ const p=PKGS.find(x=>x.id===id), D=PKGDATA[id]; const y=parseInt(id), era=id.length===3?"平成":"令和", term=id.endsWith("A")?"前期":"後期";
+  let h=`<p class="ks-t1">ビジネス・キャリア検定試験 ３級 生産管理オペレーション</p><p class="ks-t2">${era}${FW(y)}年度 ${term} — Soal, Terjemahan &amp; Penjelasan (${D.length} Soal)</p><p class="ks-t3">Soal asli dalam bahasa Jepang (dengan furigana di atas kanji), terjemahan Bahasa Indonesia, kunci jawaban, dan penjelasan materi.</p><hr>`;
+  h+=D.map(q=>`<p class="ks-sn">Soal ${q.n}</p><p class="ks-q"><b>Soal:</b> ${q.jp}</p><p class="ks-qi">${escH(q.id).replace(/\n/g,"<br>")}</p><ul>${q.o.map((o,i)=>`<li><b>${KANA[i]}.</b> ${o[0]} (${escH(o[1])})</li>`).join("")}</ul><p class="ks-key"><b>Kunci Jawaban: ${KANA[q.a]}</b> (${escH(q.k)})</p><p class="ks-exh">Penjelasan Materi &amp; Alasan:</p><p class="ks-ex">${escH(q.e)}</p>`).join("<hr>");
+  h+=`<hr><p class="ks-h2">Kunci Jawaban Cepat</p><table class="ks-qt">`; for(let r=0;r<D.length;r+=4){ h+="<tr>"+D.slice(r,r+4).map(q=>`<td>${q.n}. ${KANA[q.a]}</td>`).join("")+"</tr>"; } h+="</table>";
+  return h; }
+$("#ks-grid").innerHTML=PKGS.map(p=>`<button class="pkg" data-ks="${p.id}"><b class="jp">${p.title}</b><span>Baca · ${p.n} soal</span></button>`).join("");
+function openKs(id){ const p=PKGS.find(x=>x.id===id); if(!p||!PKGDATA[id]) return; go("ks");
+  $("#ks-list").hidden=true; $("#ks-view").hidden=false; $("#ks-title").textContent=p.title+" — Soal"; $("#ks-doc").innerHTML=ksDoc(id);
+  history.replaceState(null,"","#ks/"+id); window.scrollTo({top:$("main").offsetTop-10}); }
+function closeKs(){ $("#ks-list").hidden=false; $("#ks-view").hidden=true; $("#ks-doc").innerHTML=""; history.replaceState(null,"","#ks"); }
+$$("[data-ks]").forEach(b=>b.onclick=()=>openKs(b.dataset.ks));
+$("#ks-back").onclick=closeKs;
 applyTheme();
-const h0=location.hash.slice(1); const [t0,p0]=h0.split("/"); if(t0&&document.getElementById(t0)) go(t0); if(p0) openPkg(p0);
+const h0=location.hash.slice(1); const [t0,p0]=h0.split("/"); if(t0&&document.getElementById(t0)) go(t0); if(p0){ if(t0==="ks") openKs(p0); else openPkg(p0); }
 </script>
 </body>
 </html>
