@@ -1104,15 +1104,18 @@ function kqStart(D){ const now=Date.now(); const idx=(D.vocab||[]).map((v,i)=>i)
   if(!q.length) q=idx.slice(); /* tidak ada yang jatuh tempo: latihan ekstra */
   q.sort(()=>Math.random()-.5); KQ={queue:q,phase:"ask",done:0,ok:0,wrong:{},hits:{},fresh:Object.fromEntries(q.filter(i=>!SRS[srsKey(D.day,D.vocab[i].w)]).map(i=>[i,1])),note:"",extra:!idx.some(i=>{ const c=SRS[srsKey(D.day,D.vocab[i].w)]; return !c||c.due<=now; })}; kqNext(D); }
 function kqNext(D){ if(!KQ.queue.length){ KQ.phase="end"; return; } KQ.cur=KQ.queue.shift(); KQ.phase="ask"; KQ.pick=null;
-  const V=D.vocab, others=V.map((v,i)=>i).filter(i=>i!==KQ.cur).sort(()=>Math.random()-.5).slice(0,3);
+  const dirs=KQ_DIRS.map((d,i)=>i).filter(i=>i!==KQ.dir); KQ.dir=dirs[Math.floor(Math.random()*dirs.length)];
+  const V=D.vocab, af=KQ_DIRS[KQ.dir][1], seen=new Set([V[KQ.cur][af]]), others=[];
+  for(const i of V.map((v,i)=>i).filter(i=>i!==KQ.cur).sort(()=>Math.random()-.5)){ if(others.length>=3) break; if(!seen.has(V[i][af])){ seen.add(V[i][af]); others.push(i); } }
   KQ.opts=[KQ.cur,...others].sort(()=>Math.random()-.5); }
+const KQ_DIRS=[["w","r","Kanji → Furigana","Bagaimana cara bacanya?"],["r","w","Furigana → Kanji","Kanji yang benar?"],["m","w","Arti → Kanji","Kanji untuk arti ini?"],["w","m","Kanji → Arti","Apa artinya?"],["r","m","Furigana → Arti","Apa artinya?"],["m","r","Arti → Furigana","Bagaimana cara bacanya?"]];
 function kqView(D){ const V=D.vocab;
   if(KQ.phase==="end"){ const st=srsStats(D);
     return `<div class="card" style="text-align:center;padding:28px 20px"><div style="font-size:42px">🎉</div><h3 style="margin:8px 0 4px">Sesi selesai</h3><div class="muted">${KQ.ok} benar dari ${KQ.done} jawaban · semua kata sudah dijawab benar</div><div class="muted small" style="margin-top:6px">${st.next<Infinity?"Ulasan berikutnya: "+new Date(st.next).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}):""}</div><div class="row" style="margin-top:14px"><button class="btn ghost" id="kq-exit">← Kembali ke daftar</button></div></div>`; }
   const v=V[KQ.cur], c=SRS[srsKey(D.day,v.w)], now=Date.now(), ans=KQ.phase==="show", right=KQ.pick===KQ.cur;
   return `<div class="q-meta"><span>${KQ.extra?"Latihan ekstra":"Ulasan SRS"} · sisa ${KQ.queue.length+1} · ✅ ${KQ.ok} / ${KQ.done}</span><button class="chip" id="kq-exit">✕ Selesai</button></div>
-  <div class="card" style="text-align:center"><div class="muted small">${c?`Ulasan ke-${c.reps+1}`:"Kata baru"}</div><div class="q-prompt jp">${klEsc(v.w)}</div><div class="q-sub">${ans?`<span class="jp" style="color:var(--red);font-weight:700">${klEsc(v.r)}</span>`:"Apa artinya?"}</div>
-  <div class="opts">${KQ.opts.map(i=>`<button class="opt ${ans?(i===KQ.cur?"ok":i===KQ.pick?"ng":""):""}" data-kqo="${i}" ${ans?"disabled":""}><span>${klEsc(V[i].m)}</span></button>`).join("")}</div>
+  <div class="card" style="text-align:center"><div class="muted small">${c?`Ulasan ke-${c.reps+1}`:"Kata baru"}</div><div style="margin-top:6px"><span class="pill b">${KQ_DIRS[KQ.dir][2]}</span></div><div class="q-prompt ${KQ_DIRS[KQ.dir][0]==="m"?"":"jp"}" style="${KQ_DIRS[KQ.dir][0]==="m"?"font-size:clamp(20px,4.5vw,28px)":""}">${klEsc(v[KQ_DIRS[KQ.dir][0]])}</div><div class="q-sub">${ans?`<span class="jp" style="font-weight:700">${klEsc(v.w)}</span> · <span class="jp" style="color:var(--red);font-weight:700">${klEsc(v.r)}</span> · ${klEsc(v.m)}`:KQ_DIRS[KQ.dir][3]}</div>
+  <div class="opts">${KQ.opts.map(i=>`<button class="opt ${ans?(i===KQ.cur?"ok":i===KQ.pick?"ng":""):""}" data-kqo="${i}" ${ans?"disabled":""}><span class="${KQ_DIRS[KQ.dir][1]==="m"?"":"jp"}" style="${KQ_DIRS[KQ.dir][1]==="w"?"font-size:20px;font-weight:700":""}">${klEsc(V[i][KQ_DIRS[KQ.dir][1]])}</span></button>`).join("")}</div>
   ${ans?`<div class="feedback show" style="text-align:left"><b>${right?"✅ Benar!":"❌ Kurang tepat."}</b> ${klEsc(v.w)}（${klEsc(v.r)}）= ${klEsc(v.m)}${v.ex?`<div class="jp" style="margin-top:6px">${klEsc(v.ex)}</div><div class="muted small">${klEsc(v.ext||"")}</div>`:""}<div class="small" style="margin-top:8px;color:var(--muted)">${KQ.note}</div></div>
   <div class="row" style="margin-top:12px"><button class="btn ${right?"green":""}" id="kq-next">Lanjut →</button></div>`:""}</div></div>`; }
 function renderKelas(){
