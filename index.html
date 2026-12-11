@@ -1040,6 +1040,48 @@ const klSave=()=>{ try{ localStorage.setItem("kelas_v2",JSON.stringify({day:KL.d
 const klEsc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function klEmpty(ic,t){ return `<div class="card empty"><div style="font-size:42px">${ic}</div><h3 style="margin:10px 0 6px">${t}</h3><div>Materi untuk bagian ini belum ditambahkan.</div></div>`; }
 function klVideoSrc(u){ const m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); return m?{yt:"https://www.youtube.com/embed/"+m[1]}:{mp4:u}; }
+/* ---- SRS: FSRS-5 (algoritma spaced repetition modern, dipakai Anki), parameter default ---- */
+const FSRS_W=[0.40255,1.18385,3.173,15.69105,7.1949,0.5345,1.4604,0.0046,1.54575,0.1192,1.01925,1.9395,0.11,0.29605,2.2698,0.2315,2.9898,0.51655,0.6621];
+const FS_DECAY=-0.5, FS_FACTOR=19/81, FS_RET=0.9, DAY_MS=864e5;
+const fsClampD=d=>Math.min(10,Math.max(1,d));
+const fsD0=g=>fsClampD(FSRS_W[4]-Math.exp(FSRS_W[5]*(g-1))+1);
+const fsR=(t,s)=>Math.pow(1+FS_FACTOR*t/s,FS_DECAY);
+const fsIvl=s=>Math.max(1,Math.round(s/FS_FACTOR*(Math.pow(FS_RET,1/FS_DECAY)-1)));
+function fsNext(c,g,now){ /* g: 1 Lagi, 2 Sulit, 3 Bisa, 4 Mudah */
+  const W=FSRS_W; let s,d; const n={...c};
+  if(!c||!c.reps){ s=W[g-1]; d=fsD0(g); }
+  else { const el=Math.max(0,(now-c.last)/DAY_MS), r=fsR(el,c.s);
+    d=fsClampD(W[7]*fsD0(4)+(1-W[7])*(c.d-W[6]*(g-3)));
+    if(el<1) s=c.s*Math.exp(W[17]*(g-3+W[18]));
+    else if(g===1) s=Math.min(c.s,W[11]*Math.pow(c.d,-W[12])*(Math.pow(c.s+1,W[13])-1)*Math.exp(W[14]*(1-r)));
+    else s=c.s*(1+Math.exp(W[8])*(11-c.d)*Math.pow(c.s,-W[9])*(Math.exp(W[10]*(1-r))-1)*(g===2?W[15]:1)*(g===4?W[16]:1)); }
+  s=Math.max(0.1,s); n.s=s; n.d=d; n.last=now; n.reps=((c&&c.reps)||0)+1; n.lapses=((c&&c.lapses)||0)+(g===1&&c&&c.reps?1:0);
+  const mins=g===1?1:(g===2&&(!c||!c.reps))?6:0;
+  n.due = mins ? now+mins*6e4 : now+fsIvl(s)*DAY_MS; n.ivl = mins? 0 : fsIvl(s);
+  return n; }
+const fsLabel=(c,g,now)=>{ const n=fsNext(c,g,now); const m=Math.round((n.due-now)/6e4); return m<60?`${m} mnt`:m<1440?`${Math.round(m/60)} jam`:(n.ivl>=30?`${Math.round(n.ivl/30*10)/10} bln`:`${n.ivl} hr`); };
+let SRS; try{ SRS=JSON.parse(localStorage.getItem("kelas_srs_v1"))||{}; }catch(e){ SRS={}; }
+const srsSave=()=>{ try{ localStorage.setItem("kelas_srs_v1",JSON.stringify(SRS)); }catch(e){} };
+const srsKey=(day,w)=>`d${day}:${w}`;
+function srsStats(D){ const now=Date.now(); let nw=0,due=0,next=Infinity; (D.vocab||[]).forEach(v=>{ const c=SRS[srsKey(D.day,v.w)]; if(!c) nw++; else if(c.due<=now) due++; else next=Math.min(next,c.due); }); return {nw,due,next}; }
+let KQ=null; /* sesi kuis: {queue:[idx],cur,phase,pick,opts,done,ok} */
+function kqStart(D){ const now=Date.now(); const idx=(D.vocab||[]).map((v,i)=>i);
+  let q=idx.filter(i=>{ const c=SRS[srsKey(D.day,D.vocab[i].w)]; return !c||c.due<=now; });
+  if(!q.length) q=idx.slice(); /* tidak ada yang jatuh tempo: latihan ekstra */
+  q.sort(()=>Math.random()-.5); KQ={queue:q,phase:"ask",done:0,ok:0,extra:!idx.some(i=>{ const c=SRS[srsKey(D.day,D.vocab[i].w)]; return !c||c.due<=now; })}; kqNext(D); }
+function kqNext(D){ if(!KQ.queue.length){ KQ.phase="end"; return; } KQ.cur=KQ.queue.shift(); KQ.phase="ask"; KQ.pick=null;
+  const V=D.vocab, others=V.map((v,i)=>i).filter(i=>i!==KQ.cur).sort(()=>Math.random()-.5).slice(0,3);
+  KQ.opts=[KQ.cur,...others].sort(()=>Math.random()-.5); }
+function kqView(D){ const V=D.vocab;
+  if(KQ.phase==="end"){ const st=srsStats(D);
+    return `<div class="card" style="text-align:center;padding:28px 20px"><div style="font-size:42px">🎉</div><h3 style="margin:8px 0 4px">Sesi selesai</h3><div class="muted">${KQ.ok} benar dari ${KQ.done} jawaban</div><div class="muted small" style="margin-top:6px">${st.next<Infinity?"Ulasan berikutnya: "+new Date(st.next).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}):""}</div><div class="row" style="margin-top:14px"><button class="btn ghost" id="kq-exit">← Kembali ke daftar</button></div></div>`; }
+  const v=V[KQ.cur], c=SRS[srsKey(D.day,v.w)], now=Date.now(), ans=KQ.phase==="show", right=KQ.pick===KQ.cur;
+  return `<div class="q-meta"><span>${KQ.extra?"Latihan ekstra":"Ulasan SRS"} · sisa ${KQ.queue.length+1}</span><button class="chip" id="kq-exit">✕ Selesai</button></div>
+  <div class="card" style="text-align:center"><div class="muted small">${c?`Ulasan ke-${c.reps+1}`:"Kata baru"}</div><div class="q-prompt jp">${klEsc(v.w)}</div><div class="q-sub">${ans?`<span class="jp" style="color:var(--red);font-weight:700">${klEsc(v.r)}</span>`:"Apa artinya?"}</div>
+  <div class="opts">${KQ.opts.map(i=>`<button class="opt ${ans?(i===KQ.cur?"ok":i===KQ.pick?"ng":""):""}" data-kqo="${i}" ${ans?"disabled":""}><span>${klEsc(V[i].m)}</span></button>`).join("")}</div>
+  ${ans?`<div class="feedback show" style="text-align:left"><b>${right?"✅ Benar!":"❌ Kurang tepat."}</b> ${klEsc(v.w)}（${klEsc(v.r)}）= ${klEsc(v.m)}${v.ex?`<div class="jp" style="margin-top:6px">${klEsc(v.ex)}</div><div class="muted small">${klEsc(v.ext||"")}</div>`:""}</div>
+  <div class="muted small" style="margin:14px 0 6px">Seberapa mudah kamu mengingatnya?</div>
+  <div class="row">${(right?[[2,"😓 Sulit"],[3,"🙂 Bisa"],[4,"😎 Mudah"]]:[[1,"🔁 Lagi"]]).map(([g,l])=>`<button class="btn ${g===1?"":g===3?"green":"ghost"}" data-kqg="${g}">${l}<br><small style="font-weight:500;opacity:.85">${fsLabel(c,g,now)}</small></button>`).join("")}</div>`:""}</div>`; }
 function renderKelas(){
   if(!KELAS.some(k=>k.day===KL.day)) KL.day=KELAS[0].day;
   if(!KL_TABS.some(t=>t[0]===KL.tab)) KL.tab="fc";
@@ -1053,7 +1095,11 @@ function renderKelas(){
       h+=`<div class="fc-wrap"><div class="fc ${KL.flip?"flip":""}" id="kl-fc"><div class="fc-in"><div class="fc-face"><div class="fc-word jp">${klEsc(c.f)}</div>${c.r?`<div class="fc-read jp">${klEsc(c.r)}</div>`:""}</div><div class="fc-face fc-back"><div class="fc-mean">${klEsc(c.b)}</div></div></div></div>
         <div class="muted small">${KL.i+1} / ${D.fc.length} · ketuk kartu untuk membalik</div>
         <div class="row"><button class="btn ghost" id="kl-prev">← Sebelumnya</button><button class="btn" id="kl-next">Berikutnya →</button></div></div>`; }
+  } else if(KL.tab==="vocab" && KQ){
+    h+=kqView(D);
   } else if(KL.tab==="vocab"){
+    if((D.vocab||[]).length){ const st=srsStats(D);
+      h+=`<div class="card" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><b>🧠 Hafalan dengan SRS</b><div class="muted small">Baru: <b>${st.nw}</b> · Jatuh tempo: <b>${st.due}</b>${!st.nw&&!st.due&&st.next<Infinity?" · berikutnya "+new Date(st.next).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}):""}</div></div><button class="btn" id="kq-start">▶ Mulai Kuis</button></div>`; }
     h+= (D.vocab||[]).length ? D.vocab.map((v,i)=>`<div class="item"><div class="item-h"><div><span class="t jp">${klEsc(v.w)}</span><span class="rd jp">${klEsc(v.r)}</span></div><span class="muted small">${i+1}</span></div><div class="mean">${klEsc(v.m)}</div>${v.ex?`<div class="ex"><div class="jp">${klEsc(v.ex)}</div>${v.ext?`<div class="tr">${klEsc(v.ext)}</div>`:""}</div>`:""}</div>`).join("") : klEmpty("📗",`Kosakata Day ${D.day}`);
   } else if(KL.tab==="video"){
     h+= D.video.length ? D.video.map(v=>{ const s=klVideoSrc(v.src); return `<div class="card" style="margin-bottom:12px"><h3>${klEsc(v.t||"Video")}</h3>${s.yt?`<div style="position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden"><iframe src="${s.yt}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy"></iframe></div>`:`<video src="${klEsc(s.mp4)}" controls playsinline style="width:100%;border-radius:12px"></video>`}</div>`; }).join("") : klEmpty("🎬",`Video Day ${D.day}`);
@@ -1064,8 +1110,15 @@ function renderKelas(){
         return `<div class="card" style="margin-bottom:12px"><b style="color:var(--red)">Soal ${i+1}</b><div class="jp" style="font-size:17px;margin:6px 0 10px">${klEsc(q.q)}</div><div class="opts">${q.o.map((o,j)=>`<button class="opt ${an!==undefined?(j===q.a?"ok":j===an?"ng":""):""}" data-klq="${i}" data-klo="${j}" ${an!==undefined?"disabled":""}><span class="n">${j+1}</span><span class="jp">${klEsc(o)}</span></button>`).join("")}</div>${an!==undefined?`<div class="feedback show"><b>${an===q.a?"✅ Benar!":"❌ Kurang tepat. Jawaban: "+(q.a+1)}</b>${q.e?`<div style="margin-top:4px">${klEsc(q.e)}</div>`:""}</div>`:""}</div>`; }).join("")+(done===D.quiz.length?`<div style="text-align:center"><button class="btn ghost" id="kl-qreset">↺ Ulangi kuis</button></div>`:""); }
   }
   $("#kl-body").innerHTML=h;
-  $$("#kl-days [data-kl]").forEach(b=>b.onclick=()=>{ KL.day=+b.dataset.kl; KL.i=0; KL.flip=false; KL.ans={}; klSave(); renderKelas(); });
-  $$("#kl-body [data-klt]").forEach(b=>b.onclick=()=>{ KL.tab=b.dataset.klt; KL.i=0; KL.flip=false; klSave(); renderKelas(); });
+  const ks=$("#kq-start"); if(ks) ks.onclick=()=>{ kqStart(D); renderKelas(); $("#kelas").scrollIntoView({block:"start"}); };
+  const kx=$("#kq-exit"); if(kx) kx.onclick=()=>{ KQ=null; renderKelas(); };
+  $$("#kl-body [data-kqo]").forEach(b=>b.onclick=()=>{ KQ.pick=+b.dataset.kqo; KQ.phase="show"; renderKelas(); });
+  $$("#kl-body [data-kqg]").forEach(b=>b.onclick=()=>{ const g=+b.dataset.kqg, v=D.vocab[KQ.cur], k=srsKey(D.day,v.w), now=Date.now();
+    SRS[k]=fsNext(SRS[k],g,now); srsSave(); KQ.done++; if(g>1) KQ.ok++;
+    if(g===1) KQ.queue.splice(Math.min(KQ.queue.length,2),0,KQ.cur); /* muncul lagi sebentar lagi di sesi ini */
+    kqNext(D); renderKelas(); });
+  $$("#kl-days [data-kl]").forEach(b=>b.onclick=()=>{ KQ=null; KL.day=+b.dataset.kl; KL.i=0; KL.flip=false; KL.ans={}; klSave(); renderKelas(); });
+  $$("#kl-body [data-klt]").forEach(b=>b.onclick=()=>{ KQ=null; KL.tab=b.dataset.klt; KL.i=0; KL.flip=false; klSave(); renderKelas(); });
   const fc=$("#kl-fc"); if(fc) fc.onclick=()=>{ KL.flip=!KL.flip; fc.classList.toggle("flip",KL.flip); };
   const pv=$("#kl-prev"), nx=$("#kl-next");
   if(pv) pv.onclick=()=>{ KL.i=(KL.i-1+D.fc.length)%D.fc.length; KL.flip=false; renderKelas(); };
