@@ -1008,7 +1008,22 @@ $("#reset").onclick = () => {
 /* ================= KELAS ================= */
 /* Data per day: fc=[{f:"depan",b:"belakang",r:"bacaan(opsional)"}], video=[{t:"judul",src:"URL YouTube/mp4"}], quiz=[{q:"soal",o:["a","b","c","d"],a:0,e:"pembahasan"}] */
 const KELAS=[
-  {day:1, fc:[], video:[], quiz:[]}
+  {day:1,
+   video:[{t:"【N1.1章】#01　２文字の単語",src:"https://youtu.be/VcPwuSKMu_0"}],
+   fc:[
+    {f:"謙虚",r:"けんきょ",b:"rendah hati, tidak sombong"},
+    {f:"宮殿",r:"きゅうでん",b:"istana"},
+    {f:"窮屈",r:"きゅうくつ",b:"sempit/sesak; merasa tidak bebas (canggung)"},
+    {f:"迅速",r:"じんそく",b:"cepat, sigap"},
+    {f:"欠陥",r:"けっかん",b:"cacat, kekurangan (pada produk/sistem)"}
+   ],
+   quiz:[
+    {q:"自分の失敗を、【謙虚】に受け止めることができない。",o:["けんきょう","げんきょう","けんきょ","げんきょ"],a:2,e:"謙虚（けんきょ）= rendah hati. Tidak menganggap diri hebat dan mau belajar dari orang lain. Kalimat: tidak bisa menerima kegagalan sendiri dengan rendah hati."},
+    {q:"ヴェルサイユ【宮殿】に行ってみたいと思っている。",o:["きゅうてん","きゅうでん","くてん","くでん"],a:1,e:"宮殿（きゅうでん）= istana, rumah tempat raja tinggal. 宮 juga bisa dibaca く, tapi di kata ini dibaca きゅう. Kalimat: ingin mencoba pergi ke Istana Versailles."},
+    {q:"背が伸びたせいで、部屋が【窮屈】に感じる。",o:["きゅうくつ","しゃくつ","きゅうしゅつ","しゃしゅつ"],a:0,e:"窮屈（きゅうくつ）= sempit sehingga tidak bisa bergerak bebas. Juga dipakai untuk perasaan tidak bebas, mis. 社長の隣は窮屈だ (duduk di sebelah direktur terasa canggung)."},
+    {q:"お客様には、【迅速】かつ丁寧な対応を心がけなさい。",o:["じんそく","じゅうそく","じゅっそく","じっそく"],a:0,e:"迅速（じんそく）= cepat dalam menjalankan sesuatu. 迅速かつ丁寧な対応 = pelayanan yang cepat sekaligus sopan/teliti, ungkapan yang sering dipakai di perusahaan dan toko di Jepang."},
+    {q:"この会社の新しい製品は【欠陥】だらけだ。",o:["けっきゅう","けっかい","けっさん","けっかん"],a:3,e:"欠陥（けっかん）= cacat, bagian yang kurang atau rusak. 欠 = kurang/hilang, 陥 = jatuh ke dalam. 欠陥だらけ = penuh cacat."}
+   ]}
 ];
 const KL_TABS=[["fc","🃏 Flashcard"],["video","🎬 Video"],["quiz","🎯 Kuis"]];
 let KL={day:1,tab:"fc",i:0,flip:false,ans:{}};
