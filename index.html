@@ -1042,7 +1042,7 @@ function klEmpty(ic,t){ return `<div class="card empty"><div style="font-size:42
 function klVideoSrc(u){ const m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); return m?{yt:"https://www.youtube.com/embed/"+m[1]}:{mp4:u}; }
 /* ---- SRS: FSRS-5 (algoritma spaced repetition modern, dipakai Anki), parameter default ---- */
 const FSRS_W=[0.40255,1.18385,3.173,15.69105,7.1949,0.5345,1.4604,0.0046,1.54575,0.1192,1.01925,1.9395,0.11,0.29605,2.2698,0.2315,2.9898,0.51655,0.6621];
-const FS_DECAY=-0.5, FS_FACTOR=19/81, FS_RET=0.9, DAY_MS=864e5;
+const FS_DECAY=-0.5, FS_FACTOR=19/81, FS_RET=0.95, DAY_MS=864e5; /* target ingatan 95% → jadwal lebih rapat */
 const fsClampD=d=>Math.min(10,Math.max(1,d));
 const fsD0=g=>fsClampD(FSRS_W[4]-Math.exp(FSRS_W[5]*(g-1))+1);
 const fsR=(t,s)=>Math.pow(1+FS_FACTOR*t/s,FS_DECAY);
@@ -1068,20 +1068,19 @@ let KQ=null; /* sesi kuis: {queue:[idx],cur,phase,pick,opts,done,ok} */
 function kqStart(D){ const now=Date.now(); const idx=(D.vocab||[]).map((v,i)=>i);
   let q=idx.filter(i=>{ const c=SRS[srsKey(D.day,D.vocab[i].w)]; return !c||c.due<=now; });
   if(!q.length) q=idx.slice(); /* tidak ada yang jatuh tempo: latihan ekstra */
-  q.sort(()=>Math.random()-.5); KQ={queue:q,phase:"ask",done:0,ok:0,extra:!idx.some(i=>{ const c=SRS[srsKey(D.day,D.vocab[i].w)]; return !c||c.due<=now; })}; kqNext(D); }
+  q.sort(()=>Math.random()-.5); KQ={queue:q,phase:"ask",done:0,ok:0,wrong:{},hits:{},fresh:Object.fromEntries(q.filter(i=>!SRS[srsKey(D.day,D.vocab[i].w)]).map(i=>[i,1])),note:"",extra:!idx.some(i=>{ const c=SRS[srsKey(D.day,D.vocab[i].w)]; return !c||c.due<=now; })}; kqNext(D); }
 function kqNext(D){ if(!KQ.queue.length){ KQ.phase="end"; return; } KQ.cur=KQ.queue.shift(); KQ.phase="ask"; KQ.pick=null;
   const V=D.vocab, others=V.map((v,i)=>i).filter(i=>i!==KQ.cur).sort(()=>Math.random()-.5).slice(0,3);
   KQ.opts=[KQ.cur,...others].sort(()=>Math.random()-.5); }
 function kqView(D){ const V=D.vocab;
   if(KQ.phase==="end"){ const st=srsStats(D);
-    return `<div class="card" style="text-align:center;padding:28px 20px"><div style="font-size:42px">🎉</div><h3 style="margin:8px 0 4px">Sesi selesai</h3><div class="muted">${KQ.ok} benar dari ${KQ.done} jawaban</div><div class="muted small" style="margin-top:6px">${st.next<Infinity?"Ulasan berikutnya: "+new Date(st.next).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}):""}</div><div class="row" style="margin-top:14px"><button class="btn ghost" id="kq-exit">← Kembali ke daftar</button></div></div>`; }
+    return `<div class="card" style="text-align:center;padding:28px 20px"><div style="font-size:42px">🎉</div><h3 style="margin:8px 0 4px">Sesi selesai</h3><div class="muted">${KQ.ok} benar dari ${KQ.done} jawaban · semua kata sudah dijawab benar</div><div class="muted small" style="margin-top:6px">${st.next<Infinity?"Ulasan berikutnya: "+new Date(st.next).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}):""}</div><div class="row" style="margin-top:14px"><button class="btn ghost" id="kq-exit">← Kembali ke daftar</button></div></div>`; }
   const v=V[KQ.cur], c=SRS[srsKey(D.day,v.w)], now=Date.now(), ans=KQ.phase==="show", right=KQ.pick===KQ.cur;
-  return `<div class="q-meta"><span>${KQ.extra?"Latihan ekstra":"Ulasan SRS"} · sisa ${KQ.queue.length+1}</span><button class="chip" id="kq-exit">✕ Selesai</button></div>
+  return `<div class="q-meta"><span>${KQ.extra?"Latihan ekstra":"Ulasan SRS"} · sisa ${KQ.queue.length+1} · ✅ ${KQ.ok} / ${KQ.done}</span><button class="chip" id="kq-exit">✕ Selesai</button></div>
   <div class="card" style="text-align:center"><div class="muted small">${c?`Ulasan ke-${c.reps+1}`:"Kata baru"}</div><div class="q-prompt jp">${klEsc(v.w)}</div><div class="q-sub">${ans?`<span class="jp" style="color:var(--red);font-weight:700">${klEsc(v.r)}</span>`:"Apa artinya?"}</div>
   <div class="opts">${KQ.opts.map(i=>`<button class="opt ${ans?(i===KQ.cur?"ok":i===KQ.pick?"ng":""):""}" data-kqo="${i}" ${ans?"disabled":""}><span>${klEsc(V[i].m)}</span></button>`).join("")}</div>
-  ${ans?`<div class="feedback show" style="text-align:left"><b>${right?"✅ Benar!":"❌ Kurang tepat."}</b> ${klEsc(v.w)}（${klEsc(v.r)}）= ${klEsc(v.m)}${v.ex?`<div class="jp" style="margin-top:6px">${klEsc(v.ex)}</div><div class="muted small">${klEsc(v.ext||"")}</div>`:""}</div>
-  <div class="muted small" style="margin:14px 0 6px">Seberapa mudah kamu mengingatnya?</div>
-  <div class="row">${(right?[[2,"😓 Sulit"],[3,"🙂 Bisa"],[4,"😎 Mudah"]]:[[1,"🔁 Lagi"]]).map(([g,l])=>`<button class="btn ${g===1?"":g===3?"green":"ghost"}" data-kqg="${g}">${l}<br><small style="font-weight:500;opacity:.85">${fsLabel(c,g,now)}</small></button>`).join("")}</div>`:""}</div>`; }
+  ${ans?`<div class="feedback show" style="text-align:left"><b>${right?"✅ Benar!":"❌ Kurang tepat."}</b> ${klEsc(v.w)}（${klEsc(v.r)}）= ${klEsc(v.m)}${v.ex?`<div class="jp" style="margin-top:6px">${klEsc(v.ex)}</div><div class="muted small">${klEsc(v.ext||"")}</div>`:""}<div class="small" style="margin-top:8px;color:var(--muted)">${KQ.note}</div></div>
+  <div class="row" style="margin-top:12px"><button class="btn ${right?"green":""}" id="kq-next">Lanjut →</button></div>`:""}</div></div>`; }
 function renderKelas(){
   if(!KELAS.some(k=>k.day===KL.day)) KL.day=KELAS[0].day;
   if(!KL_TABS.some(t=>t[0]===KL.tab)) KL.tab="fc";
@@ -1112,11 +1111,16 @@ function renderKelas(){
   $("#kl-body").innerHTML=h;
   const ks=$("#kq-start"); if(ks) ks.onclick=()=>{ kqStart(D); renderKelas(); $("#kelas").scrollIntoView({block:"start"}); };
   const kx=$("#kq-exit"); if(kx) kx.onclick=()=>{ KQ=null; renderKelas(); };
-  $$("#kl-body [data-kqo]").forEach(b=>b.onclick=()=>{ KQ.pick=+b.dataset.kqo; KQ.phase="show"; renderKelas(); });
-  $$("#kl-body [data-kqg]").forEach(b=>b.onclick=()=>{ const g=+b.dataset.kqg, v=D.vocab[KQ.cur], k=srsKey(D.day,v.w), now=Date.now();
-    SRS[k]=fsNext(SRS[k],g,now); srsSave(); KQ.done++; if(g>1) KQ.ok++;
-    if(g===1) KQ.queue.splice(Math.min(KQ.queue.length,2),0,KQ.cur); /* muncul lagi sebentar lagi di sesi ini */
-    kqNext(D); renderKelas(); });
+  $$("#kl-body [data-kqo]").forEach(b=>b.onclick=()=>{ const i=KQ.cur, v=D.vocab[i], k=srsKey(D.day,v.w), now=Date.now();
+    KQ.pick=+b.dataset.kqo; KQ.phase="show"; const right=KQ.pick===i; KQ.done++;
+    if(!right){ KQ.wrong[i]=1; if(!KQ.extra){ SRS[k]=fsNext(SRS[k],1,now); srsSave(); } KQ.queue.splice(Math.min(KQ.queue.length,2),0,i); KQ.note="🔁 Kata ini akan muncul lagi sebentar lagi sampai kamu menjawab benar."; }
+    else { KQ.ok++; KQ.hits[i]=(KQ.hits[i]||0)+1;
+      if(KQ.fresh[i] && KQ.hits[i]<2){ KQ.queue.splice(Math.min(KQ.queue.length,3),0,i); KQ.note="📌 Kata baru: akan diuji sekali lagi di sesi ini supaya menempel."; }
+      else if(KQ.extra){ KQ.note="💪 Latihan ekstra (jadwal SRS tidak berubah)."; }
+      else { SRS[k]=fsNext(SRS[k],KQ.wrong[i]?2:3,now); srsSave(); const d=SRS[k].ivl; KQ.note=`🗓️ Diulang lagi ${d<=0?"sebentar lagi":d===1?"besok":d+" hari lagi"}.`; } }
+    renderKelas();
+    if(right){ clearTimeout(KQ.t); KQ.t=setTimeout(()=>{ if(KQ&&KQ.phase==="show"){ kqNext(D); renderKelas(); } },1800); } });
+  const kn=$("#kq-next"); if(kn) kn.onclick=()=>{ clearTimeout(KQ.t); kqNext(D); renderKelas(); };
   $$("#kl-days [data-kl]").forEach(b=>b.onclick=()=>{ KQ=null; KL.day=+b.dataset.kl; KL.i=0; KL.flip=false; KL.ans={}; klSave(); renderKelas(); });
   $$("#kl-body [data-klt]").forEach(b=>b.onclick=()=>{ KQ=null; KL.tab=b.dataset.klt; KL.i=0; KL.flip=false; klSave(); renderKelas(); });
   const fc=$("#kl-fc"); if(fc) fc.onclick=()=>{ KL.flip=!KL.flip; fc.classList.toggle("flip",KL.flip); };
