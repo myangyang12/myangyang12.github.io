@@ -235,6 +235,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
 
 <nav><div class="in">
   <button data-tab="home" class="on"><span class="ic">🏠</span><span>Beranda</span></button>
+  <button data-tab="kelas"><span class="ic">🏫</span><span>Kelas</span></button>
   <button data-tab="grammar"><span class="ic">📘</span><span>Tata Bahasa</span></button>
   <button data-tab="vocab"><span class="ic">📗</span><span>Kosakata</span></button>
   <button data-tab="kanji"><span class="ic">🈷️</span><span>Kanji</span></button>
@@ -363,6 +364,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40p
     <span class="count" id="k-count"></span>
   </div>
   <div id="k-list" class="kgrid"></div>
+</section>
+
+<!-- KELAS -->
+<section id="kelas">
+  <h2>🏫 Kelas</h2>
+  <p class="muted small" style="margin-top:-8px">Materi kelas per hari. Pilih day untuk membuka materinya.</p>
+  <div class="bar"><div class="chips" id="kl-days"></div><span class="count" id="kl-count"></span></div>
+  <div id="kl-body"></div>
 </section>
 
 <!-- EXAM -->
@@ -995,6 +1004,22 @@ $("#reset").onclick = () => {
   else { b.dataset.c=1; b.textContent="Klik lagi untuk konfirmasi"; setTimeout(()=>{ b.textContent="🗑️ Reset"; delete b.dataset.c; },3000); }
 };
 
+
+/* ================= KELAS ================= */
+const KELAS=[
+  {day:1, title:"Day 1", html:""}
+];
+let KL_CUR=(()=>{ try{ return +localStorage.getItem("kelas_day_v1")||1; }catch(e){ return 1; } })();
+function renderKelas(){
+  if(!KELAS.some(k=>k.day===KL_CUR)) KL_CUR=KELAS[0].day;
+  $("#kl-days").innerHTML=KELAS.map(k=>`<button class="chip ${k.day===KL_CUR?"on":""}" data-kl="${k.day}">Day ${k.day}</button>`).join("");
+  $("#kl-count").textContent=`${KELAS.length} day`;
+  const k=KELAS.find(x=>x.day===KL_CUR);
+  $("#kl-body").innerHTML = k.html ? `<div class="card"><h3>${k.title}</h3>${k.html}</div>`
+    : `<div class="card empty"><div style="font-size:42px">📒</div><h3 style="margin:10px 0 6px">Day ${k.day}</h3><div>Materi untuk day ini belum ditambahkan.</div></div>`;
+  $$("#kl-days [data-kl]").forEach(b=>b.onclick=()=>{ KL_CUR=+b.dataset.kl; try{ localStorage.setItem("kelas_day_v1",KL_CUR); }catch(e){} renderKelas(); });
+}
+renderKelas();
 /* ================= INIT ================= */
 function refreshAll(){ renderLists(); renderExam(); renderHome(); if(FC.items) showFc(); }
 applyTheme(); renderSettings(); renderWotd(); renderLists(); renderExam(); renderHome(); buildFc(false);
