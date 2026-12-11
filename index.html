@@ -1006,18 +1006,48 @@ $("#reset").onclick = () => {
 
 
 /* ================= KELAS ================= */
+/* Data per day: fc=[{f:"depan",b:"belakang",r:"bacaan(opsional)"}], video=[{t:"judul",src:"URL YouTube/mp4"}], quiz=[{q:"soal",o:["a","b","c","d"],a:0,e:"pembahasan"}] */
 const KELAS=[
-  {day:1, title:"Day 1", html:""}
+  {day:1, fc:[], video:[], quiz:[]}
 ];
-let KL_CUR=(()=>{ try{ return +localStorage.getItem("kelas_day_v1")||1; }catch(e){ return 1; } })();
+const KL_TABS=[["fc","🃏 Flashcard"],["video","🎬 Video"],["quiz","🎯 Kuis"]];
+let KL={day:1,tab:"fc",i:0,flip:false,ans:{}};
+try{ Object.assign(KL,JSON.parse(localStorage.getItem("kelas_v2"))||{}); }catch(e){}
+KL.i=0; KL.flip=false; KL.ans={};
+const klSave=()=>{ try{ localStorage.setItem("kelas_v2",JSON.stringify({day:KL.day,tab:KL.tab})); }catch(e){} };
+const klEsc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function klEmpty(ic,t){ return `<div class="card empty"><div style="font-size:42px">${ic}</div><h3 style="margin:10px 0 6px">${t}</h3><div>Materi untuk bagian ini belum ditambahkan.</div></div>`; }
+function klVideoSrc(u){ const m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); return m?{yt:"https://www.youtube.com/embed/"+m[1]}:{mp4:u}; }
 function renderKelas(){
-  if(!KELAS.some(k=>k.day===KL_CUR)) KL_CUR=KELAS[0].day;
-  $("#kl-days").innerHTML=KELAS.map(k=>`<button class="chip ${k.day===KL_CUR?"on":""}" data-kl="${k.day}">Day ${k.day}</button>`).join("");
+  if(!KELAS.some(k=>k.day===KL.day)) KL.day=KELAS[0].day;
+  if(!KL_TABS.some(t=>t[0]===KL.tab)) KL.tab="fc";
+  const D=KELAS.find(k=>k.day===KL.day);
+  $("#kl-days").innerHTML=KELAS.map(k=>`<button class="chip ${k.day===KL.day?"on":""}" data-kl="${k.day}">Day ${k.day}</button>`).join("");
   $("#kl-count").textContent=`${KELAS.length} day`;
-  const k=KELAS.find(x=>x.day===KL_CUR);
-  $("#kl-body").innerHTML = k.html ? `<div class="card"><h3>${k.title}</h3>${k.html}</div>`
-    : `<div class="card empty"><div style="font-size:42px">📒</div><h3 style="margin:10px 0 6px">Day ${k.day}</h3><div>Materi untuk day ini belum ditambahkan.</div></div>`;
-  $$("#kl-days [data-kl]").forEach(b=>b.onclick=()=>{ KL_CUR=+b.dataset.kl; try{ localStorage.setItem("kelas_day_v1",KL_CUR); }catch(e){} renderKelas(); });
+  let h=`<div class="chips" style="margin:4px 0 14px">${KL_TABS.map(([k,l])=>`<button class="chip ${KL.tab===k?"on":""}" data-klt="${k}">${l} (${D[k].length})</button>`).join("")}</div>`;
+  if(KL.tab==="fc"){
+    if(!D.fc.length) h+=klEmpty("🃏",`Flashcard Day ${D.day}`);
+    else { const c=D.fc[Math.min(KL.i,D.fc.length-1)];
+      h+=`<div class="fc-wrap"><div class="fc ${KL.flip?"flip":""}" id="kl-fc"><div class="fc-in"><div class="fc-face"><div class="fc-word jp">${klEsc(c.f)}</div>${c.r?`<div class="fc-read jp">${klEsc(c.r)}</div>`:""}</div><div class="fc-face fc-back"><div class="fc-mean">${klEsc(c.b)}</div></div></div></div>
+        <div class="muted small">${KL.i+1} / ${D.fc.length} · ketuk kartu untuk membalik</div>
+        <div class="row"><button class="btn ghost" id="kl-prev">← Sebelumnya</button><button class="btn" id="kl-next">Berikutnya →</button></div></div>`; }
+  } else if(KL.tab==="video"){
+    h+= D.video.length ? D.video.map(v=>{ const s=klVideoSrc(v.src); return `<div class="card" style="margin-bottom:12px"><h3>${klEsc(v.t||"Video")}</h3>${s.yt?`<div style="position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden"><iframe src="${s.yt}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy"></iframe></div>`:`<video src="${klEsc(s.mp4)}" controls playsinline style="width:100%;border-radius:12px"></video>`}</div>`; }).join("") : klEmpty("🎬",`Video Day ${D.day}`);
+  } else {
+    if(!D.quiz.length) h+=klEmpty("🎯",`Kuis Day ${D.day}`);
+    else { const done=Object.keys(KL.ans).length, ok=D.quiz.filter((q,i)=>KL.ans[i]===q.a).length;
+      h+=`<div class="muted small" style="margin-bottom:10px">Skor: <b>${ok} / ${done}</b> · ${done} dari ${D.quiz.length} dijawab</div>`+D.quiz.map((q,i)=>{ const an=KL.ans[i];
+        return `<div class="card" style="margin-bottom:12px"><b style="color:var(--red)">Soal ${i+1}</b><div class="jp" style="font-size:17px;margin:6px 0 10px">${klEsc(q.q)}</div><div class="opts">${q.o.map((o,j)=>`<button class="opt ${an!==undefined?(j===q.a?"ok":j===an?"ng":""):""}" data-klq="${i}" data-klo="${j}" ${an!==undefined?"disabled":""}><span class="n">${j+1}</span><span class="jp">${klEsc(o)}</span></button>`).join("")}</div>${an!==undefined?`<div class="feedback show"><b>${an===q.a?"✅ Benar!":"❌ Kurang tepat. Jawaban: "+(q.a+1)}</b>${q.e?`<div style="margin-top:4px">${klEsc(q.e)}</div>`:""}</div>`:""}</div>`; }).join("")+(done===D.quiz.length?`<div style="text-align:center"><button class="btn ghost" id="kl-qreset">↺ Ulangi kuis</button></div>`:""); }
+  }
+  $("#kl-body").innerHTML=h;
+  $$("#kl-days [data-kl]").forEach(b=>b.onclick=()=>{ KL.day=+b.dataset.kl; KL.i=0; KL.flip=false; KL.ans={}; klSave(); renderKelas(); });
+  $$("#kl-body [data-klt]").forEach(b=>b.onclick=()=>{ KL.tab=b.dataset.klt; KL.i=0; KL.flip=false; klSave(); renderKelas(); });
+  const fc=$("#kl-fc"); if(fc) fc.onclick=()=>{ KL.flip=!KL.flip; fc.classList.toggle("flip",KL.flip); };
+  const pv=$("#kl-prev"), nx=$("#kl-next");
+  if(pv) pv.onclick=()=>{ KL.i=(KL.i-1+D.fc.length)%D.fc.length; KL.flip=false; renderKelas(); };
+  if(nx) nx.onclick=()=>{ KL.i=(KL.i+1)%D.fc.length; KL.flip=false; renderKelas(); };
+  $$("#kl-body [data-klq]").forEach(b=>b.onclick=()=>{ KL.ans[+b.dataset.klq]=+b.dataset.klo; const y=window.scrollY; renderKelas(); window.scrollTo({top:y}); });
+  const qr=$("#kl-qreset"); if(qr) qr.onclick=()=>{ KL.ans={}; renderKelas(); };
 }
 renderKelas();
 /* ================= INIT ================= */
