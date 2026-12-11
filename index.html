@@ -1009,31 +1009,16 @@ $("#reset").onclick = () => {
 /* Data per day: fc=[{f:"depan",b:"belakang",r:"bacaan(opsional)"}], video=[{t:"judul",src:"URL YouTube/mp4"}], quiz=[{q:"soal",o:["a","b","c","d"],a:0,e:"pembahasan"}] */
 const KELAS=[
   {day:1,
-   video:[{t:"【N1.1章】#01　２文字の単語",src:"https://youtu.be/VcPwuSKMu_0"}],
+   video:[
+    {t:"【N1.1章】#01　２文字の単語",src:"https://youtu.be/VcPwuSKMu_0"},
+    {t:"【N1.1章】#02　２文字の単語",src:"https://youtu.be/WMKcywUXyPo"}
+   ],
    vocab:[
     {w:"謙虚",r:"けんきょ",m:"rendah hati, tidak sombong",ex:"自分の失敗を謙虚に受け止める。",ext:"Menerima kegagalan sendiri dengan rendah hati."},
     {w:"宮殿",r:"きゅうでん",m:"istana",ex:"ヴェルサイユ宮殿に行ってみたいと思っている。",ext:"Aku ingin mencoba pergi ke Istana Versailles."},
     {w:"窮屈",r:"きゅうくつ",m:"sempit/sesak; merasa tidak bebas (canggung)",ex:"背が伸びたせいで、部屋が窮屈に感じる。",ext:"Karena badanku makin tinggi, kamar terasa sempit."},
     {w:"迅速",r:"じんそく",m:"cepat, sigap",ex:"お客様には、迅速かつ丁寧な対応を心がけなさい。",ext:"Usahakan melayani pelanggan dengan cepat sekaligus sopan."},
-    {w:"欠陥",r:"けっかん",m:"cacat, kekurangan (pada produk/sistem)",ex:"この会社の新しい製品は欠陥だらけだ。",ext:"Produk baru perusahaan ini penuh cacat."}
-   ],
-   fc:[
-    {f:"謙虚",r:"けんきょ",b:"rendah hati, tidak sombong"},
-    {f:"宮殿",r:"きゅうでん",b:"istana"},
-    {f:"窮屈",r:"きゅうくつ",b:"sempit/sesak; merasa tidak bebas (canggung)"},
-    {f:"迅速",r:"じんそく",b:"cepat, sigap"},
-    {f:"欠陥",r:"けっかん",b:"cacat, kekurangan (pada produk/sistem)"}
-   ],
-   quiz:[
-    {q:"自分の失敗を、【謙虚】に受け止めることができない。",o:["けんきょう","げんきょう","けんきょ","げんきょ"],a:2,e:"謙虚（けんきょ）= rendah hati. Tidak menganggap diri hebat dan mau belajar dari orang lain. Kalimat: tidak bisa menerima kegagalan sendiri dengan rendah hati."},
-    {q:"ヴェルサイユ【宮殿】に行ってみたいと思っている。",o:["きゅうてん","きゅうでん","くてん","くでん"],a:1,e:"宮殿（きゅうでん）= istana, rumah tempat raja tinggal. 宮 juga bisa dibaca く, tapi di kata ini dibaca きゅう. Kalimat: ingin mencoba pergi ke Istana Versailles."},
-    {q:"背が伸びたせいで、部屋が【窮屈】に感じる。",o:["きゅうくつ","しゃくつ","きゅうしゅつ","しゃしゅつ"],a:0,e:"窮屈（きゅうくつ）= sempit sehingga tidak bisa bergerak bebas. Juga dipakai untuk perasaan tidak bebas, mis. 社長の隣は窮屈だ (duduk di sebelah direktur terasa canggung)."},
-    {q:"お客様には、【迅速】かつ丁寧な対応を心がけなさい。",o:["じんそく","じゅうそく","じゅっそく","じっそく"],a:0,e:"迅速（じんそく）= cepat dalam menjalankan sesuatu. 迅速かつ丁寧な対応 = pelayanan yang cepat sekaligus sopan/teliti, ungkapan yang sering dipakai di perusahaan dan toko di Jepang."},
-    {q:"この会社の新しい製品は【欠陥】だらけだ。",o:["けっきゅう","けっかい","けっさん","けっかん"],a:3,e:"欠陥（けっかん）= cacat, bagian yang kurang atau rusak. 欠 = kurang/hilang, 陥 = jatuh ke dalam. 欠陥だらけ = penuh cacat."}
-   ]},
-  {day:2,
-   video:[{t:"【N1.1章】#02　２文字の単語",src:"https://youtu.be/WMKcywUXyPo"}],
-   vocab:[
+    {w:"欠陥",r:"けっかん",m:"cacat, kekurangan (pada produk/sistem)",ex:"この会社の新しい製品は欠陥だらけだ。",ext:"Produk baru perusahaan ini penuh cacat."},
     {w:"概念",r:"がいねん",m:"konsep, gambaran umum tentang sesuatu",ex:"電子書籍の普及で、読書の概念は大きく変わった。",ext:"Dengan meluasnya buku elektronik, konsep membaca berubah besar."},
     {w:"比喩",r:"ひゆ",m:"kiasan, perumpamaan (metafora)",ex:"比喩を使って説明すると一気にわかりやすくなる。",ext:"Kalau dijelaskan dengan perumpamaan, langsung jadi mudah dipahami."},
     {w:"虚偽",r:"きょぎ",m:"kebohongan, palsu",ex:"裁判で虚偽の証言をすることは、犯罪である。",ext:"Memberi kesaksian palsu di pengadilan adalah tindak pidana."},
@@ -1041,6 +1026,11 @@ const KELAS=[
     {w:"戸籍",r:"こせき",m:"daftar keluarga resmi, catatan sipil (koseki)",ex:"戸籍とは、国民の身分関係を証明するものである。",ext:"Koseki adalah dokumen yang membuktikan hubungan status keluarga warga negara."}
    ],
    fc:[
+    {f:"謙虚",r:"けんきょ",b:"rendah hati, tidak sombong"},
+    {f:"宮殿",r:"きゅうでん",b:"istana"},
+    {f:"窮屈",r:"きゅうくつ",b:"sempit/sesak; merasa tidak bebas (canggung)"},
+    {f:"迅速",r:"じんそく",b:"cepat, sigap"},
+    {f:"欠陥",r:"けっかん",b:"cacat, kekurangan (pada produk/sistem)"},
     {f:"概念",r:"がいねん",b:"konsep, gambaran umum"},
     {f:"比喩",r:"ひゆ",b:"kiasan, perumpamaan"},
     {f:"虚偽",r:"きょぎ",b:"kebohongan, palsu"},
@@ -1048,6 +1038,11 @@ const KELAS=[
     {f:"戸籍",r:"こせき",b:"daftar keluarga resmi (koseki)"}
    ],
    quiz:[
+    {q:"自分の失敗を、【謙虚】に受け止めることができない。",o:["けんきょう","げんきょう","けんきょ","げんきょ"],a:2,e:"謙虚（けんきょ）= rendah hati. Tidak menganggap diri hebat dan mau belajar dari orang lain. Kalimat: tidak bisa menerima kegagalan sendiri dengan rendah hati."},
+    {q:"ヴェルサイユ【宮殿】に行ってみたいと思っている。",o:["きゅうてん","きゅうでん","くてん","くでん"],a:1,e:"宮殿（きゅうでん）= istana, rumah tempat raja tinggal. 宮 juga bisa dibaca く, tapi di kata ini dibaca きゅう. Kalimat: ingin mencoba pergi ke Istana Versailles."},
+    {q:"背が伸びたせいで、部屋が【窮屈】に感じる。",o:["きゅうくつ","しゃくつ","きゅうしゅつ","しゃしゅつ"],a:0,e:"窮屈（きゅうくつ）= sempit sehingga tidak bisa bergerak bebas. Juga dipakai untuk perasaan tidak bebas, mis. 社長の隣は窮屈だ (duduk di sebelah direktur terasa canggung)."},
+    {q:"お客様には、【迅速】かつ丁寧な対応を心がけなさい。",o:["じんそく","じゅうそく","じゅっそく","じっそく"],a:0,e:"迅速（じんそく）= cepat dalam menjalankan sesuatu. 迅速かつ丁寧な対応 = pelayanan yang cepat sekaligus sopan/teliti, ungkapan yang sering dipakai di perusahaan dan toko di Jepang."},
+    {q:"この会社の新しい製品は【欠陥】だらけだ。",o:["けっきゅう","けっかい","けっさん","けっかん"],a:3,e:"欠陥（けっかん）= cacat, bagian yang kurang atau rusak. 欠 = kurang/hilang, 陥 = jatuh ke dalam. 欠陥だらけ = penuh cacat."},
     {q:"電子書籍の普及で、読書の【概念】は大きく変わった。",o:["きねん","がいねん","ぎねん","かいねん"],a:1,e:"概念（がいねん）= konsep, ciri umum yang dipahami bersama tentang sesuatu. Dulu membaca = buku kertas; dengan buku elektronik, konsep membaca berubah. Kanji 概 dibaca がい, bukan き."},
     {q:"【比喩】を使って説明すると一気にわかりやすくなる。",o:["ひう","ひや","ひゆ","ひゆう"],a:2,e:"比喩（ひゆ）= mengungkapkan sesuatu dengan mengibaratkannya ke hal lain, mis. 彼女は太陽のように明るい. Dibaca ひゆ (2 huruf), bukan ひゆう. 喩 mirip bentuk 輸 (ゆ) pada 輸入."},
     {q:"裁判で【虚偽】の証言をすることは、犯罪である。",o:["きょい","きょうい","きょぎ","きょうぎ"],a:2,e:"虚偽（きょぎ）= kebohongan. 虚 = kosong/tanpa isi, 偽 = palsu. Bersaksi palsu di pengadilan adalah kejahatan. Dibaca pendek: きょぎ, bukan きょうぎ."},
