@@ -322,9 +322,9 @@ main{max-width:1180px}
 .n3-bar-r{display:flex;align-items:center;gap:6px}
 .fs-day{font-size:14px;min-width:54px;text-align:center}
 .chip[disabled]{opacity:.35;cursor:default}
-body.fs .hero, body.fs footer, body.fs .n3-side{display:none!important}
-body.fs main{max-width:none;padding:14px 22px 24px;margin:0}
-body.fs .n3-layout{grid-template-columns:1fr}
+body.fsfull .hero, body.fsfull footer, body.fsfull .n3-side{display:none!important}
+body.fsfull main{max-width:none;padding:14px 22px 24px;margin:0}
+body.fsfull .n3-layout{grid-template-columns:1fr}
 body.fs .fc{max-width:980px;height:calc(100vh - 200px);min-height:320px}
 body.fs .fc-word{font-size:clamp(44px,9vw,110px)}
 body.fs .fc-read{font-size:clamp(22px,3.5vw,40px)}
@@ -344,7 +344,7 @@ body.fs #n3-body>.card{max-width:none}
 .lc .cn{margin-top:auto;font-size:12px;font-weight:700;color:var(--red)}
 @media(max-width:700px){ .launch{grid-template-columns:1fr} .lc{min-height:0;padding:16px} .lc .ic{font-size:26px} }
 .fs-tab{font-size:15px}
-body.fs .n3-bar{position:sticky;top:0;z-index:5;padding:8px 0;margin:0 0 12px;background:linear-gradient(180deg,rgba(7,16,40,.92),rgba(7,16,40,.6) 80%,transparent)}
+body.fsfull .n3-bar{position:sticky;top:0;z-index:5;padding:8px 0;margin:0 0 12px;background:linear-gradient(180deg,rgba(7,16,40,.92),rgba(7,16,40,.6) 80%,transparent)}
 .fc-word.long{font-size:clamp(22px,5vw,36px)}
 body.fs .fc-word.long{font-size:clamp(30px,5.2vw,66px)}
 
@@ -364,7 +364,7 @@ body.fs .fc{height:calc(100vh - 310px)}
 @media(max-width:640px){ body.fs .fc{height:calc(100vh - 300px)} .kn-bar{width:100px} }
 
 #n3nav .in button{flex:0 0 calc((100% - 10px)/2);max-width:240px}
-body.fs nav{display:none!important}
+body.fsfull nav{display:none!important}
 .dprog{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .dp{border:1px solid var(--line);background:rgba(140,170,255,.06);border-radius:10px;padding:6px 4px 5px;text-align:center;cursor:pointer;color:var(--ink);font:inherit;font-size:11px;font-weight:700}
 .dp:hover{border-color:rgba(160,180,255,.5)}
@@ -712,8 +712,8 @@ function render(){ queueMicrotask(()=>{ document.body.classList.toggle("kqon",N3
   $$("#n3-body [data-fm]").forEach(b=>b.onclick=()=>{ N3.fm=b.dataset.fm; N3.i=0; N3.flip=false; n3Save(); render(); });
   const kr=$("#kn-reset"); if(kr) kr.onclick=()=>{ if(!confirm("Hapus tanda hafal untuk Day "+N3.day+"?")) return; V.forEach(v=>delete KN[knKey(v)]); knSave(); N3.i=0; render(); };
   const kd=$("#kn-nextday"); if(kd) kd.onclick=()=>{ N3.fm="all"; goDay(1); };
-  const ks=$("#kq-start"); if(ks) ks.onclick=()=>{ kqStart(V); render(); $("#n3-body").scrollIntoView({block:"start"}); };
-  const kx=$("#kq-exit"); if(kx) kx.onclick=()=>{ KQ=null; render(); };
+  const ks=$("#kq-start"); if(ks) ks.onclick=()=>{ fullOn(); kqStart(V); render(); $("#n3-body").scrollIntoView({block:"start"}); };
+  const kx=$("#kq-exit"); if(kx) kx.onclick=()=>{ KQ=null; fullOff(); render(); };
   $$("#n3-body [data-kqo]").forEach(b=>b.onclick=()=>{ const v=KQ.cur, k=srsKey(v), now=Date.now();
     KQ.pick=KQ.opts[+b.dataset.kqo]; KQ.phase="show"; const right=KQ.pick===v; KQ.done++; stAct(); if(!right) stMiss(v);
     if(!right){ KQ.wrong.add(v); if(!KQ.extra){ SRS[k]=fsNext(SRS[k],1,now); srsSave(); } KQ.queue.splice(Math.min(KQ.queue.length,2),0,v); KQ.note="🔁 Kata ini akan muncul lagi sebentar lagi sampai kamu menjawab benar."; }
@@ -731,13 +731,12 @@ function render(){ queueMicrotask(()=>{ document.body.classList.toggle("kqon",N3
   if(fp) fp.onclick=()=>goDay(-1); if(fn) fn.onclick=()=>goDay(1);
 }
 function goDay(s){ const i=DAYS.indexOf(N3.day)+s; if(i<0||i>=DAYS.length) return; KQ=null; N3.day=DAYS[i]; N3.i=0; N3.flip=false; n3Save(); render(); scrollTo({top:0}); }
-function openFS(tab){ KQ=null; N3.tab=tab; N3.flip=false; n3Save(); document.body.classList.add("fs");
-  try{ if(document.documentElement.requestFullscreen&&!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); }catch(e){}
+function openFS(tab){ KQ=null; N3.tab=tab; N3.flip=false; n3Save(); document.body.classList.add("fs"); document.body.classList.toggle("fsfull",tab==="quiz");
+  if(tab==="quiz") fullOn();
   render(); scrollTo({top:0}); }
-function closeFS(){ KQ=null; document.body.classList.remove("fs");
-  try{ if(document.fullscreenElement&&!document.body.classList.contains("focus")) document.exitFullscreen().catch(()=>{}); }catch(e){}
+function closeFS(){ KQ=null; document.body.classList.remove("fs","fsfull"); fullOff();
   render(); }
-document.addEventListener("fullscreenchange",()=>{ if(!document.fullscreenElement&&document.body.classList.contains("fs")) closeFS(); });
+document.addEventListener("fullscreenchange",()=>{ if(document.fullscreenElement) return; if(KQ){ KQ=null; render(); } else if(document.body.classList.contains("fsfull")) closeFS(); });
 document.addEventListener("keydown",e=>{ if(!document.body.classList.contains("fs")||N3.tab!=="fc"||/INPUT|TEXTAREA/.test(e.target.tagName)) return;
   if(e.key==="ArrowRight") $("#fc-next")?.click(); else if(e.key==="ArrowLeft") $("#fc-prev")?.click(); else if(e.key===" "){ e.preventDefault(); $("#fc")?.click(); } else if(e.key==="1"||e.key==="ArrowDown") $("#kn-no")?.click(); else if(e.key==="2"||e.key==="ArrowUp"){ e.preventDefault(); $("#kn-yes")?.click(); } });
 render();
@@ -908,12 +907,11 @@ function renderKanji(){
 }
 $("#kj-toggle").onclick=()=>$("#kj-side").classList.toggle("open");
 
-/* ===== Mode fokus ===== */
-function enterFocus(){ document.body.classList.add("focus");
-  try{ if(document.documentElement.requestFullscreen&&!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); }catch(e){} }
-document.addEventListener("fullscreenchange",()=>{ if(!document.fullscreenElement) document.body.classList.remove("focus"); });
-function exitFocus(){ document.body.classList.remove("focus");
-  try{ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }catch(e){} }
+/* ===== Layar penuh hanya untuk kuis ===== */
+function fullOn(){ try{ if(document.documentElement.requestFullscreen&&!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); }catch(e){} }
+function fullOff(){ try{ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }catch(e){} }
+function enterFocus(){}
+function exitFocus(){}
 function go(tab){ if(tab==="home") exitFocus(); else enterFocus(); $$("#n3nav button").forEach(x=>x.classList.toggle("on",x.dataset.tab===tab)); $$("main>section").forEach(s=>s.classList.toggle("on",s.id===tab));
   if(tab==="home") renderHome(); else if(tab==="bunpo") renderBunpo(); else if(tab==="kanji") renderKanji(); else render(); try{ history.replaceState(null,"","#"+tab); }catch(e){} }
 $$("#n3nav button[data-tab]").forEach(b=>b.onclick=()=>go(b.dataset.tab));
