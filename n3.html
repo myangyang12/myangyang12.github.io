@@ -347,6 +347,21 @@ body.fs #n3-body>.card{max-width:none}
 body.fs .n3-bar{position:sticky;top:0;z-index:5;padding:8px 0;margin:0 0 12px;background:linear-gradient(180deg,rgba(7,16,40,.92),rgba(7,16,40,.6) 80%,transparent)}
 .fc-word.long{font-size:clamp(22px,5vw,36px)}
 body.fs .fc-word.long{font-size:clamp(30px,5.2vw,66px)}
+
+.fc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.kn-prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.kn-bar{width:160px;height:8px;border-radius:99px;background:rgba(140,170,255,.15);overflow:hidden}
+.kn-bar i{display:block;height:100%;background:linear-gradient(90deg,#38d39f,#8fb4ff);border-radius:99px;transition:width .3s}
+.kn-btns{display:flex;gap:12px;justify-content:center;width:100%;max-width:560px}
+body.fs .kn-btns{max-width:980px}
+.kn-btns .btn{flex:1;padding:14px;font-size:16px;font-weight:800}
+.btn.kn-no{background:linear-gradient(135deg,#ff6b81,#ff8f6b)!important;box-shadow:0 4px 18px rgba(255,100,120,.3)!important}
+.btn.kn-yes{background:linear-gradient(135deg,#2fbf7f,#38d39f)!important;box-shadow:0 4px 18px rgba(60,200,140,.3)!important}
+.kn-tag{position:absolute;top:12px;left:14px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.kn-tag.ok{background:rgba(60,200,140,.18);color:#5ee0a0}
+.kn-tag.ng{background:rgba(255,100,120,.18);color:#ff8fa0}
+body.fs .fc{height:calc(100vh - 290px)}
+@media(max-width:640px){ body.fs .fc{height:calc(100vh - 300px)} .kn-bar{width:100px} }
 </style>
 </head>
 <body>
@@ -417,7 +432,11 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const $$=s=>[...document.querySelectorAll(s)];
 const DAYS=[...new Set(N3V.map(v=>v.d))].sort((a,b)=>a-b);
 const N3=Object.assign({day:DAYS[0],tab:"fc",i:0,flip:false},S.n3||{}); N3.flip=false;
-const n3Save=()=>{ S.n3={day:N3.day,tab:N3.tab,i:N3.i}; save(); };
+const n3Save=()=>{ S.n3={day:N3.day,tab:N3.tab,i:N3.i,fm:N3.fm}; save(); };
+let KN; try{ KN=JSON.parse(localStorage.getItem("n3k_known_v1"))||{}; }catch(e){ KN={}; }
+const knSave=()=>{ try{ localStorage.setItem("n3k_known_v1",JSON.stringify(KN)); }catch(e){} };
+const knKey=v=>`d${v.d}:${v.w}`;
+const fcDeck=V=>N3.fm==="todo"?V.filter(v=>KN[knKey(v)]!==1):V;
 const TABS=[["fc","🃏 Flashcard"],["vocab","📗 Kosakata"],["quiz","🎯 Kuis"]];
 /* ---- SRS: FSRS-5 (algoritma spaced repetition modern, dipakai Anki), parameter default ---- */
 const FSRS_W=[0.40255,1.18385,3.173,15.69105,7.1949,0.5345,1.4604,0.0046,1.54575,0.1192,1.01925,1.9395,0.11,0.29605,2.2698,0.2315,2.9898,0.51655,0.6621];
@@ -477,17 +496,22 @@ function render(){
   dl.innerHTML=DAYS.map(d=>`<button class="dl ${d===N3.day?"on":""}" data-d="${d}"><span class="tt" style="font-weight:700;font-size:13px">Day ${d}</span><span class="ct">${dayV(d).length}</span></button>`).join("");
   dl.scrollTop=st;
   const FS=document.body.classList.contains("fs"), di=DAYS.indexOf(N3.day);
-  if(!FS){ const st=srsStats(V), DESC={fc:"Balik kartu: kanji → bacaan & arti",vocab:`Daftar kata + kuis SRS · baru ${st.nw} · jatuh tempo ${st.due}`,quiz:"Pilih arti yang benar"};
+  if(!FS){ const st=srsStats(V), DESC={fc:`Balik kartu & tandai hafal · ✅ ${V.filter(v=>KN[knKey(v)]===1).length}/${V.length}`,vocab:`Daftar kata + kuis SRS · baru ${st.nw} · jatuh tempo ${st.due}`,quiz:"Pilih arti yang benar"};
     $("#n3-body").innerHTML=`<div class="launch">${TABS.map(([k,l])=>`<button class="lc" data-t="${k}"><span class="ic">${l.split(" ")[0]}</span><span class="lt2">${l.split(" ").slice(1).join(" ")}</span><span class="ds">${DESC[k]}</span><span class="cn">${V.length} kata · Day ${N3.day}</span></button>`).join("")}</div>`;
     $$("#n3-days [data-d]").forEach(b=>b.onclick=()=>{ KQ=null; N3.day=+b.dataset.d; N3.i=0; N3.flip=false; n3Save(); $(".n3-side").classList.remove("open"); render(); });
     $$("#n3-body [data-t]").forEach(b=>b.onclick=()=>openFS(b.dataset.t));
     return; }
   const TL=Object.fromEntries(TABS);
   let h=`<div class="n3-bar"><b class="fs-tab">${TL[N3.tab]}</b><div class="n3-bar-r"><button class="chip" id="fs-prev" ${di<=0?"disabled":""}>‹</button><b class="fs-day">Day ${N3.day}</b><button class="chip" id="fs-next" ${di>=DAYS.length-1?"disabled":""}>›</button><button class="chip fs-btn" id="fs-btn">✕ Keluar</button></div></div>`;
-  if(N3.tab==="fc"){ N3.i=Math.min(N3.i,V.length-1); const c=V[N3.i];
-    h+=`<div class="fc-wrap"><div class="fc ${N3.flip?"flip":""}" id="fc"><div class="fc-in"><div class="fc-face"><div class="fc-word jp ${c.w.length>8?"long":""}">${esc(c.w)}</div></div><div class="fc-face fc-back">${rdShow(c)?`<div class="fc-read jp">${esc(c.r)}</div>`:""}<div class="fc-mean">${esc(c.m)}</div>${c.ex?`<div class="fc-ex jp">${hl(c.ex,c.w)}</div><div class="fc-tr">${esc(c.ext)}</div>`:""}${c.alt?`<div class="fc-tr jp">↔ ${c.alt.map(esc).join("、")}</div>`:""}</div></div></div>
-      <div class="muted small">${N3.i+1} / ${V.length} · ketuk kartu untuk membalik</div>
-      <div class="row" style="justify-content:center"><button class="btn ghost" id="fc-prev">← Sebelumnya</button><button class="btn" id="fc-next">Berikutnya →</button></div></div>`;
+  if(N3.tab==="fc"){ const D=fcDeck(V), nk=V.filter(v=>KN[knKey(v)]===1).length, pct=Math.round(nk/V.length*100);
+    h+=`<div class="fc-top"><div class="kn-prog"><div class="kn-bar"><i style="width:${pct}%"></i></div><span>✅ Hafal <b>${nk}</b> / ${V.length}</span></div>
+      <div class="chips"><button class="chip ${N3.fm!=="todo"?"on":""}" data-fm="all">Semua (${V.length})</button><button class="chip ${N3.fm==="todo"?"on":""}" data-fm="todo">Belum hafal (${V.length-nk})</button><button class="chip" id="kn-reset" title="Hapus tanda hafal di Day ini">↺ Reset</button></div></div>`;
+    if(!D.length){ h+=`<div class="card" style="text-align:center;padding:40px 20px"><div style="font-size:48px">🎉</div><h3 style="margin:8px 0 4px">Semua kata Day ${N3.day} sudah hafal!</h3><div class="muted">Lanjut ke Day berikutnya atau ulangi dari awal.</div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn ghost" data-fm="all">Lihat semua kartu</button>${DAYS.indexOf(N3.day)<DAYS.length-1?`<button class="btn" id="kn-nextday">Day ${DAYS[DAYS.indexOf(N3.day)+1]} →</button>`:""}</div></div>`; }
+    else { N3.i=Math.max(0,Math.min(N3.i,D.length-1)); const c=D[N3.i], ks=KN[knKey(c)];
+    h+=`<div class="fc-wrap"><div class="fc ${N3.flip?"flip":""}" id="fc"><div class="fc-in"><div class="fc-face">${ks===1?`<span class="kn-tag ok">✅ Hafal</span>`:ks===0?`<span class="kn-tag ng">❌ Belum hafal</span>`:""}<div class="fc-word jp ${c.w.length>8?"long":""}">${esc(c.w)}</div></div><div class="fc-face fc-back">${rdShow(c)?`<div class="fc-read jp">${esc(c.r)}</div>`:""}<div class="fc-mean">${esc(c.m)}</div>${c.ex?`<div class="fc-ex jp">${hl(c.ex,c.w)}</div><div class="fc-tr">${esc(c.ext)}</div>`:""}${c.alt?`<div class="fc-tr jp">↔ ${c.alt.map(esc).join("、")}</div>`:""}</div></div></div>
+      <div class="muted small">${N3.i+1} / ${D.length} · ketuk kartu untuk membalik</div>
+      <div class="kn-btns"><button class="btn kn-no" id="kn-no">❌ Belum hafal</button><button class="btn kn-yes" id="kn-yes">✅ Hafal</button></div>
+      <div class="row" style="justify-content:center"><button class="btn ghost" id="fc-prev">←</button><button class="btn ghost" id="fc-next">→</button></div></div>`; }
   } else if(N3.tab==="vocab" && KQ){ h+=kqView(V);
   } else if(N3.tab==="vocab"){ const st=srsStats(V);
     h+=`<div class="card" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><b>🧠 Hafalan dengan SRS</b><div class="muted small">Baru: <b>${st.nw}</b> · Jatuh tempo: <b>${st.due}</b>${!st.nw&&!st.due&&st.next<Infinity?" · berikutnya "+new Date(st.next).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}):""}</div></div><button class="btn" id="kq-start">▶ Mulai Kuis</button></div>`;
@@ -500,9 +524,15 @@ function render(){
   $$("#n3-days [data-d]").forEach(b=>b.onclick=()=>{ KQ=null; N3.day=+b.dataset.d; N3.i=0; N3.flip=false; n3Save(); $(".n3-side").classList.remove("open"); render(); if(innerWidth<=860) $(".n3-main").scrollIntoView({block:"start"}); });
   $$("#n3-body [data-t]").forEach(b=>b.onclick=()=>{ KQ=null; N3.tab=b.dataset.t; N3.flip=false; n3Save(); render(); });
   const fc=$("#fc"); if(fc) fc.onclick=()=>{ N3.flip=!N3.flip; fc.classList.toggle("flip",N3.flip); };
-  const pv=$("#fc-prev"), nx=$("#fc-next");
-  if(pv) pv.onclick=()=>{ N3.i=(N3.i-1+V.length)%V.length; N3.flip=false; n3Save(); render(); };
-  if(nx) nx.onclick=()=>{ N3.i=(N3.i+1)%V.length; N3.flip=false; n3Save(); render(); };
+  const pv=$("#fc-prev"), nx=$("#fc-next"), DK=fcDeck(V);
+  if(pv) pv.onclick=()=>{ N3.i=(N3.i-1+DK.length)%DK.length; N3.flip=false; n3Save(); render(); };
+  if(nx) nx.onclick=()=>{ N3.i=(N3.i+1)%DK.length; N3.flip=false; n3Save(); render(); };
+  const mark=val=>{ const c=DK[N3.i]; if(!c) return; KN[knKey(c)]=val; knSave(); N3.flip=false;
+    if(!(N3.fm==="todo"&&val===1)) N3.i=N3.i+1; const D2=fcDeck(V); if(N3.i>=D2.length) N3.i=0; n3Save(); render(); };
+  const ky=$("#kn-yes"), kno=$("#kn-no"); if(ky) ky.onclick=()=>mark(1); if(kno) kno.onclick=()=>mark(0);
+  $$("#n3-body [data-fm]").forEach(b=>b.onclick=()=>{ N3.fm=b.dataset.fm; N3.i=0; N3.flip=false; n3Save(); render(); });
+  const kr=$("#kn-reset"); if(kr) kr.onclick=()=>{ if(!confirm("Hapus tanda hafal untuk Day "+N3.day+"?")) return; V.forEach(v=>delete KN[knKey(v)]); knSave(); N3.i=0; render(); };
+  const kd=$("#kn-nextday"); if(kd) kd.onclick=()=>{ N3.fm="all"; goDay(1); };
   const ks=$("#kq-start"); if(ks) ks.onclick=()=>{ kqStart(V); render(); $("#n3-body").scrollIntoView({block:"start"}); };
   const kx=$("#kq-exit"); if(kx) kx.onclick=()=>{ KQ=null; render(); };
   $$("#n3-body [data-kqo]").forEach(b=>b.onclick=()=>{ const v=KQ.cur, k=srsKey(v), now=Date.now();
@@ -530,7 +560,7 @@ function closeFS(){ KQ=null; document.body.classList.remove("fs");
   render(); }
 document.addEventListener("fullscreenchange",()=>{ if(!document.fullscreenElement&&document.body.classList.contains("fs")) closeFS(); });
 document.addEventListener("keydown",e=>{ if(!document.body.classList.contains("fs")||N3.tab!=="fc"||/INPUT|TEXTAREA/.test(e.target.tagName)) return;
-  if(e.key==="ArrowRight") $("#fc-next")?.click(); else if(e.key==="ArrowLeft") $("#fc-prev")?.click(); else if(e.key===" "){ e.preventDefault(); $("#fc")?.click(); } });
+  if(e.key==="ArrowRight") $("#fc-next")?.click(); else if(e.key==="ArrowLeft") $("#fc-prev")?.click(); else if(e.key===" "){ e.preventDefault(); $("#fc")?.click(); } else if(e.key==="1"||e.key==="ArrowDown") $("#kn-no")?.click(); else if(e.key==="2"||e.key==="ArrowUp"){ e.preventDefault(); $("#kn-yes")?.click(); } });
 render();
 $("#n3-toggle").onclick=()=>$(".n3-side").classList.toggle("open");
 { const a=$("#n3-days .dl.on"); if(a) a.parentNode.scrollTop=a.offsetTop-80; }
