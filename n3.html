@@ -362,6 +362,16 @@ body.fs .kn-btns{max-width:980px}
 .kn-tag.ng{background:rgba(255,100,120,.18);color:#ff8fa0}
 body.fs .fc{height:calc(100vh - 310px)}
 @media(max-width:640px){ body.fs .fc{height:calc(100vh - 300px)} .kn-bar{width:100px} }
+
+#n3nav .in button{flex:0 0 calc((100% - 10px)/2);max-width:240px}
+body.fs nav{display:none!important}
+.dprog{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.dp{border:1px solid var(--line);background:rgba(140,170,255,.06);border-radius:10px;padding:6px 4px 5px;text-align:center;cursor:pointer;color:var(--ink);font:inherit;font-size:11px;font-weight:700}
+.dp:hover{border-color:rgba(160,180,255,.5)}
+.dp i{display:block;height:5px;border-radius:9px;background:rgba(140,170,255,.15);margin-top:4px;overflow:hidden}
+.dp i b{display:block;height:100%;background:linear-gradient(90deg,#38d39f,#8fb4ff)}
+.dp.full{border-color:rgba(60,200,140,.6)}
+@media(max-width:480px){.dprog{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -382,8 +392,72 @@ body.fs .fc{height:calc(100vh - 310px)}
   <p>Persiapan 日本語能力試験 N3: tata bahasa, kosakata, kanji, dan latihan soal dengan penjelasan Bahasa Indonesia.</p>
 </div></div>
 
+<nav id="n3nav"><div class="in">
+  <button data-tab="home" class="on"><span class="ic">🏠</span><span>Beranda</span></button>
+  <button data-tab="n3"><span class="ic">📗</span><span>Kosakata 36 Hari</span></button>
+</div></nav>
+
 <main>
-<section id="n3" class="on">
+<section id="home" class="on">
+  <div class="grid g4" style="margin-bottom:14px">
+    <div class="card stat"><b id="st-streak">0</b><div class="lbl">🔥 Hari beruntun</div></div>
+    <div class="card stat"><b id="st-today">0 / 20</b><div class="lbl">⚡ Target hari ini</div><div class="ring"><span id="st-today-bar" style="background:var(--gold)"></span></div></div>
+    <div class="card stat"><b id="st-total">0%</b><div class="lbl">🎓 Kata dihafal</div><div class="ring"><span id="st-total-bar" style="background:var(--green)"></span></div></div>
+    <div class="card stat"><b id="st-best">–</b><div class="lbl">🏆 Skor kuis terbaik</div></div>
+    <div class="card stat stat-time"><b id="st-time">0 / 30 mnt</b><div class="lbl">⏱️ Waktu belajar hari ini</div><div class="ring"><span id="st-time-bar" style="background:var(--blue)"></span></div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+    <div class="cal-top">
+      <h3 style="margin:0">📅 Kalender belajar N3</h3>
+      <div class="cal-nav"><button class="mini" id="cal-prev">‹</button><b id="cal-title"></b><button class="mini" id="cal-next">›</button><button class="chip" id="cal-today">Hari ini</button></div>
+    </div>
+    <div class="cal" id="cal"></div>
+    <div class="cal-legend" style="margin-top:10px">Sedikit <i></i><i class="cal-d l1" style="aspect-ratio:auto;padding:0"></i><i class="cal-d l2" style="aspect-ratio:auto;padding:0"></i><i class="cal-d l3" style="aspect-ratio:auto;padding:0"></i><i class="cal-d l4" style="aspect-ratio:auto;padding:0"></i> Target tercapai</div>
+    <div class="cal-sum" id="cal-sum"></div>
+    <div class="cal-detail" id="cal-detail"></div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+    <div class="item-h"><span class="pill">✨ Kata hari ini</span><button class="mini" id="wotd-say" title="Dengarkan">🔊</button></div>
+    <div class="wotd" style="margin-top:12px">
+      <div class="big jp" id="wotd-w"></div>
+      <div>
+        <div class="jp" style="color:var(--red);font-size:18px" id="wotd-r"></div>
+        <div style="font-weight:700;font-size:18px" id="wotd-m"></div>
+        <div class="muted small" id="wotd-d"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:14px">
+    <div class="card">
+      <h3>Progres per Day</h3>
+      <div class="muted small" style="margin:-4px 0 10px">Persentase kata yang sudah ditandai ✅ Hafal · klik untuk membuka</div>
+      <div id="day-progress" class="dprog"></div>
+    </div>
+    <div class="card">
+      <h3>Aktivitas 7 hari terakhir</h3>
+      <div class="week" id="week"></div>
+      <h3 style="margin-top:18px">Riwayat skor kuis</h3>
+      <div class="chart" id="chart"></div>
+      <div class="muted small" id="chart-empty">Belum ada kuis. Selesaikan 🎯 Kuis di salah satu Day!</div>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>😵 Paling sering salah</h3>
+      <div id="hard-list" class="small"></div>
+    </div>
+    <div class="card">
+      <h3>🚀 Mulai cepat</h3>
+      <div id="quick" class="row" style="justify-content:flex-start"></div>
+      <p class="muted small" style="margin-bottom:0">Aktivitas dihitung dari tanda hafal di Flashcard, jawaban kuis SRS, dan Kuis. Waktu belajar dihitung saat mode layar penuh dibuka.</p>
+    </div>
+  </div>
+</section>
+<section id="n3">
 <div class="n3-layout">
   <aside class="n3-side">
     <button class="n3-toggle" id="n3-toggle"><span>📅 <b id="n3-cur"></b></span><span class="arw">▾</span></button>
@@ -527,7 +601,7 @@ function render(){
   const pv=$("#fc-prev"), nx=$("#fc-next"), DK=fcDeck(V);
   if(pv) pv.onclick=()=>{ N3.i=(N3.i-1+DK.length)%DK.length; N3.flip=false; n3Save(); render(); };
   if(nx) nx.onclick=()=>{ N3.i=(N3.i+1)%DK.length; N3.flip=false; n3Save(); render(); };
-  const mark=val=>{ const c=DK[N3.i]; if(!c) return; KN[knKey(c)]=val; knSave(); N3.flip=false;
+  const mark=val=>{ const c=DK[N3.i]; if(!c) return; KN[knKey(c)]=val; knSave(); stAct(); N3.flip=false;
     if(!(N3.fm==="todo"&&val===1)) N3.i=N3.i+1; const D2=fcDeck(V); if(N3.i>=D2.length) N3.i=0; n3Save(); render(); };
   const ky=$("#kn-yes"), kno=$("#kn-no"); if(ky) ky.onclick=()=>mark(1); if(kno) kno.onclick=()=>mark(0);
   $$("#n3-body [data-fm]").forEach(b=>b.onclick=()=>{ N3.fm=b.dataset.fm; N3.i=0; N3.flip=false; n3Save(); render(); });
@@ -536,7 +610,7 @@ function render(){
   const ks=$("#kq-start"); if(ks) ks.onclick=()=>{ kqStart(V); render(); $("#n3-body").scrollIntoView({block:"start"}); };
   const kx=$("#kq-exit"); if(kx) kx.onclick=()=>{ KQ=null; render(); };
   $$("#n3-body [data-kqo]").forEach(b=>b.onclick=()=>{ const v=KQ.cur, k=srsKey(v), now=Date.now();
-    KQ.pick=KQ.opts[+b.dataset.kqo]; KQ.phase="show"; const right=KQ.pick===v; KQ.done++;
+    KQ.pick=KQ.opts[+b.dataset.kqo]; KQ.phase="show"; const right=KQ.pick===v; KQ.done++; stAct(); if(!right) stMiss(v);
     if(!right){ KQ.wrong.add(v); if(!KQ.extra){ SRS[k]=fsNext(SRS[k],1,now); srsSave(); } KQ.queue.splice(Math.min(KQ.queue.length,2),0,v); KQ.note="🔁 Kata ini akan muncul lagi sebentar lagi sampai kamu menjawab benar."; }
     else { KQ.ok++; KQ.hits.set(v,(KQ.hits.get(v)||0)+1);
       if(KQ.fresh.has(v)&&KQ.hits.get(v)<2){ KQ.queue.splice(Math.min(KQ.queue.length,3),0,v); KQ.note="📌 Kata baru: akan diuji sekali lagi di sesi ini supaya menempel."; }
@@ -545,7 +619,7 @@ function render(){
     render();
     if(right){ clearTimeout(KQ.t); KQ.t=setTimeout(()=>{ if(KQ&&KQ.phase==="show"){ kqNext(V); render(); } },1800); } });
   const kn=$("#kq-next"); if(kn) kn.onclick=()=>{ clearTimeout(KQ.t); kqNext(V); render(); };
-  $$("#n3-body [data-q]").forEach(b=>b.onclick=()=>{ QZ.ans[+b.dataset.q]=+b.dataset.o; const y=window.scrollY; render(); window.scrollTo({top:y}); });
+  $$("#n3-body [data-q]").forEach(b=>b.onclick=()=>{ const qi=+b.dataset.q, q=QZ.items[qi]; if(QZ.ans[qi]!==undefined) return; QZ.ans[qi]=+b.dataset.o; stAct(); if(q.opts[QZ.ans[qi]]!==q.v) stMiss(q.v); if(!QZ.rec&&Object.keys(QZ.ans).length===QZ.items.length){ QZ.rec=1; stQuiz(Math.round(QZ.items.filter((x,i)=>x.opts[QZ.ans[i]]===x.v).length/QZ.items.length*100)); } const y=window.scrollY; render(); window.scrollTo({top:y}); });
   const qr=$("#qz-reset"); if(qr) qr.onclick=()=>{ qzBuild(V); render(); };
   $("#fs-btn").onclick=closeFS;
   const fp=$("#fs-prev"), fn=$("#fs-next");
@@ -564,6 +638,64 @@ document.addEventListener("keydown",e=>{ if(!document.body.classList.contains("f
 render();
 $("#n3-toggle").onclick=()=>$(".n3-side").classList.toggle("open");
 { const a=$("#n3-days .dl.on"); if(a) a.parentNode.scrollTop=a.offsetTop-80; }
+
+/* ================= BERANDA & STATISTIK ================= */
+const today=()=>new Date().toLocaleDateString("sv");
+let ST; try{ ST=Object.assign({days:{},time:{},quiz:[],best:null,miss:{},goal:20,tgoal:30},JSON.parse(localStorage.getItem("n3_stats_v1"))||{}); }catch(e){ ST={days:{},time:{},quiz:[],best:null,miss:{},goal:20,tgoal:30}; }
+const stSave=()=>{ try{ localStorage.setItem("n3_stats_v1",JSON.stringify(ST)); }catch(e){} };
+function stAct(n=1){ const d=today(); ST.days[d]=(ST.days[d]||0)+n; stSave(); }
+function stMiss(v){ const k=knKey(v); ST.miss[k]=(ST.miss[k]||0)+1; stSave(); }
+function stQuiz(p){ ST.quiz.push(p); if(ST.quiz.length>50) ST.quiz=ST.quiz.slice(-50); if(ST.best==null||p>ST.best) ST.best=p; stSave(); }
+function streak(){ let n=0, d=new Date(); const has=k=>(ST.days[k]||0)>0||(ST.time[k]||0)>=60;
+  if(!has(today())) d.setDate(d.getDate()-1); while(has(d.toLocaleDateString("sv"))){ n++; d.setDate(d.getDate()-1); } return n; }
+const fmtMin=s=>{ const m=Math.round(s/60); return m>=60?`${Math.floor(m/60)} j ${m%60} mnt`:`${m} mnt`; };
+let lastInput=Date.now(); ["pointerdown","keydown","touchstart","wheel"].forEach(ev=>addEventListener(ev,()=>{ lastInput=Date.now(); },{passive:true}));
+setInterval(()=>{ if(!document.body.classList.contains("fs")||document.visibilityState!=="visible"||Date.now()-lastInput>90000) return;
+  const d=today(); ST.time[d]=(ST.time[d]||0)+5; stSave(); },5000);
+const CAL={y:new Date().getFullYear(),m:new Date().getMonth(),sel:today()};
+const BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+function renderCalendar(){ const box=$("#cal"); if(!box) return; const g=ST.tgoal*60, first=new Date(CAL.y,CAL.m,1), nD=new Date(CAL.y,CAL.m+1,0).getDate(), lead=(first.getDay()+6)%7;
+  $("#cal-title").textContent=`${BLN[CAL.m]} ${CAL.y}`;
+  let c=["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(x=>`<div class="cal-h">${x}</div>`).join(""); for(let i=0;i<lead;i++) c+="<div></div>";
+  let tot=0,days=0,best=0;
+  for(let d=1;d<=nD;d++){ const k=new Date(CAL.y,CAL.m,d).toLocaleDateString("sv"), sec=ST.time[k]||0, a=ST.days[k]||0, st=sec>=60||a>0;
+    if(sec>0){ tot+=sec; best=Math.max(best,sec); } if(st) days++;
+    const lv=sec===0?(st?1:0):sec>=g?4:sec>=g*.6?3:sec>=g*.3?2:1;
+    c+=`<button class="cal-d l${lv} ${k===today()?"today":""} ${k===CAL.sel?"sel":""}" data-day="${k}"><span>${d}</span><small>${sec>=60?Math.round(sec/60)+"m":st?"✓":""}</small>${sec>=g?"<i>🎯</i>":""}</button>`; }
+  box.innerHTML=c; box.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{ CAL.sel=b.dataset.day; renderCalendar(); });
+  $("#cal-sum").innerHTML=`<div><b>${fmtMin(tot)}</b><span>Total bulan ini</span></div><div><b>${days} hari</b><span>Hari belajar</span></div><div><b>${days?fmtMin(tot/days):"0 mnt"}</b><span>Rata-rata/hari</span></div><div><b>${fmtMin(best)}</b><span>Rekor harian</span></div>`;
+  const dt=new Date(CAL.sel+"T00:00"), HR=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"], s=ST.time[CAL.sel]||0;
+  $("#cal-detail").innerHTML=`<b>${HR[dt.getDay()]}, ${dt.getDate()} ${BLN[dt.getMonth()]} ${dt.getFullYear()}</b><div class="cal-split"><span>⏱️ Waktu belajar: <b>${fmtMin(s)}</b></span><span>📚 ${ST.days[CAL.sel]||0} aktivitas</span>${s>=g?"<span>🎯 target tercapai</span>":""}</div>`; }
+$("#cal-prev").onclick=()=>{ CAL.m--; if(CAL.m<0){CAL.m=11;CAL.y--;} renderCalendar(); };
+$("#cal-next").onclick=()=>{ CAL.m++; if(CAL.m>11){CAL.m=0;CAL.y++;} renderCalendar(); };
+$("#cal-today").onclick=()=>{ const n=new Date(); CAL.y=n.getFullYear(); CAL.m=n.getMonth(); CAL.sel=today(); renderCalendar(); };
+function say(t){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang="ja-JP"; u.rate=.9; speechSynthesis.speak(u); }catch(e){} }
+function nextDay(){ return DAYS.find(d=>dayV(d).some(v=>KN[knKey(v)]!==1))||DAYS[0]; }
+function renderHome(){
+  const tn=ST.days[today()]||0, nk=N3V.filter(v=>KN[knKey(v)]===1).length, sec=ST.time[today()]||0;
+  $("#st-streak").textContent=streak();
+  $("#st-today").textContent=`${Math.min(tn,ST.goal)} / ${ST.goal}`; $("#st-today-bar").style.width=Math.min(100,tn/ST.goal*100)+"%";
+  $("#st-total").innerHTML=`${Math.round(nk/N3V.length*100)}% <small>${nk}/${N3V.length}</small>`; $("#st-total-bar").style.width=(nk/N3V.length*100)+"%";
+  $("#st-best").textContent=ST.best!=null?ST.best+"%":"–";
+  $("#st-time").innerHTML=`${Math.round(sec/60)} <small>/ ${ST.tgoal} mnt</small>`; $("#st-time-bar").style.width=Math.min(100,sec/(ST.tgoal*60)*100)+"%";
+  const v=N3V[Math.floor(Date.now()/864e5)%N3V.length];
+  $("#wotd-w").textContent=v.w; $("#wotd-r").textContent=v.r!==v.w?v.r:""; $("#wotd-m").textContent=v.m; $("#wotd-d").textContent=`Day ${v.d} · ${N3T[v.d]||""}`; $("#wotd-say").onclick=()=>say(v.r||v.w);
+  $("#day-progress").innerHTML=DAYS.map(d=>{ const V=dayV(d), k=V.filter(x=>KN[knKey(x)]===1).length, p=Math.round(k/V.length*100); return `<button class="dp ${p===100?"full":""}" data-hd="${d}" title="Day ${d}: ${k}/${V.length} hafal">D${d}<i><b style="width:${p}%"></b></i></button>`; }).join("");
+  $$("#day-progress [data-hd]").forEach(b=>b.onclick=()=>{ N3.day=+b.dataset.hd; N3.i=0; n3Save(); go("n3"); });
+  const DN=["Min","Sen","Sel","Rab","Kam","Jum","Sab"]; let w=""; for(let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); const k=d.toLocaleDateString("sv"), a=ST.days[k]||0;
+    w+=`<div><i class="${a||(ST.time[k]||0)>=60?"on":""}" title="${a} aktivitas"></i>${DN[d.getDay()]}</div>`; } $("#week").innerHTML=w;
+  const hist=ST.quiz.slice(-12); $("#chart").innerHTML=hist.map(p=>`<div class="bar" style="height:${Math.max(4,p)}%"><span>${p}</span></div>`).join("");
+  $("#chart-empty").style.display=hist.length?"none":"block"; $("#chart").style.display=hist.length?"flex":"none";
+  const hard=Object.entries(ST.miss).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  $("#hard-list").innerHTML=hard.length?hard.map(([k,n])=>{ const it=N3V.find(x=>knKey(x)===k); return it?`<div class="miss"><span class="jp"><b>${esc(it.w)}</b> <span class="muted">${esc(it.m)}</span></span><span class="pill">${n}× salah</span></div>`:""; }).join(""):`<div class="muted">Belum ada data. Kerjakan kuis dulu ya!</div>`;
+  const nd=nextDay();
+  $("#quick").innerHTML=`<button class="btn" data-qk="fc">🃏 Flashcard Day ${nd}</button><button class="btn ghost" data-qk="vocab">🧠 Kuis SRS Day ${nd}</button><button class="btn ghost" data-qk="quiz">🎯 Kuis Day ${nd}</button>`;
+  $$("#quick [data-qk]").forEach(b=>b.onclick=()=>{ N3.day=nd; N3.i=0; N3.fm="all"; n3Save(); go("n3"); openFS(b.dataset.qk); });
+  renderCalendar(); }
+function go(tab){ $$("#n3nav button").forEach(x=>x.classList.toggle("on",x.dataset.tab===tab)); $$("main>section").forEach(s=>s.classList.toggle("on",s.id===tab));
+  if(tab==="home") renderHome(); else render(); try{ history.replaceState(null,"","#"+tab); }catch(e){} }
+$$("#n3nav button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
+go(location.hash==="#n3"?"n3":"home");
 </script>
 </body>
 </html>
