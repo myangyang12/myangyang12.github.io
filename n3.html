@@ -348,7 +348,7 @@ main{max-width:1180px}
     </div>
   </aside>
   <div class="n3-main">
-    <div class="card" style="margin-bottom:14px;padding:14px 18px"><div class="muted small" id="n3-dlabel"></div><div id="n3-title" class="jp" style="font-weight:800;font-size:20px"></div></div>
+    
     <div id="n3-body"></div>
   </div>
 </div>
@@ -442,8 +442,6 @@ function render(){
   if(!TABS.some(t=>t[0]===N3.tab)) N3.tab="fc";
   const V=dayV(N3.day);
   $("#n3-total").textContent=`${N3V.length} kata`;
-  $("#n3-dlabel").textContent=`Day ${N3.day} dari ${DAYS.length}`;
-  $("#n3-title").textContent=N3T[N3.day]||"";
   $("#n3-cur").textContent=`Day ${N3.day}`;
   const dl=$("#n3-days"), st=dl.scrollTop;
   dl.innerHTML=DAYS.map(d=>`<button class="dl ${d===N3.day?"on":""}" data-d="${d}"><span class="tt" style="font-weight:700;font-size:13px">Day ${d}</span><span class="ct">${dayV(d).length}</span></button>`).join("");
