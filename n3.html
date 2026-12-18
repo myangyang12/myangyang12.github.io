@@ -334,6 +334,17 @@ body.fs #n3-body>.item{display:inline-block;vertical-align:top;width:calc(33.33%
 body.fs #n3-body>.card{max-width:none}
 @media(max-width:1100px){ body.fs #n3-body>.item{width:calc(50% - 10px)} }
 @media(max-width:640px){ body.fs main{padding:10px 10px 20px} body.fs #n3-body>.item{display:block;width:auto;margin:0 0 10px} body.fs .fc{height:calc(100vh - 190px)} }
+
+.launch{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:22px 20px;border-radius:18px;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--ink);font:inherit;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s,border-color .15s,box-shadow .15s;min-height:170px}
+.lc:hover{transform:translateY(-3px);border-color:rgba(160,180,255,.55);box-shadow:0 10px 34px rgba(90,110,255,.25)}
+.lc .ic{font-size:34px}
+.lc .lt2{font-size:20px;font-weight:800}
+.lc .ds{font-size:13px;color:var(--muted);line-height:1.45}
+.lc .cn{margin-top:auto;font-size:12px;font-weight:700;color:var(--red)}
+@media(max-width:700px){ .launch{grid-template-columns:1fr} .lc{min-height:0;padding:16px} .lc .ic{font-size:26px} }
+.fs-tab{font-size:15px}
+body.fs .n3-bar{position:sticky;top:0;z-index:5;padding:8px 0;margin:0 0 12px;background:linear-gradient(180deg,rgba(7,16,40,.92),rgba(7,16,40,.6) 80%,transparent)}
 </style>
 </head>
 <body>
@@ -464,8 +475,13 @@ function render(){
   dl.innerHTML=DAYS.map(d=>`<button class="dl ${d===N3.day?"on":""}" data-d="${d}"><span class="tt" style="font-weight:700;font-size:13px">Day ${d}</span><span class="ct">${dayV(d).length}</span></button>`).join("");
   dl.scrollTop=st;
   const FS=document.body.classList.contains("fs"), di=DAYS.indexOf(N3.day);
-  let h=`<div class="n3-bar"><div class="chips">${TABS.map(([k,l])=>`<button class="chip ${N3.tab===k?"on":""}" data-t="${k}">${l} (${V.length})</button>`).join("")}</div>
-    <div class="n3-bar-r">${FS?`<button class="chip" id="fs-prev" ${di<=0?"disabled":""}>‹</button><b class="fs-day">Day ${N3.day}</b><button class="chip" id="fs-next" ${di>=DAYS.length-1?"disabled":""}>›</button>`:""}<button class="chip fs-btn" id="fs-btn">${FS?"✕ Keluar":"⛶ Layar penuh"}</button></div></div>`;
+  if(!FS){ const st=srsStats(V), DESC={fc:"Balik kartu: kanji → bacaan & arti",vocab:`Daftar kata + kuis SRS · baru ${st.nw} · jatuh tempo ${st.due}`,quiz:"Pilih arti yang benar"};
+    $("#n3-body").innerHTML=`<div class="launch">${TABS.map(([k,l])=>`<button class="lc" data-t="${k}"><span class="ic">${l.split(" ")[0]}</span><span class="lt2">${l.split(" ").slice(1).join(" ")}</span><span class="ds">${DESC[k]}</span><span class="cn">${V.length} kata · Day ${N3.day}</span></button>`).join("")}</div>`;
+    $$("#n3-days [data-d]").forEach(b=>b.onclick=()=>{ KQ=null; N3.day=+b.dataset.d; N3.i=0; N3.flip=false; n3Save(); $(".n3-side").classList.remove("open"); render(); });
+    $$("#n3-body [data-t]").forEach(b=>b.onclick=()=>openFS(b.dataset.t));
+    return; }
+  const TL=Object.fromEntries(TABS);
+  let h=`<div class="n3-bar"><b class="fs-tab">${TL[N3.tab]}</b><div class="n3-bar-r"><button class="chip" id="fs-prev" ${di<=0?"disabled":""}>‹</button><b class="fs-day">Day ${N3.day}</b><button class="chip" id="fs-next" ${di>=DAYS.length-1?"disabled":""}>›</button><button class="chip fs-btn" id="fs-btn">✕ Keluar</button></div></div>`;
   if(N3.tab==="fc"){ N3.i=Math.min(N3.i,V.length-1); const c=V[N3.i];
     h+=`<div class="fc-wrap"><div class="fc ${N3.flip?"flip":""}" id="fc"><div class="fc-in"><div class="fc-face"><div class="fc-word jp" style="${c.w.length>8?"font-size:clamp(22px,5vw,36px)":""}">${esc(c.w)}</div></div><div class="fc-face fc-back">${rdShow(c)?`<div class="fc-read jp">${esc(c.r)}</div>`:""}<div class="fc-mean">${esc(c.m)}</div>${c.ex?`<div class="fc-ex jp">${hl(c.ex,c.w)}</div><div class="fc-tr">${esc(c.ext)}</div>`:""}${c.alt?`<div class="fc-tr jp">↔ ${c.alt.map(esc).join("、")}</div>`:""}</div></div></div>
       <div class="muted small">${N3.i+1} / ${V.length} · ketuk kartu untuk membalik</div>
@@ -499,17 +515,18 @@ function render(){
   const kn=$("#kq-next"); if(kn) kn.onclick=()=>{ clearTimeout(KQ.t); kqNext(V); render(); };
   $$("#n3-body [data-q]").forEach(b=>b.onclick=()=>{ QZ.ans[+b.dataset.q]=+b.dataset.o; const y=window.scrollY; render(); window.scrollTo({top:y}); });
   const qr=$("#qz-reset"); if(qr) qr.onclick=()=>{ qzBuild(V); render(); };
-  $("#fs-btn").onclick=toggleFS;
+  $("#fs-btn").onclick=closeFS;
   const fp=$("#fs-prev"), fn=$("#fs-next");
   if(fp) fp.onclick=()=>goDay(-1); if(fn) fn.onclick=()=>goDay(1);
 }
 function goDay(s){ const i=DAYS.indexOf(N3.day)+s; if(i<0||i>=DAYS.length) return; KQ=null; N3.day=DAYS[i]; N3.i=0; N3.flip=false; n3Save(); render(); scrollTo({top:0}); }
-function toggleFS(){ const on=!document.body.classList.contains("fs");
-  document.body.classList.toggle("fs",on);
-  try{ if(on&&document.documentElement.requestFullscreen&&!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
-       if(!on&&document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }catch(e){}
+function openFS(tab){ KQ=null; N3.tab=tab; N3.flip=false; n3Save(); document.body.classList.add("fs");
+  try{ if(document.documentElement.requestFullscreen&&!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); }catch(e){}
   render(); scrollTo({top:0}); }
-document.addEventListener("fullscreenchange",()=>{ if(!document.fullscreenElement&&document.body.classList.contains("fs")){ document.body.classList.remove("fs"); render(); } });
+function closeFS(){ KQ=null; document.body.classList.remove("fs");
+  try{ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }catch(e){}
+  render(); }
+document.addEventListener("fullscreenchange",()=>{ if(!document.fullscreenElement&&document.body.classList.contains("fs")) closeFS(); });
 document.addEventListener("keydown",e=>{ if(!document.body.classList.contains("fs")||N3.tab!=="fc"||/INPUT|TEXTAREA/.test(e.target.tagName)) return;
   if(e.key==="ArrowRight") $("#fc-next")?.click(); else if(e.key==="ArrowLeft") $("#fc-prev")?.click(); else if(e.key===" "){ e.preventDefault(); $("#fc")?.click(); } });
 render();
