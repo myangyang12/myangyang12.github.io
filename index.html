@@ -247,10 +247,14 @@ body.focus .daylist{max-height:calc(100vh - 150px)}
 body.kqon nav, body.kqon .hero, body.kqon footer, body.kqon .n3-side, body.kqon .n3-bar, body.kqon #kelas>h2, body.kqon #kelas>p, body.kqon #kelas>.bar, body.kqon #kl-body>.chips{display:none!important}
 body.kqon main{max-width:none!important;padding:0 16px!important}
 body.kqon .n3-layout{grid-template-columns:1fr!important}
-body.kqon #n3-body, body.kqon #kl-body{max-width:820px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
+body.kqon #n3-body, body.kqon #kl-body{max-width:820px;margin:0 auto;min-height:100vh;display:block;padding:max(28px,9vh) 0 40px}
 body.kqon .q-meta{font-size:15px;align-items:center}
-body.kqon .q-prompt{font-size:clamp(34px,7vw,64px)!important}
-body.kqon .opt{font-size:17px;padding:14px 16px}
+body.kqon .q-prompt{height:clamp(110px,17vh,150px);margin:6px 0 0;display:flex;align-items:center;justify-content:center;line-height:1.2;overflow:hidden;overflow-wrap:anywhere}
+body.kqon .q-prompt.jp{font-size:clamp(34px,6.5vw,60px)!important}
+body.kqon .q-sub{min-height:30px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+body.kqon .opts{grid-auto-rows:minmax(64px,auto)}
+body.kqon .opt{font-size:17px;padding:12px 16px;min-height:64px;align-items:center}
+body.kqon .q-meta{min-height:38px}
 </style>
 </head>
 <body>
@@ -1290,7 +1294,7 @@ function kqView(D){ const V=D.vocab;
   <div class="opts">${KQ.opts.map(i=>`<button class="opt ${ans?(i===KQ.cur?"ok":i===KQ.pick?"ng":""):""}" data-kqo="${i}" ${ans?"disabled":""}><span class="${KQ_DIRS[KQ.dir][1]==="m"?"":"jp"}" style="${KQ_DIRS[KQ.dir][1]==="w"?"font-size:20px;font-weight:700":""}">${klEsc(V[i][KQ_DIRS[KQ.dir][1]])}</span></button>`).join("")}</div>
   ${ans?`<div class="feedback show" style="text-align:left"><b>${right?"✅ Benar!":"❌ Kurang tepat."}</b> ${klEsc(v.w)}（${klEsc(v.r)}）= ${klEsc(v.m)}${v.ex?`<div class="jp" style="margin-top:6px">${klEsc(v.ex)}</div><div class="muted small">${klEsc(v.ext||"")}</div>`:""}<div class="small" style="margin-top:8px;color:var(--muted)">${KQ.note}</div></div>
   <div class="row" style="margin-top:12px"><button class="btn ${right?"green":""}" id="kq-next">Lanjut →</button></div>`:""}</div></div>`; }
-function renderKelas(){ queueMicrotask(()=>document.body.classList.toggle("kqon",KL.tab==="vocab"&&!!KQ));
+function renderKelas(){ queueMicrotask(()=>{ document.body.classList.toggle("kqon",KL.tab==="vocab"&&!!KQ); const p=document.querySelector("body.kqon .q-prompt"); if(p){ let fs=parseFloat(getComputedStyle(p).fontSize); while(p.scrollHeight>p.clientHeight+1&&fs>16){ fs-=3; p.style.setProperty("font-size",fs+"px","important"); } } });
   if(!KELAS.some(k=>k.day===KL.day)) KL.day=KELAS[0].day;
   if(!KL_TABS.some(t=>t[0]===KL.tab)) KL.tab="fc";
   const D=KELAS.find(k=>k.day===KL.day);

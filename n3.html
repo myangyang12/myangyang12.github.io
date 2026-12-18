@@ -442,10 +442,14 @@ body.focus .daylist{max-height:calc(100vh - 150px)}
 body.kqon nav, body.kqon .hero, body.kqon footer, body.kqon .n3-side, body.kqon .n3-bar, body.kqon #kelas>h2, body.kqon #kelas>p, body.kqon #kelas>.bar, body.kqon #kl-body>.chips{display:none!important}
 body.kqon main{max-width:none!important;padding:0 16px!important}
 body.kqon .n3-layout{grid-template-columns:1fr!important}
-body.kqon #n3-body, body.kqon #kl-body{max-width:820px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
+body.kqon #n3-body, body.kqon #kl-body{max-width:820px;margin:0 auto;min-height:100vh;display:block;padding:max(28px,9vh) 0 40px}
 body.kqon .q-meta{font-size:15px;align-items:center}
-body.kqon .q-prompt{font-size:clamp(34px,7vw,64px)!important}
-body.kqon .opt{font-size:17px;padding:14px 16px}
+body.kqon .q-prompt{height:clamp(110px,17vh,150px);margin:6px 0 0;display:flex;align-items:center;justify-content:center;line-height:1.2;overflow:hidden;overflow-wrap:anywhere}
+body.kqon .q-prompt.jp{font-size:clamp(34px,6.5vw,60px)!important}
+body.kqon .q-sub{min-height:30px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+body.kqon .opts{grid-auto-rows:minmax(64px,auto)}
+body.kqon .opt{font-size:17px;padding:12px 16px;min-height:64px;align-items:center}
+body.kqon .q-meta{min-height:38px}
 </style>
 </head>
 <body>
@@ -661,7 +665,7 @@ const hl=(ex,w)=>{ const e=esc(ex); const k=esc(String(w).replace(/[(（].*$/,""
 const rdShow=v=>v.r&&v.r!==v.w; const exHtml=(v,cls)=>v.ex?`<div class="${cls}"><div class="jp">${hl(v.ex,v.w)}</div>${v.ext?`<div class="tr">${esc(v.ext)}</div>`:""}</div>`:""; const altHtml=v=>v.alt?`<div class="muted small jp" style="margin-top:4px">↔ ${v.alt.map(esc).join("、")}</div>`:"";
 let QZ=null; /* kuis arti per hari: {day, items:[{v,opts}], ans:{}} */
 function qzBuild(V){ QZ={day:N3.day,items:shuf(V).map(v=>({v,opts:shuf([v,...distract(V,v,"m")])})),ans:{}}; }
-function render(){ queueMicrotask(()=>document.body.classList.toggle("kqon",N3.tab==="vocab"&&!!KQ&&document.body.classList.contains("fs")));
+function render(){ queueMicrotask(()=>{ document.body.classList.toggle("kqon",N3.tab==="vocab"&&!!KQ&&document.body.classList.contains("fs")); const p=document.querySelector("body.kqon .q-prompt"); if(p){ let fs=parseFloat(getComputedStyle(p).fontSize); while(p.scrollHeight>p.clientHeight+1&&fs>16){ fs-=3; p.style.setProperty("font-size",fs+"px","important"); } } });
   if(!DAYS.includes(N3.day)) N3.day=DAYS[0];
   if(!TABS.some(t=>t[0]===N3.tab)) N3.tab="fc";
   const V=dayV(N3.day);
