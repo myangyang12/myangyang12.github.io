@@ -422,6 +422,21 @@ body.fs nav{display:none!important}
 .kj-card .chip{align-self:flex-end;margin-top:8px}
 .kj-fc .fc-word{font-size:clamp(90px,18vw,150px);color:#ffd84d}
 .kj-fc .fc-back{gap:6px}
+
+/* ===== Mode fokus (layar penuh saat belajar) ===== */
+.nav-exit{display:none!important}
+body.focus .hero, body.focus footer{display:none!important}
+body.focus nav{position:sticky;top:0;z-index:60;background:rgba(8,12,30,.82)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+body.focus nav .in{max-width:none;padding:8px 14px;gap:6px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+body.focus nav .in::-webkit-scrollbar{display:none}
+body.focus nav .in button{flex:0 0 auto!important;max-width:none!important;flex-direction:row;gap:6px;padding:8px 13px;font-size:13px;border-radius:11px;box-shadow:none}
+body.focus nav .in button .ic{font-size:16px}
+body.focus nav .in button:hover{transform:none}
+body.focus .nav-exit{display:flex!important;margin-left:auto}
+body.focus main{max-width:none;padding:18px 22px 40px}
+body.focus .n3-side{top:66px}
+body.focus .daylist{max-height:calc(100vh - 150px)}
+@media(max-width:640px){ body.focus main{padding:12px 10px 30px} body.focus nav .in{padding:6px 8px} body.focus nav .in button{padding:7px 10px;font-size:12px} }
 </style>
 </head>
 <body>
@@ -447,6 +462,7 @@ body.fs nav{display:none!important}
   <button data-tab="n3"><span class="ic">📗</span><span>Kosakata</span></button>
   <button data-tab="bunpo"><span class="ic">📘</span><span>Bunpo</span></button>
   <button data-tab="kanji"><span class="ic">🈷️</span><span>Kanji</span></button>
+  <button class="nav-exit" id="nav-exit" title="Keluar dari mode fokus"><span class="ic">✕</span><span>Keluar</span></button>
 </div></nav>
 
 <main>
@@ -706,7 +722,7 @@ function openFS(tab){ KQ=null; N3.tab=tab; N3.flip=false; n3Save(); document.bod
   try{ if(document.documentElement.requestFullscreen&&!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); }catch(e){}
   render(); scrollTo({top:0}); }
 function closeFS(){ KQ=null; document.body.classList.remove("fs");
-  try{ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }catch(e){}
+  try{ if(document.fullscreenElement&&!document.body.classList.contains("focus")) document.exitFullscreen().catch(()=>{}); }catch(e){}
   render(); }
 document.addEventListener("fullscreenchange",()=>{ if(!document.fullscreenElement&&document.body.classList.contains("fs")) closeFS(); });
 document.addEventListener("keydown",e=>{ if(!document.body.classList.contains("fs")||N3.tab!=="fc"||/INPUT|TEXTAREA/.test(e.target.tagName)) return;
@@ -878,9 +894,17 @@ function renderKanji(){
   const kr=$("#kq-reset2"); if(kr) kr.onclick=()=>{ kjQuizBuild(V); renderKanji(); };
 }
 $("#kj-toggle").onclick=()=>$("#kj-side").classList.toggle("open");
-function go(tab){ $$("#n3nav button").forEach(x=>x.classList.toggle("on",x.dataset.tab===tab)); $$("main>section").forEach(s=>s.classList.toggle("on",s.id===tab));
+
+/* ===== Mode fokus ===== */
+function enterFocus(){ document.body.classList.add("focus");
+  try{ if(document.documentElement.requestFullscreen&&!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); }catch(e){} }
+document.addEventListener("fullscreenchange",()=>{ if(!document.fullscreenElement) document.body.classList.remove("focus"); });
+function exitFocus(){ document.body.classList.remove("focus");
+  try{ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }catch(e){} }
+function go(tab){ if(tab==="home") exitFocus(); else enterFocus(); $$("#n3nav button").forEach(x=>x.classList.toggle("on",x.dataset.tab===tab)); $$("main>section").forEach(s=>s.classList.toggle("on",s.id===tab));
   if(tab==="home") renderHome(); else if(tab==="bunpo") renderBunpo(); else if(tab==="kanji") renderKanji(); else render(); try{ history.replaceState(null,"","#"+tab); }catch(e){} }
-$$("#n3nav button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
+$$("#n3nav button[data-tab]").forEach(b=>b.onclick=()=>go(b.dataset.tab));
+$("#nav-exit").onclick=()=>go("home");
 go(["#n3","#bunpo","#kanji"].includes(location.hash)?location.hash.slice(1):"home");
 </script>
 </body>
