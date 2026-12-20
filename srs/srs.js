@@ -127,7 +127,7 @@ function start(cfg,root){
     const cs={}; for(const m in MODES) cs[m]=counts(m);
     const c=cs[mode], total=c.rev+c.lrnNow+c.fresh, resume=ST.cur&&ST.cur.mode===mode;
     const st=stats();
-    const hist=st.hist.map(([k,n])=>`<div class="srs-hb" title="${k}: ${n} review"><i style="height:${Math.max(3,Math.round(n/Math.max(1,st.max)*100))}%"></i></div>`).join("");
+    const hist=st.hist.map(([k,n])=>`<div class="srs-hb" title="${k}: ${n} review"><i style="height:${n?Math.max(4,Math.round(n/st.max*100)):0}%"></i></div>`).join("");
     const p=c.p, nextL=p.lrn.length?Math.min(...p.lrn.map(x=>x[1].due)):0;
     root.innerHTML=`<div class="srs-wrap srs-in">
       <div class="srs-top"><b>🧠 Review SRS · ${esc(cfg.title)}</b><button class="chip" data-a="close">✕ Tutup</button></div>
