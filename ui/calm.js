@@ -45,7 +45,7 @@ function init(){
   const CFG={
     n1:{brand:["一","Belajar bareng YangYang","JLPT N1"],groups:{kelas:"Belajar",srs:"Latihan"},primary:["home","kelas","srs","quiz"]},
     n3:{brand:["三","Belajar bareng YangYang","JLPT N3"],groups:{n3:"Materi",srs:"Latihan"},primary:["home","n3","bunpo","kanji","srs"]},
-    tg2:{brand:["TG2","Tokutei Ginou 2","TG2"],groups:{bc:"Latihan soal"},primary:null}
+    tg2:{brand:["TG2","Belajar bareng YangYang","Tokutei Ginou 2"],groups:{bc:"Latihan soal"},primary:null}
   }[page];
   const btns=[...nav.querySelectorAll("button[data-tab]")];
   if(page==="n1"){ const order=["home","kelas","grammar","vocab","kanji","exam","srs","flash","quiz"]; // SRS dikelompokkan dengan latihan
