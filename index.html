@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#14040a">
-<style>html,body{background:#14040a}</style>
+<style>html,body{background:#14040a}
+/* kuis di tab baru */
+body.qsolo .hero, body.qsolo nav, body.qsolo footer, body.qsolo .n3-side, body.qsolo [data-bm], body.qsolo [data-km]{display:none!important}
+body.qsolo main{max-width:900px!important;margin:0 auto;padding:22px 16px 60px!important}
+body.qsolo .n3-layout{grid-template-columns:1fr!important}
+.qs-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 16px;font-size:17px}
+</style>
 <title>N1 Dojo — Belajar JLPT N1 bareng YangYang</title>
 <meta name="description" content="Belajar JLPT N1 gratis: tata bahasa, kosakata, kanji, flashcard, dan kuis dengan penjelasan Bahasa Indonesia.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23c8372d'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>一</text></svg>">
@@ -2006,6 +2012,24 @@ setInterval(()=>{ if(SY.token && document.visibilityState==="visible") syncNow(t
   document.querySelectorAll("#settings .chips .chip").forEach(c=>c.addEventListener("click",()=>UX.toast("Pengaturan disimpan")));
   const sn=document.getElementById("sync-now"); if(sn) sn.onclick=()=>UX.busy(sn,{loading:"Menyinkronkan…",ok:"Tersinkron",fail:"Gagal sinkron",toastOk:"Progres tersinkron"},()=>syncNow(true));
   const sc=document.getElementById("sync-connect"); if(sc) sc.onclick=()=>{ const i=document.getElementById("sync-token"), t=i.value; if(!t.trim()) return UX.toast("Tempel token dulu","err"); i.value=""; UX.busy(sc,{loading:"Menghubungkan…",ok:"Terhubung",fail:"Gagal",toastOk:"Terhubung ke GitHub"},()=>syConnect(t)); };
+})();
+
+(function(){
+  const qz=new URLSearchParams(location.search).get("qz"), url=m=>location.pathname+"?qz="+m+"#quiz", g=go;
+  if(qz){
+    document.body.classList.add("qsolo"); document.title="Kuis — N1 Dojo";
+    const sec=document.getElementById("quiz"), bar=document.createElement("div"); bar.className="qs-bar";
+    bar.innerHTML='<b>🎯 Kuis JLPT N1</b><button class="chip">✕ Tutup</button>';
+    const h=sec.querySelector("h2"); if(h) h.hidden=true; sec.insertBefore(bar,sec.firstChild);
+    bar.querySelector("button").onclick=()=>{ window.close(); setTimeout(()=>{ location.href=location.pathname; },150); };
+    g("quiz");
+    if(qz==="miss" && Object.keys(S.miss).length>=4){ Q.cat="miss"; Q.mode="mean"; startQuiz(); }
+  } else {
+    go=function(t){ if(t==="quiz"){ window.open(url("main"),"_blank"); return; } g(t); };
+    if(document.getElementById("quiz").classList.contains("on")) g("home");
+    const qr=document.getElementById("quick-review");
+    if(qr) qr.onclick=()=>{ if(Object.keys(S.miss).length<4){ UX.toast("Belum cukup data salah, kerjakan kuis dulu","info"); return window.open(url("main"),"_blank"); } window.open(url("miss"),"_blank"); };
+  }
 })();
 </script>
 </body>
