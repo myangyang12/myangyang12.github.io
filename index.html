@@ -461,6 +461,7 @@ section{animation:secIn var(--d3) var(--ez)!important}
 }
 :root{--boot-bg:#14040a;--boot-ac:#ff6b5e;--modal-bg:#2a0d13}
 </style>
+<link rel="stylesheet" href="srs/srs.css?v=1">
 </head>
 <body>
 <div id="boot" role="progressbar" aria-label="Memuat"><div class="boot-in"><div class="boot-mark">一</div><div class="boot-bar"><i></i></div><div class="boot-t" id="boot-t">JLPT N1</div></div></div>
@@ -517,6 +518,7 @@ section{animation:secIn var(--d3) var(--ez)!important}
   <button data-tab="exam"><span class="ic">📝</span><span>Soal JLPT</span></button>
   <button data-tab="flash"><span class="ic">🃏</span><span>Flashcard</span></button>
   <button data-tab="quiz"><span class="ic">🎯</span><span>Kuis</span></button>
+  <button data-tab="srs"><span class="ic">🧠</span><span>Review SRS</span></button>
   <button class="nav-exit" id="nav-exit" title="Keluar"><span class="ic">✕</span><span>Keluar</span></button>
 </div></nav>
 
@@ -2049,6 +2051,32 @@ setInterval(()=>{ if(SY.token && document.visibilityState==="visible") syncNow(t
   document.addEventListener("change",e=>{ if(e.target.id!=="kq-dsel") return; setMode(+e.target.value);
     if(KQ&&KQ.phase==="ask"){ clearTimeout(KQ.t); KQ.queue.unshift(KQ.cur); kqNext(KELAS.find(k=>k.day===KL.day)); } renderKelas(); });
 })();
+</script>
+<script src="srs/srs.js?v=1"></script>
+<script>
+window.SRS_CFG={key:"srs_n1_v1",title:"JLPT N1",fsrsUrl:"srs/ts-fsrs.umd.js?v=601",dataUrl:"srs/data-n1.json?v=1",home:location.pathname,
+  decks:[["all","Semua"],["kelas","Kelas"],["soal","Soal JLPT"],["list","Daftar 2.699"]],
+  words(){ const out=[],map={}; const add=(tag,w,r,m,ex,ext)=>{ if(!w) return; const id=w+"・"+r, o=map[id]; if(o){ if(!o.tags.includes(tag)) o.tags.push(tag); if(!o.ex&&ex){ o.ex=ex; o.ext=ext; } return; } out.push(map[id]={id,w,r,m,ex,ext,tag,tags:[tag]}); };
+    KELAS.forEach(k=>(k.vocab||[]).forEach(v=>add("kelas",v.w,v.r,v.m,v.ex,v.ext)));
+    XV.forEach(x=>add("soal",x.b||x.w,x.r,x.m,x.ex)); XK.forEach(x=>add("soal",x.w,x.r,x.m,x.ex));
+    VOCAB.forEach(v=>add("list",v.w,v.r,v.m)); return out; },
+  say:t=>say(t),
+  translate:async jp=>{ const c=trCache(jp); if(c) return c; const r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=id&dt=t&q="+encodeURIComponent(jp)); if(!r.ok) throw 0; const j=await r.json(); const t=j[0].map(x=>x[0]).join(""); trSave(jp,t); return t; } };
+(function(){
+  const CFG=window.SRS_CFG; if(!CFG||!window.SRSApp) return;
+  const url=()=>location.pathname+"?srs=1";
+  if(new URLSearchParams(location.search).get("srs")){ SRSApp.open(CFG); return; }
+  const g=go; go=function(t){ if(t==="srs"){ window.open(url(),"_blank"); return; } g(t); };
+  const home=document.getElementById("home"); if(!home) return;
+  const box=document.createElement("div"); box.className="srs-mini reveal in-view"; home.insertBefore(box,home.firstChild);
+  const draw=()=>{ let s; try{ s=SRSApp.summary(CFG); }catch(e){ return; }
+    const due=s.r.due+s.m.due+s.c.due+s.r.lrn+s.m.lrn+s.c.lrn, nw=s.r.new+s.m.new+s.c.new, bl=s.r.backlog+s.m.backlog+s.c.backlog;
+    box.innerHTML=`<div><b>🧠 Review SRS hari ini</b><div class="sm"><span><em>${due}</em> review jatuh tempo</span><span><em>${nw}</em> kata baru</span>${bl>due?`<span>📦 ${bl-due} tertunda</span>`:""}</div></div><button class="btn" id="srs-open">${due+nw?"Mulai review →":"Buka progres SRS"}</button>`;
+    box.querySelector("#srs-open").onclick=()=>window.open(url(),"_blank"); };
+  draw(); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") draw(); });
+  window.addEventListener("storage",e=>{ if(e.key===CFG.key) draw(); });
+})();
+
 </script>
 </body>
 </html>

@@ -388,7 +388,8 @@ body.fsfull nav{display:none!important}
 .dp.full{border-color:rgba(60,200,140,.6)}
 @media(max-width:480px){.dprog{grid-template-columns:repeat(4,1fr)}}
 
-#n3nav .in button{flex:0 0 calc((100% - 30px)/4);max-width:220px}
+#n3nav .in button{flex:0 0 calc((100% - 40px)/5);max-width:200px}
+@media(max-width:520px){#n3nav .in{gap:6px}#n3nav .in button{flex-basis:calc((100% - 24px)/5);font-size:11px;padding:10px 2px}}
 .bp-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
 .bp-card{margin-bottom:16px;padding:18px 20px}
 .bp-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -541,6 +542,7 @@ section{animation:secIn var(--d3) var(--ez)!important}
 }
 :root{--boot-bg:#060d24;--boot-ac:#7c9bff;--modal-bg:#121c3d}
 </style>
+<link rel="stylesheet" href="srs/srs.css?v=1">
 </head>
 <body>
 <div id="boot" role="progressbar" aria-label="Memuat"><div class="boot-in"><div class="boot-mark">三</div><div class="boot-bar"><i></i></div><div class="boot-t" id="boot-t">JLPT N3</div></div></div>
@@ -567,6 +569,7 @@ section{animation:secIn var(--d3) var(--ez)!important}
   <button data-tab="n3"><span class="ic">📗</span><span>Kosakata</span></button>
   <button data-tab="bunpo"><span class="ic">📘</span><span>Bunpo</span></button>
   <button data-tab="kanji"><span class="ic">🈷️</span><span>Kanji</span></button>
+  <button data-tab="srs"><span class="ic">🧠</span><span>Review SRS</span></button>
   <button class="nav-exit" id="nav-exit" title="Keluar dari mode fokus"><span class="ic">✕</span><span>Keluar</span></button>
 </div></nav>
 
@@ -1093,6 +1096,27 @@ else go(["#n3","#bunpo","#kanji"].includes(location.hash)?location.hash.slice(1)
   document.addEventListener("change",e=>{ if(e.target.id!=="kq-dsel") return; setMode(+e.target.value);
     if(KQ&&KQ.phase==="ask"){ clearTimeout(KQ.t); KQ.queue.unshift(KQ.cur); kqNext(dayV(N3.day)); } render(); });
 })();
+</script>
+<script src="srs/srs.js?v=1"></script>
+<script>
+window.SRS_CFG={key:"srs_n3_v1",title:"JLPT N3",fsrsUrl:"srs/ts-fsrs.umd.js?v=601",dataUrl:"srs/data-n3.json?v=1",home:location.pathname,
+  words(){ const seen=new Set(); return N3V.filter(v=>{ const id=v.w+"・"+v.r; if(seen.has(id)) return false; seen.add(id); return true; }).map(v=>({id:v.w+"・"+v.r,w:v.w,r:v.r,m:v.m,ex:v.ex,ext:v.ext,tag:"d"+v.d})); },
+  say:t=>say(t), translate:null };
+(function(){
+  const CFG=window.SRS_CFG; if(!CFG||!window.SRSApp) return;
+  const url=()=>location.pathname+"?srs=1";
+  if(new URLSearchParams(location.search).get("srs")){ SRSApp.open(CFG); return; }
+  const g=go; go=function(t){ if(t==="srs"){ window.open(url(),"_blank"); return; } g(t); };
+  const home=document.getElementById("home"); if(!home) return;
+  const box=document.createElement("div"); box.className="srs-mini reveal in-view"; home.insertBefore(box,home.firstChild);
+  const draw=()=>{ let s; try{ s=SRSApp.summary(CFG); }catch(e){ return; }
+    const due=s.r.due+s.m.due+s.c.due+s.r.lrn+s.m.lrn+s.c.lrn, nw=s.r.new+s.m.new+s.c.new, bl=s.r.backlog+s.m.backlog+s.c.backlog;
+    box.innerHTML=`<div><b>🧠 Review SRS hari ini</b><div class="sm"><span><em>${due}</em> review jatuh tempo</span><span><em>${nw}</em> kata baru</span>${bl>due?`<span>📦 ${bl-due} tertunda</span>`:""}</div></div><button class="btn" id="srs-open">${due+nw?"Mulai review →":"Buka progres SRS"}</button>`;
+    box.querySelector("#srs-open").onclick=()=>window.open(url(),"_blank"); };
+  draw(); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") draw(); });
+  window.addEventListener("storage",e=>{ if(e.key===CFG.key) draw(); });
+})();
+
 </script>
 </body>
 </html>
