@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23c8372d'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>一</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho+B1:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f7f4ee; --bg2:#efeae1; --card:#ffffff; --ink:#1d1b18; --muted:#6f695f; --line:#e6dfd3;
@@ -267,29 +267,157 @@ body.solo main{padding-top:18px}
 @media(max-width:900px){ .launch{grid-template-columns:1fr 1fr} }
 @media(max-width:520px){ .launch{grid-template-columns:1fr} .lc{min-height:0;padding:14px} }
 body.kqon .solo-bar{display:none!important}
+
+/* ================= REDESIGN 2026-12: "Dojo malam" ================= */
+:root,[data-theme="dark"],[data-theme="light"]{--r:18px;--ease:cubic-bezier(.2,.7,.2,1)}
+html,body{overflow-x:clip}
+.btn{border-radius:14px;box-shadow:0 6px 20px -8px rgba(255,90,80,.6);transition:background .2s,transform .2s var(--ease),box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px -8px rgba(255,90,80,.75)}
+.btn.ghost{box-shadow:none}
+.btn.ghost:hover{border-color:var(--red);background:var(--red-soft)}
+.btn-lg{padding:15px 26px;font-size:16px}
+.btn:focus-visible,nav button:focus-visible,.chip:focus-visible,.lt:focus-visible,.wotd-say:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.card{border-radius:var(--r);transition:border-color .2s,transform .25s var(--ease)}
+.eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+
+/* hero */
+.hero{border-bottom:none}
+.hero::after{display:none}
+.hero .in{max-width:1080px;padding:22px 24px 10px}
+.top-r{display:flex;gap:8px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center;padding:46px 0 40px}
+.hero h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-1.6px;margin:14px 0 16px;font-weight:800}
+.hero h1 em{font-family:"Shippori Mincho B1","Noto Sans JP",serif;font-weight:800;letter-spacing:-.5px;background:linear-gradient(100deg,#ff8a7d,#ffd66b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:17px;max-width:520px;line-height:1.65}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px 26px;padding:0;margin:30px 0 0;color:var(--muted);font-size:14px}
+.hero-facts b{color:var(--ink);font-size:20px;margin-right:4px}
+.hero-facts li{position:relative}
+.hero-facts li+li::before{content:"";position:absolute;left:-14px;top:50%;width:4px;height:4px;border-radius:50%;background:var(--red);transform:translateY(-50%)}
+
+/* word of the day art */
+.wotd-art{position:relative;margin:0;aspect-ratio:1/1;max-width:400px;width:100%;justify-self:end;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 34px}
+.wotd-art::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(255,120,100,.22),rgba(60,8,14,.6) 70%);box-shadow:inset 0 0 60px rgba(0,0,0,.35),0 30px 80px -30px rgba(255,80,70,.45)}
+.enso{position:absolute;inset:0;width:100%;height:100%;color:#ff6b5e;opacity:.9;filter:drop-shadow(0 0 18px rgba(255,107,94,.45));stroke-dasharray:520;stroke-dashoffset:0;animation:draw 1.8s var(--ease) both}
+@keyframes draw{from{stroke-dashoffset:520;opacity:0}to{stroke-dashoffset:0;opacity:.9}}
+.wotd-art>*:not(.enso){position:relative}
+.wotd-tag{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--gold);margin-bottom:8px}
+.wotd-w{font-family:"Shippori Mincho B1","Noto Sans JP",serif;font-weight:800;font-size:clamp(44px,7vw,72px);line-height:1.1;overflow-wrap:anywhere;max-width:100%}
+.wotd-r{color:var(--red2);font-size:18px;margin-top:6px}
+.wotd-m{font-weight:700;font-size:16px;margin-top:4px;max-width:240px;line-height:1.4}
+.wotd-say{margin-top:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s}
+.wotd-say:hover{background:var(--red-soft);border-color:var(--red)}
+.hanko{position:absolute!important;right:6%;bottom:12%;width:52px;height:52px;border:2.5px solid #ff6b5e;color:#ff6b5e;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:15px;line-height:1;writing-mode:vertical-rl;transform:rotate(-8deg);opacity:.85}
+
+/* nav: sticky pill bar */
+nav{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--line);background:rgba(20,4,7,.72)!important;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+nav .in{max-width:1080px;padding:10px 24px;display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:6px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+nav .in::-webkit-scrollbar{display:none}
+nav .in button{flex:0 0 auto}
+nav button{flex-direction:row;gap:7px;padding:9px 15px;border-radius:99px;border:1px solid transparent;background:transparent;box-shadow:none;font-size:14px;color:var(--muted);scroll-snap-align:start;white-space:nowrap;backdrop-filter:none!important}
+nav button .ic{font-size:16px}
+nav button:hover{transform:none;color:var(--ink);background:var(--bg2);border-color:transparent}
+nav button.on{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 6px 18px -8px rgba(255,90,80,.8)}
+@media(max-width:480px){nav .in{padding:8px 12px}nav button{font-size:13px;padding:8px 12px}nav button .ic{font-size:15px}}
+
+main{max-width:1080px;padding:34px 24px 80px}
+h2{font-size:26px;letter-spacing:-.6px}
+
+/* home: stat band (bukan kartu) */
+.statband{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:34px}
+.sb{padding:18px 20px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.sb+.sb{border-left:1px solid var(--line)}
+.sb .lbl{font-size:12.5px;color:var(--muted);font-weight:600}
+.sb b{font-size:28px;line-height:1.1;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.sb b small{font-size:14px;color:var(--muted);font-weight:600;letter-spacing:0}
+.sb .ring{margin-top:6px;height:5px}
+.sb .sub{font-size:11.5px;color:var(--muted)}
+.home-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:30px;align-items:start;margin-bottom:34px}
+.cal-card{padding:22px}
+.home-side{display:flex;flex-direction:column;gap:26px;padding-top:4px}
+.side-block h3,.duo-col h3{font-size:15px;margin-bottom:14px}
+.cta-band{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:30px 32px;border-radius:24px;margin-bottom:34px;background:linear-gradient(120deg,rgba(255,107,94,.22),rgba(255,214,107,.08) 60%,rgba(255,107,94,.05));border:1px solid rgba(255,140,120,.28)}
+.cta-band::after{content:"練習";position:absolute;right:-10px;bottom:-40px;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:150px;line-height:1;color:#fff;opacity:.04;pointer-events:none}
+.cta-band h3{font-size:clamp(20px,2.6vw,26px);margin:6px 0 6px;letter-spacing:-.4px}
+.cta-band p{margin:0;color:var(--muted);font-size:14px;max-width:440px}
+.cta-btns{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.duo-col{padding:24px 26px 6px 0;min-width:0}
+.duo-col+.duo-col{padding-left:26px;border-left:1px solid var(--line)}
+.chart .bar{background:linear-gradient(180deg,#ff8a7d,#c8372d)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.in-view{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:10px;padding:30px 0 30px}
+  .wotd-art{justify-self:center;max-width:320px}
+  .statband{grid-template-columns:repeat(2,1fr)}
+  .sb:nth-child(odd){border-left:none}.sb:nth-child(n+3){border-top:1px solid var(--line)}
+  .sb:last-child{grid-column:span 2}
+  .home-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .hero .in{padding:16px 16px 6px} main{padding:24px 16px 60px}
+  .hero p{font-size:15.5px}
+  .cta .btn-lg{flex:1;text-align:center}
+  .cta-band{padding:22px 20px}
+  .cta-btns{width:100%}.cta-btns .btn{flex:1}
+  .duo{grid-template-columns:1fr}.duo-col{padding:20px 0 6px}.duo-col+.duo-col{padding-left:0;border-left:none;border-top:1px solid var(--line)}
+  .sb{padding:14px 12px}.sb b{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
 <canvas id="fw" aria-hidden="true"></canvas>
 
-<div class="hero"><div class="in">
+<header class="hero"><div class="in">
   <div class="top">
-    <div class="lang-tabs">
+    <div class="lang-tabs" aria-label="Pilih level">
       <a class="lt on" href="index.html">🇯🇵 <span>JLPT N1</span></a>
       <a class="lt" href="n3.html">🔰 <span>JLPT N3</span></a>
       <a class="lt" href="tg2.html">🏭 <span>TG2</span></a>
     </div>
-    <div style="display:flex;gap:8px;align-items:center">
+    <div class="top-r">
       <div class="credit">Created by<br><b>Maulana Yangyang</b></div>
       <button class="icon-btn" id="theme-btn" title="Ganti tema">🌙</button>
-      <button class="icon-btn" id="settings-btn" title="Pengaturan">⚙️</button>
+      <button class="icon-btn" id="settings-btn" title="Pengaturan" aria-label="Pengaturan">⚙️</button>
     </div>
   </div>
-  <h1>Taklukkan <em>JLPT N1</em><br>sedikit demi sedikit.</h1>
-  <p>50 pola tata bahasa dan 2.699 kosakata/kanji N1 dengan arti Bahasa Indonesia, plus flashcard, kuis, audio, dan pelacak progres.</p>
-</div></div>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow jp">日本語能力試験 ・ 最上級</span>
+      <h1>Taklukkan <em>JLPT N1</em>,<br>sedikit demi sedikit.</h1>
+      <p>Tata bahasa, kosakata, dan kanji N1 dengan penjelasan Bahasa Indonesia. Belajar 15 menit sehari, progresmu tersimpan otomatis.</p>
+      <div class="cta">
+        <button class="btn btn-lg" data-go="kelas">Mulai belajar <span aria-hidden="true">→</span></button>
+        <button class="btn ghost btn-lg" data-go="quiz">Kuis 10 soal</button>
+      </div>
+      <ul class="hero-facts">
+        <li><b>50</b> pola tata bahasa</li>
+        <li><b>2.699</b> kosakata &amp; kanji</li>
+        <li><b>SRS</b> hafalan pintar</li>
+      </ul>
+    </div>
+    <figure class="wotd-art" aria-label="Kata hari ini">
+      <svg class="enso" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 18c46 0 82 35 82 80s-34 84-80 84c-47 0-84-36-84-82 0-35 21-63 52-75" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg>
+      <figcaption class="wotd-tag">✨ Kata hari ini</figcaption>
+      <div class="wotd-w jp" id="wotd-w"></div>
+      <div class="wotd-r jp" id="wotd-r"></div>
+      <div class="wotd-m" id="wotd-m"></div>
+      <div class="jp muted" id="wotd-e" hidden></div>
+      <button class="wotd-say" id="wotd-say" title="Dengarkan" aria-label="Dengarkan pengucapan">🔊 Dengarkan</button>
+      <span class="hanko jp" aria-hidden="true">一級</span>
+    </figure>
+  </div>
+</div></header>
 
-<nav><div class="in">
+<nav aria-label="Menu utama"><div class="in">
   <button data-tab="home" class="on"><span class="ic">🏠</span><span>Beranda</span></button>
   <button data-tab="kelas"><span class="ic">🏫</span><span>Kelas</span></button>
   <button data-tab="grammar"><span class="ic">📘</span><span>Tata Bahasa</span></button>
@@ -298,21 +426,22 @@ body.kqon .solo-bar{display:none!important}
   <button data-tab="exam"><span class="ic">📝</span><span>Soal JLPT</span></button>
   <button data-tab="flash"><span class="ic">🃏</span><span>Flashcard</span></button>
   <button data-tab="quiz"><span class="ic">🎯</span><span>Kuis</span></button>
-  <button class="nav-exit" id="nav-exit" title="Keluar dari mode fokus"><span class="ic">✕</span><span>Keluar</span></button>
+  <button class="nav-exit" id="nav-exit" title="Keluar"><span class="ic">✕</span><span>Keluar</span></button>
 </div></nav>
 
 <main>
 <!-- HOME -->
 <section id="home" class="on">
-  <div class="grid g4" style="margin-bottom:14px">
-    <div class="card stat"><b id="st-streak">0</b><div class="lbl">🔥 Hari beruntun</div></div>
-    <div class="card stat"><b id="st-today">0 / 20</b><div class="lbl">⚡ Target hari ini</div><div class="ring"><span id="st-today-bar" style="background:var(--gold)"></span></div></div>
-    <div class="card stat"><b id="st-total">0%</b><div class="lbl">🎓 Total dikuasai</div><div class="ring"><span id="st-total-bar" style="background:var(--green)"></span></div></div>
-    <div class="card stat"><b id="st-best">–</b><div class="lbl">🏆 Skor kuis terbaik</div></div>
-    <div class="card stat stat-time"><b id="st-time">0 / 30 mnt</b><div class="lbl">⏱️ Waktu kuis hari ini</div><div class="ring"><span id="st-time-bar" style="background:var(--blue)"></span></div><div class="lbl" id="st-time-sub" style="margin-top:6px"></div></div>
+  <div class="statband reveal">
+    <div class="sb"><span class="lbl">🔥 Hari beruntun</span><b id="st-streak">0</b></div>
+    <div class="sb"><span class="lbl">⚡ Target hari ini</span><b id="st-today">0 / 20</b><div class="ring"><span id="st-today-bar" style="background:var(--gold)"></span></div></div>
+    <div class="sb"><span class="lbl">🎓 Total dikuasai</span><b id="st-total">0%</b><div class="ring"><span id="st-total-bar" style="background:var(--green)"></span></div></div>
+    <div class="sb"><span class="lbl">🏆 Skor kuis terbaik</span><b id="st-best">–</b></div>
+    <div class="sb"><span class="lbl">⏱️ Waktu kuis hari ini</span><b id="st-time">0 / 30 mnt</b><div class="ring"><span id="st-time-bar" style="background:var(--blue)"></span></div><div class="sub" id="st-time-sub"></div></div>
   </div>
 
-    <div class="card" style="margin-bottom:14px">
+  <div class="home-grid">
+    <div class="card cal-card reveal">
     <div class="cal-top">
       <h3 style="margin:0">📅 Kalender belajar bahasa Jepang</h3>
       <div class="cal-nav"><button class="mini" id="cal-prev">‹</button><b id="cal-title"></b><button class="mini" id="cal-next">›</button><button class="chip" id="cal-today">Hari ini</button></div>
@@ -321,46 +450,35 @@ body.kqon .solo-bar{display:none!important}
     <div class="cal-legend" style="margin-top:10px">Sedikit <i></i><i class="cal-d l1" style="aspect-ratio:auto;padding:0"></i><i class="cal-d l2" style="aspect-ratio:auto;padding:0"></i><i class="cal-d l3" style="aspect-ratio:auto;padding:0"></i><i class="cal-d l4" style="aspect-ratio:auto;padding:0"></i> Banyak · 🎯 = target waktu kuis tercapai</div>
     <div class="cal-sum" id="cal-sum"></div>
     <div class="cal-detail" id="cal-detail"></div>
+    </div>
+    <aside class="home-side reveal">
+      <div class="side-block"><h3>Progres per kategori</h3><div id="cat-progress"></div></div>
+      <div class="side-block"><h3>Aktivitas 7 hari terakhir</h3><div class="week" id="week"></div></div>
+    </aside>
   </div>
-<div class="card" style="margin-bottom:14px">
-    <div class="item-h"><span class="pill">✨ Kata hari ini</span><button class="mini" id="wotd-say" title="Dengarkan">🔊</button></div>
-    <div class="wotd" style="margin-top:12px">
-      <div class="big jp" id="wotd-w"></div>
-      <div>
-        <div class="jp" style="color:var(--red);font-size:18px" id="wotd-r"></div>
-        <div style="font-weight:700;font-size:18px" id="wotd-m"></div>
-        <div class="jp muted" id="wotd-e"></div>
-      </div>
+
+  <div class="cta-band reveal">
+    <div class="cta-copy">
+      <span class="eyebrow">🚀 Mulai cepat</span>
+      <h3>Punya 5 menit? Langsung latihan.</h3>
+      <p>Tekan 🔊 untuk dengar pengucapan, ⭐ untuk favorit, dan ✓ kalau sudah hafal.</p>
+    </div>
+    <div class="cta-btns">
+      <button class="btn btn-lg" data-go="quiz">Kuis 10 soal</button>
+      <button class="btn ghost" data-go="flash">Flashcard</button>
+      <button class="btn ghost" id="quick-review">Ulangi yang salah</button>
     </div>
   </div>
 
-  <div class="grid g2" style="margin-bottom:14px">
-    <div class="card">
-      <h3>Progres per kategori</h3>
-      <div id="cat-progress"></div>
-    </div>
-    <div class="card">
-      <h3>Aktivitas 7 hari terakhir</h3>
-      <div class="week" id="week"></div>
-      <h3 style="margin-top:18px">Riwayat skor kuis</h3>
+  <div class="duo reveal">
+    <div class="duo-col">
+      <h3>📈 Riwayat skor kuis</h3>
       <div class="chart" id="chart"></div>
       <div class="muted small" id="chart-empty">Belum ada kuis. Coba di tab Kuis!</div>
     </div>
-  </div>
-
-  <div class="grid g2">
-    <div class="card">
+    <div class="duo-col">
       <h3>😵 Paling sering salah</h3>
       <div id="hard-list" class="small"></div>
-    </div>
-    <div class="card">
-      <h3>🚀 Mulai cepat</h3>
-      <div class="row" style="justify-content:flex-start">
-        <button class="btn" data-go="quiz">Kuis 10 soal</button>
-        <button class="btn ghost" data-go="flash">Flashcard</button>
-        <button class="btn ghost" id="quick-review">Ulangi yang salah</button>
-      </div>
-      <p class="muted small" style="margin-bottom:0">Tips: tekan 🔊 untuk mendengar pengucapan, ⭐ untuk menandai favorit, dan ✓ kalau sudah hafal.</p>
     </div>
   </div>
 </section>
@@ -730,7 +848,7 @@ function go(tab){
   $$("main section").forEach(s => s.classList.toggle("on", s.id===tab));
   if(tab==="quiz" && !Q.active) renderQuizSetup();
   history.replaceState(null,"","#"+tab);
-  const m=document.querySelector("main"); if(window.scrollY>m.offsetTop) window.scrollTo({top:m.offsetTop-10});
+  const m=document.querySelector("main"), nh=(document.querySelector("nav")||{}).offsetHeight||0; if(window.scrollY>m.offsetTop-nh) window.scrollTo({top:m.offsetTop-nh-6});
 }
 $$("nav button").forEach(b => b.onclick = () => go(b.dataset.tab));
 $("#settings-btn").onclick = () => go("settings");
@@ -1745,6 +1863,12 @@ setInterval(()=>{ if(SY.token && document.visibilityState==="visible") syncNow(t
   document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ rockets=[]; parts=[]; } });
   requestAnimationFrame(frame);
 })();
+</script>
+<script>
+(function(){ const els=document.querySelectorAll(".reveal");
+  if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){ els.forEach(e=>e.classList.add("in-view")); return; }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in-view"); io.unobserve(e.target); } }),{threshold:.08,rootMargin:"0px 0px -40px 0px"});
+  els.forEach(e=>io.observe(e)); })();
 </script>
 </body>
 </html>
