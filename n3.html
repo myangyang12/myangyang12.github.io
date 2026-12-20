@@ -11,6 +11,12 @@ body.qsolo .hero, body.qsolo nav, body.qsolo footer, body.qsolo .n3-side, body.q
 body.qsolo main{max-width:900px!important;margin:0 auto!important;padding:22px 16px 60px!important}
 body.qsolo .n3-layout{grid-template-columns:1fr!important}
 .qs-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 16px;font-size:17px}
+
+/* pilihan arah kuis SRS */
+.kq-dir{width:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.kq-dir .lb{font-size:12px;color:var(--muted);font-weight:700;margin-right:2px}
+.kq-r{display:flex;gap:8px;align-items:center}
+#kq-dsel{padding:6px 10px;border-radius:99px;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:180px}
 </style>
 <title>N3 Dojo — Belajar JLPT N3 bareng YangYang</title>
 <meta name="description" content="Belajar JLPT N3: tata bahasa, kosakata, kanji, dan latihan soal dengan penjelasan Bahasa Indonesia.">
@@ -732,7 +738,12 @@ const srsSave=()=>{ try{ localStorage.setItem("n3k_srs_v1",JSON.stringify(SRS));
 const srsKey=v=>`d${v.d}:${v.w}`;
 const dayV=d=>N3V.filter(v=>v.d===d);
 function srsStats(V){ const now=Date.now(); let nw=0,due=0,next=Infinity; V.forEach(v=>{ const c=SRS[srsKey(v)]; if(!c) nw++; else if(c.due<=now) due++; else next=Math.min(next,c.due); }); return {nw,due,next}; }
-const KQ_DIRS=[["w","r","Kanji → Furigana","Bagaimana cara bacanya?"],["r","w","Furigana → Kanji","Kanji yang benar?"],["m","w","Arti → Kanji","Kanji untuk arti ini?"],["w","m","Kanji → Arti","Apa artinya?"],["r","m","Furigana → Arti","Apa artinya?"],["m","r","Arti → Furigana","Bagaimana cara bacanya?"]];
+const KQ_OPTS=[[0,"Kanji → Hiragana ⭐"],[3,"Kanji → Arti"],[2,"Arti → Kanji"],[4,"Hiragana → Arti"],[5,"Arti → Hiragana"]];
+let KQ_MODE=+(localStorage.getItem("srs_dir_v1")||0); if(!KQ_OPTS.some(o=>o[0]===KQ_MODE)) KQ_MODE=0;
+const kqDirFor=v=>(!v.r||v.w===v.r)?((KQ_MODE===2||KQ_MODE===5)?2:3):KQ_MODE;
+const kqDirChips=()=>`<div class="kq-dir"><span class="lb">Arah soal:</span>${KQ_OPTS.map(([i,l])=>`<button class="chip ${KQ_MODE===i?"on":""}" data-kqd="${i}">${l}</button>`).join("")}</div>`;
+const kqDirSel=()=>`<select id="kq-dsel" aria-label="Arah soal">${KQ_OPTS.map(([i,l])=>`<option value="${i}" ${KQ_MODE===i?"selected":""}>${l}</option>`).join("")}</select>`;
+const KQ_DIRS=[["w","r","Kanji → Hiragana","Bagaimana cara bacanya?"],["r","w","Hiragana → Kanji","Kanji yang benar?"],["m","w","Arti → Kanji","Kanji untuk arti ini?"],["w","m","Kanji → Arti","Apa artinya?"],["r","m","Hiragana → Arti","Apa artinya?"],["m","r","Arti → Hiragana","Bagaimana cara bacanya?"]];
 const shuf=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 /* pilihan pengecoh: utamakan kata dari hari yang sama, tambah dari seluruh daftar bila kurang */
 function distract(V,cur,f){ const seen=new Set([cur[f]]), out=[]; for(const v of [...shuf(V),...shuf(N3V)]){ if(out.length>=3) break; if(v!==cur&&!seen.has(v[f])&&(f!=="w"||v.w!==v.r)){ seen.add(v[f]); out.push(v); } } return out; }
@@ -740,12 +751,12 @@ let KQ=null;
 function kqStart(V){ const now=Date.now(); let q=V.filter(v=>{ const c=SRS[srsKey(v)]; return !c||c.due<=now; }); const extra=!q.length; if(extra) q=V.slice();
   KQ={queue:shuf(q),done:0,ok:0,wrong:new Set(),hits:new Map(),fresh:new Set(q.filter(v=>!SRS[srsKey(v)])),extra,dir:-1,note:""}; kqNext(V); }
 function kqNext(V){ if(!KQ.queue.length){ KQ.phase="end"; return; } KQ.cur=KQ.queue.shift(); KQ.phase="ask"; KQ.pick=null;
-  const ds=(KQ.cur.w===KQ.cur.r?[2,3]:[0,1,2,3,4,5]).filter(i=>i!==KQ.dir||KQ.cur.w===KQ.cur.r); KQ.dir=ds[Math.floor(Math.random()*ds.length)];
+  KQ.dir=kqDirFor(KQ.cur);
   KQ.opts=shuf([KQ.cur,...distract(V,KQ.cur,KQ_DIRS[KQ.dir][1])]); }
 function kqView(V){
   if(KQ.phase==="end"){ const st=srsStats(V); return `<div class="card" style="text-align:center;padding:28px 20px"><div style="font-size:42px">🎉</div><h3 style="margin:8px 0 4px">Sesi selesai</h3><div class="muted">${KQ.ok} benar dari ${KQ.done} jawaban · semua kata sudah dijawab benar</div><div class="muted small" style="margin-top:6px">${st.next<Infinity?"Ulasan berikutnya: "+new Date(st.next).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}):""}</div><div class="row" style="margin-top:14px;justify-content:center"><button class="btn ghost" id="kq-exit">← Kembali ke daftar</button></div></div>`; }
   const v=KQ.cur, c=SRS[srsKey(v)], ans=KQ.phase==="show", right=KQ.pick===v, D=KQ_DIRS[KQ.dir];
-  return `<div class="q-meta"><span>${KQ.extra?"Latihan ekstra":"Ulasan SRS"} · sisa ${KQ.queue.length+1} · ✅ ${KQ.ok} / ${KQ.done}</span><button class="chip" id="kq-exit">✕ Selesai</button></div>
+  return `<div class="q-meta"><span>${KQ.extra?"Latihan ekstra":"Ulasan SRS"} · sisa ${KQ.queue.length+1} · ✅ ${KQ.ok} / ${KQ.done}</span><span class="kq-r">${kqDirSel()}<button class="chip" id="kq-exit">✕ Selesai</button></span></div>
   <div class="card" style="text-align:center"><div class="muted small">${c?`Ulasan ke-${c.reps+1}`:"Kata baru"}</div><div style="margin-top:6px"><span class="pill b">${D[2]}</span></div><div class="q-prompt ${D[0]==="m"?"":"jp"}" style="${D[0]==="m"?"font-size:clamp(20px,4.5vw,28px)":""}">${esc(v[D[0]])}</div><div class="q-sub">${ans?`<span class="jp" style="font-weight:700">${esc(v.w)}</span>${rdShow(v)?` · <span class="jp" style="color:var(--red);font-weight:700">${esc(v.r)}</span>`:""} · ${esc(v.m)}`:D[3]}</div>
   <div class="opts">${KQ.opts.map((o,j)=>`<button class="opt ${ans?(o===v?"ok":o===KQ.pick?"ng":""):""}" data-kqo="${j}" ${ans?"disabled":""}><span class="${D[1]==="m"?"":"jp"}" style="${D[1]==="w"?"font-size:20px;font-weight:700":""}">${esc(o[D[1]])}</span></button>`).join("")}</div>
   ${ans?`<div class="feedback show" style="text-align:left"><b>${right?"✅ Benar!":"❌ Kurang tepat."}</b> ${esc(v.w)}（${esc(v.r)}）= ${esc(v.m)}${v.ex?`<div class="jp" style="margin-top:6px">${esc(v.ex)}</div><div class="muted small">${esc(v.ext)}</div>`:""}<div class="small" style="margin-top:8px;color:var(--muted)">${KQ.note}</div></div>
@@ -782,7 +793,7 @@ function render(){ queueMicrotask(()=>{ document.body.classList.toggle("kqon",N3
       <div class="row" style="justify-content:center"><button class="btn ghost" id="fc-prev">←</button><button class="btn ghost" id="fc-next">→</button></div></div>`; }
   } else if(N3.tab==="vocab" && KQ){ h+=kqView(V);
   } else if(N3.tab==="vocab"){ const st=srsStats(V);
-    h+=`<div class="card" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><b>🧠 Hafalan dengan SRS</b><div class="muted small">Baru: <b>${st.nw}</b> · Jatuh tempo: <b>${st.due}</b>${!st.nw&&!st.due&&st.next<Infinity?" · berikutnya "+new Date(st.next).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}):""}</div></div><button class="btn" id="kq-start">▶ Mulai Kuis</button></div>`;
+    h+=`<div class="card" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><b>🧠 Hafalan dengan SRS</b><div class="muted small">Baru: <b>${st.nw}</b> · Jatuh tempo: <b>${st.due}</b>${!st.nw&&!st.due&&st.next<Infinity?" · berikutnya "+new Date(st.next).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}):""}</div></div><button class="btn" id="kq-start">▶ Mulai Kuis</button>${kqDirChips()}</div>`;
     h+=V.map((v,i)=>`<div class="item"><div class="item-h"><div><span class="t jp">${esc(v.w)}</span>${rdShow(v)?`<span class="rd jp">${esc(v.r)}</span>`:""}</div><span class="muted small">${i+1}</span></div><div class="mean">${esc(v.m)}</div>${altHtml(v)}${exHtml(v,"ex")}</div>`).join("");
   } else { if(!QZ||QZ.day!==N3.day) qzBuild(V);
     const done=Object.keys(QZ.ans).length, ok=QZ.items.filter((q,i)=>QZ.ans[i]!==undefined&&q.opts[QZ.ans[i]]===q.v).length;
@@ -1074,6 +1085,13 @@ else go(["#n3","#bunpo","#kanji"].includes(location.hash)?location.hash.slice(1)
 (function(){
   const _g=go; go=function(t){ _g(t); UX.enter(document.getElementById(t)); };
   [["#n3-toggle",".n3-side"],["#bp-toggle","#bp-side"],["#kj-toggle","#kj-side"]].forEach(([b,s])=>{ const el=document.querySelector(b); if(el) el.onclick=()=>UX.toggleDrop(document.querySelector(s)); });
+})();
+
+(function(){
+  const setMode=m=>{ KQ_MODE=m; try{ localStorage.setItem("srs_dir_v1",String(m)); }catch(e){} };
+  document.addEventListener("click",e=>{ const b=e.target.closest("[data-kqd]"); if(!b) return; setMode(+b.dataset.kqd); document.querySelectorAll("[data-kqd]").forEach(x=>x.classList.toggle("on",x===b)); UX.toast("Arah soal: "+b.textContent.replace(" ⭐","")); });
+  document.addEventListener("change",e=>{ if(e.target.id!=="kq-dsel") return; setMode(+e.target.value);
+    if(KQ&&KQ.phase==="ask"){ clearTimeout(KQ.t); KQ.queue.unshift(KQ.cur); kqNext(dayV(N3.day)); } render(); });
 })();
 </script>
 </body>
