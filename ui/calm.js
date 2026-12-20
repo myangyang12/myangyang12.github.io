@@ -28,6 +28,9 @@ function init(){
   }
   apply();
 
+  /* --- beranda: "Review SRS hari ini" jadi hal pertama yang terlihat --- */
+  const mini=document.querySelector(".srs-mini"), top=document.querySelector(".hero .top");
+  if(mini&&top){ top.insertAdjacentElement("afterend",mini); mini.classList.add("in-hero"); }
   /* --- navigasi: grup (desktop) & menu bawah (HP) --- */
   const nav=document.querySelector("nav .in"); if(!nav) return;
   const page=/n3\.html/.test(location.pathname)?"n3":/tg2\.html/.test(location.pathname)?"tg2":"n1";

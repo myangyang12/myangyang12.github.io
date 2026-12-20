@@ -216,7 +216,7 @@ html[data-ui="calm"] .nav-exit{display:none!important}
 /* ---- desktop: sidebar ---- */
 @media(min-width:1024px){
   html[data-ui="calm"] body{padding-left:var(--side)}
-  html[data-ui="calm"] nav{position:fixed!important;left:0;top:0;bottom:0;width:var(--side);z-index:50;border-right:1px solid var(--line)!important;border-bottom:0!important;overflow-y:auto}
+  html[data-ui="calm"] nav{position:fixed!important;left:0;top:0;bottom:0;width:var(--side);z-index:50!important;border-right:1px solid var(--line)!important;border-bottom:0!important;overflow-y:auto}
   html[data-ui="calm"] nav .in{max-width:none!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;padding:18px 12px 24px!important;overflow:visible!important}
   html[data-ui="calm"] nav .in button{flex:none!important;max-width:none!important;width:100%;flex-direction:row!important;justify-content:flex-start!important;gap:12px!important;padding:0 14px!important;min-height:44px;border-radius:10px!important;font-size:15px!important}
   html[data-ui="calm"] nav .in button .ic{font-size:18px!important;width:22px;text-align:center}
@@ -233,7 +233,7 @@ html[data-ui="calm"] .nav-exit{display:none!important}
 @media(max-width:1023.98px){
   .side-brand{display:none}
   html[data-ui="calm"] body{padding-bottom:calc(var(--navh) + env(safe-area-inset-bottom) + 8px)!important}
-  html[data-ui="calm"] nav{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;z-index:50;border-top:1px solid var(--line)!important;border-bottom:0!important;padding-bottom:env(safe-area-inset-bottom);transition:transform .2s ease}
+  html[data-ui="calm"] nav{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;z-index:50!important;border-top:1px solid var(--line)!important;border-bottom:0!important;padding-bottom:env(safe-area-inset-bottom);transition:transform .2s ease}
   html[data-ui="calm"] nav .in{max-width:640px!important;margin:0 auto;display:flex!important;flex-wrap:nowrap!important;justify-content:space-around!important;padding:4px 6px!important;gap:2px!important;overflow:visible!important}
   html[data-ui="calm"] nav .in button{flex:1 1 0!important;max-width:120px!important;min-width:0;min-height:56px;flex-direction:column!important;gap:2px!important;padding:6px 2px!important;border-radius:12px!important;font-size:11.5px!important;line-height:1.2}
   html[data-ui="calm"] nav .in button .ic{font-size:20px!important}
@@ -280,3 +280,6 @@ html[data-ui="calm"] .nav-exit{display:none!important}
 /* N3 memberi semua anak body position:relative — kembalikan elemen melayang */
 html[data-ui="calm"] body>:is(.ux-toasts,.ux-modal,.ui-sheet){position:fixed!important}
 html[data-ui="calm"] body>:is(.hero,main,footer,#srs-app){position:relative;z-index:1}
+
+html[data-ui="calm"] .srs-mini.in-hero{margin:18px 0 4px}
+html[data-ui="calm"] body.inner .srs-mini.in-hero{display:none!important}
