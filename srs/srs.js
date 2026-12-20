@@ -82,7 +82,7 @@ function start(cfg,root){
   const getData=()=>dataP||(dataP=fetch(cfg.dataUrl).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(d=>{ DATA=d; return d; }).catch(()=>{ dataP=null; return null; }));
   let view="home", mode=["r","m","c"].includes(ST.cur&&ST.cur.mode)?ST.cur.mode:"r", cur=null, revealed=false, hinted=false, busy=false, lastWid=null, sessionN=0;
 
-  const save=()=>{ try{ localStorage.setItem(cfg.key,JSON.stringify(ST)); return true; }catch(e){ return false; } };
+  const save=()=>{ try{ localStorage.setItem(cfg.key,JSON.stringify(ST)); }catch(e){ return false; } try{ if(window.onDojoSave) window.onDojoSave(); }catch(e){} return true; };
   const roll=()=>{ const k=dayKey(Date.now()); if(ST.day.k!==k) ST.day={k,newN:{},revN:{},extra:{},seen:{}}; };
   const words=()=>deckWords(cfg,ST);
   const byId=()=>cfg._byId||(cfg._byId=Object.fromEntries(cfg._words.map(w=>[w.id,w])));
