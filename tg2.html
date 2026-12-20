@@ -287,7 +287,8 @@ rt{font-size:9px;color:var(--muted);font-weight:400;letter-spacing:-.3px;white-s
 @keyframes bs{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
 @media(prefers-reduced-motion:reduce){#boot .bb i{animation:none;width:100%}#boot{transition:none}}
 </style>
-<link rel="stylesheet" href="ui/calm.css?v=1">
+<link rel="stylesheet" href="ui/calm.css?v=2">
+<script src="ui/studytime.js?v=1"></script>
 <script src="ui/calm.js?v=1" defer></script>
 </head>
 <body>
@@ -449,6 +450,10 @@ function openKs(id){ const p=PKGS.find(x=>x.id===id); if(!p||!PKGDATA[id]) retur
 function closeKs(){ $("#ks-list").hidden=false; $("#ks-view").hidden=true; $("#ks-doc").innerHTML=""; history.replaceState(null,"","#ks"); }
 $$("[data-ks]").forEach(b=>b.onclick=()=>openKs(b.dataset.ks));
 $("#ks-back").onclick=closeKs;
+/* Waktu latihan soal → ui/studytime.js (jenis "s"). Dihitung selama paket terbuka dan masih ada soal yang belum dijawab. */
+window.STUDY_RESUME=true; // jawaban paket tersimpan, jadi paket yang sama berlanjut setelah reload
+window.STUDY_STATE=()=>{ const bc=document.getElementById("bc"); if(!bc||!bc.classList.contains("on")||$("#pkg-view").hidden||!CUR||!PKGDATA[CUR]) return null;
+  return document.querySelector("#pv-list .qo:not([disabled])")?"s":null; };
 applyTheme();
 const h0=location.hash.slice(1); const [t0,p0]=h0.split("/"); if(t0&&document.getElementById(t0)) go(t0); if(p0){ if(t0==="ks") openKs(p0); else openPkg(p0); }
 </script>
