@@ -33,7 +33,8 @@ function init(){
   if(st){ const lb=st.previousElementSibling; if(lb&&lb.tagName==="LABEL"){ lb.style.display=""; lb.textContent="Tema tampilan"; }
     const map={auto:"system",light:"light",dark:"dark"}, names={auto:"🖥️ Ikuti sistem",light:"☀️ Terang",dark:"🌙 Gelap"};
     st.querySelectorAll(".chip").forEach(c=>{ const v=map[c.dataset.v]; c.textContent=names[c.dataset.v]||c.textContent; c.setAttribute("data-uitheme",v); c.onclick=e=>{ e.stopImmediatePropagation(); setPref(v); }; });
-    const sec=st.closest("section"); if(sec) sec.addEventListener("click",()=>setTimeout(apply,0)); const sb=document.getElementById("settings-btn"); if(sb) sb.addEventListener("click",()=>setTimeout(apply,0)); }
+    const sec=st.closest("section"); if(sec) sec.addEventListener("click",()=>setTimeout(apply,0)); const sb=document.getElementById("settings-btn"); if(sb) sb.addEventListener("click",()=>setTimeout(apply,0));
+    new MutationObserver(()=>{ const p=getPref(); st.querySelectorAll(".chip").forEach(c=>{ const want=c.dataset.uitheme===p; if(c.classList.contains("on")!==want) c.classList.toggle("on",want); }); }).observe(st,{subtree:true,attributes:true,attributeFilter:["class"]}); }
   apply();
   /* --- beranda: "Review SRS hari ini" jadi hal pertama yang terlihat --- */
   const mini=document.querySelector(".srs-mini"), top=document.querySelector(".hero .top");
