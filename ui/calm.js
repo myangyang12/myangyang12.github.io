@@ -1,0 +1,74 @@
+/* Tema "Calm": pilihan tema, sidebar/menu bawah, menu "Lainnya" */
+(function(){
+"use strict";
+const KEY="ui_theme_v1", root=document.documentElement, mq=matchMedia("(prefers-color-scheme: dark)");
+const getPref=()=>{ try{ return localStorage.getItem(KEY)||"system"; }catch(e){ return "system"; } };
+function apply(){ const p=getPref(), t=p==="system"?(mq.matches?"dark":"light"):p; root.dataset.ui="calm"; root.dataset.ctheme=t; root.style.colorScheme=t;
+  const m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=t==="dark"?"#171D1A":"#F5F6F2";
+  document.querySelectorAll("[data-uitheme]").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.uitheme===p))); }
+function setPref(p){ try{ localStorage.setItem(KEY,p); }catch(e){} apply(); if(window.UX) UX.toast("Tema: "+({light:"Terang",dark:"Gelap",system:"Ikuti sistem"})[p]); }
+mq.addEventListener?mq.addEventListener("change",apply):mq.addListener(apply);
+addEventListener("storage",e=>{ if(e.key===KEY) apply(); });
+apply();
+const OPTS=[["light","☀️","Terang"],["dark","🌙","Gelap"],["system","🖥️","Ikuti sistem"]];
+
+function init(){
+  /* --- tombol tema di header --- */
+  const host=document.querySelector(".top-r")||document.querySelector(".hero .top>div:last-child");
+  if(host&&!document.getElementById("ui-theme-btn")){
+    const w=document.createElement("div"); w.className="ui-theme";
+    w.innerHTML='<button class="icon-btn" id="ui-theme-btn" aria-haspopup="true" aria-expanded="false" aria-label="Pilih tema" title="Tema">🌓</button><div class="ui-theme-pop" role="menu" hidden>'+OPTS.map(o=>`<button role="menuitemradio" data-uitheme="${o[0]}">${o[1]} ${o[2]}</button>`).join("")+'</div>';
+    host.insertBefore(w,host.firstChild);
+    const b=w.querySelector("#ui-theme-btn"), pop=w.querySelector(".ui-theme-pop");
+    const close=()=>{ pop.hidden=true; b.setAttribute("aria-expanded","false"); };
+    b.onclick=e=>{ e.stopPropagation(); pop.hidden=!pop.hidden; b.setAttribute("aria-expanded",String(!pop.hidden)); };
+    pop.addEventListener("click",e=>{ const x=e.target.closest("[data-uitheme]"); if(x){ setPref(x.dataset.uitheme); close(); } });
+    document.addEventListener("click",e=>{ if(!w.contains(e.target)) close(); });
+    document.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
+  }
+  apply();
+
+  /* --- navigasi: grup (desktop) & menu bawah (HP) --- */
+  const nav=document.querySelector("nav .in"); if(!nav) return;
+  const page=/n3\.html/.test(location.pathname)?"n3":/tg2\.html/.test(location.pathname)?"tg2":"n1";
+  const CFG={
+    n1:{brand:["一","JLPT N1","N1 Dojo"],groups:{kelas:"Belajar",srs:"Latihan"},primary:["home","kelas","srs","quiz"]},
+    n3:{brand:["三","JLPT N3","N3 Dojo"],groups:{n3:"Materi",srs:"Latihan"},primary:["home","n3","bunpo","kanji","srs"]},
+    tg2:{brand:["TG2","Tokutei Ginou 2","TG2 Dojo"],groups:{bc:"Latihan soal"},primary:null}
+  }[page];
+  const btns=[...nav.querySelectorAll("button[data-tab]")];
+  if(page==="n1"){ const order=["home","kelas","grammar","vocab","kanji","exam","srs","flash","quiz"]; // SRS dikelompokkan dengan latihan
+    order.forEach(t=>{ const b=btns.find(x=>x.dataset.tab===t); if(b) nav.appendChild(b); }); const ex=nav.querySelector(".nav-exit"); if(ex) nav.appendChild(ex); }
+  const brand=document.createElement("div"); brand.className="side-brand"; brand.innerHTML=`<i>${CFG.brand[0]}</i><span>${CFG.brand[2]}<small>${CFG.brand[1]}</small></span>`; nav.insertBefore(brand,nav.firstChild);
+  Object.entries(CFG.groups).forEach(([t,label])=>{ const b=nav.querySelector(`button[data-tab="${t}"]`); if(b){ const g=document.createElement("span"); g.className="nav-group"; g.textContent=label; nav.insertBefore(g,b); } });
+  if(CFG.primary){
+    const more=[...nav.querySelectorAll("button[data-tab]")].filter(b=>!CFG.primary.includes(b.dataset.tab));
+    more.forEach(b=>b.classList.add("more-item"));
+    const settings=document.getElementById("settings-btn");
+    if(more.length||settings){
+      const mb=document.createElement("button"); mb.className="ui-more-btn"; mb.type="button"; mb.setAttribute("aria-haspopup","dialog");
+      mb.innerHTML='<span class="ic">☰</span><span>Lainnya</span>'; nav.appendChild(mb);
+      const sync=()=>mb.classList.toggle("on",more.some(b=>b.classList.contains("on"))||document.getElementById("settings")?.classList.contains("on"));
+      new MutationObserver(sync).observe(nav,{subtree:true,attributes:true,attributeFilter:["class"]}); sync();
+      mb.onclick=()=>openSheet(more,settings);
+    }
+  }
+  /* --- keyboard HP terbuka: sembunyikan menu bawah agar tidak menutupi isian --- */
+  const vv=window.visualViewport; if(vv){ const f=()=>document.body.classList.toggle("kb-open",innerHeight-vv.height>150); vv.addEventListener("resize",f); }
+}
+function openSheet(items,settings){
+  const s=document.createElement("div"); s.className="ui-sheet"; s.setAttribute("role","dialog"); s.setAttribute("aria-modal","true"); s.setAttribute("aria-label","Menu lainnya");
+  const pref=getPref();
+  s.innerHTML=`<div class="sh"><div class="grab"></div><h4>Menu lainnya</h4><div class="row2">${items.map((b,i)=>`<button data-i="${i}" class="${b.classList.contains("on")?"on":""}">${b.innerHTML}</button>`).join("")}${settings?`<button data-set="1"><span class="ic">⚙️</span><span>Pengaturan</span></button>`:""}</div>
+    <h4>Tema</h4><div class="row3">${OPTS.map(o=>`<button data-uitheme="${o[0]}" aria-checked="${o[0]===pref}">${o[1]} ${o[2]}</button>`).join("")}</div></div>`;
+  const close=()=>{ document.removeEventListener("keydown",key); s.classList.add("out"); setTimeout(()=>s.remove(),matchMedia("(prefers-reduced-motion: reduce)").matches?0:160); };
+  const key=e=>{ if(e.key==="Escape") close(); };
+  s.addEventListener("click",e=>{ if(e.target===s) return close(); const b=e.target.closest("button"); if(!b) return;
+    if(b.dataset.i!==undefined){ close(); items[+b.dataset.i].click(); }
+    else if(b.dataset.set){ close(); settings.click(); }
+    else if(b.dataset.uitheme){ setPref(b.dataset.uitheme); s.querySelectorAll("[data-uitheme]").forEach(x=>x.setAttribute("aria-checked",String(x===b))); } });
+  document.addEventListener("keydown",key); document.body.appendChild(s); const f=s.querySelector("button"); if(f) f.focus();
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+window.UITheme={apply,setPref,getPref};
+})();
