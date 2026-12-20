@@ -27,7 +27,7 @@ body.inner .hero .in{padding-top:12px!important;padding-bottom:10px!important}
 .sec-desc{margin:-6px 0 16px;font-size:13.5px;color:var(--muted);line-height:1.55;max-width:720px}
 .sec-desc b{color:var(--ink)}
 </style>
-<title>N1 Dojo — Belajar JLPT N1 bareng YangYang</title>
+<title>JLPT N1 — Belajar bareng YangYang</title>
 <meta name="description" content="Belajar JLPT N1 gratis: tata bahasa, kosakata, kanji, flashcard, dan kuis dengan penjelasan Bahasa Indonesia.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23c8372d'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>一</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -292,7 +292,7 @@ body.solo main{padding-top:18px}
 @media(max-width:520px){ .launch{grid-template-columns:1fr} .lc{min-height:0;padding:14px} }
 body.kqon .solo-bar{display:none!important}
 
-/* ================= REDESIGN 2026-12: "Dojo malam" ================= */
+/* ================= REDESIGN 2026-12: "malam" ================= */
 :root,[data-theme="dark"],[data-theme="light"]{--r:18px;--ease:cubic-bezier(.2,.7,.2,1)}
 html,body{overflow-x:clip}
 .btn{border-radius:14px;box-shadow:0 6px 20px -8px rgba(255,90,80,.6);transition:background .2s,transform .2s var(--ease),box-shadow .2s}
@@ -1298,7 +1298,7 @@ $$("#set-rate .chip").forEach(c=>c.onclick=()=>{ S.set.rate=+c.dataset.v; save()
    Token sinkronisasi (dojo_sync_v1) TIDAK pernah ikut diekspor. */
 const EXTRA_KEYS=k=>k!==KEY&&k!=="dojo_sync_v1"&&(/^srs_/.test(k)||/^n3/.test(k)||/^tg2_/.test(k)||["kelas_srs_v1","kelas_v2","dojo_time_v1","study_time_v1","n1tr"].includes(k));
 $("#exp").onclick = () => { try{ const extra={}; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(EXTRA_KEYS(k)) extra[k]=localStorage.getItem(k); }
-  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.assign({},S,{_extra:extra,_exported:new Date().toISOString()}),null,1)],{type:"application/json"})); a.download="n1-dojo-progres.json"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.assign({},S,{_extra:extra,_exported:new Date().toISOString()}),null,1)],{type:"application/json"})); a.download="n1-progres.json"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   toast("⬇️ Progres diekspor ("+(1+Object.keys(extra).length)+" bagian data)"); }catch(err){ UX.toast("Gagal mengekspor","err"); } };
 $("#imp").onchange = async e => { const inp=e.target, f=inp.files[0]; inp.value=""; if(!f) return;
   let o; try{ o=JSON.parse(await f.text()); if(!o||typeof o!=="object"||!o.done) throw 0; }catch(err){ return UX.toast("File tidak valid","err"); }
@@ -2087,7 +2087,7 @@ setInterval(()=>{ if(SY.token && document.visibilityState==="visible") syncNow(t
 (function(){
   const qz=new URLSearchParams(location.search).get("qz"), url=m=>location.pathname+"?qz="+m+"#quiz", g=go;
   if(qz){
-    document.body.classList.add("qsolo"); document.title="Kuis — N1 Dojo";
+    document.body.classList.add("qsolo"); document.title="Kuis — JLPT N1";
     const sec=document.getElementById("quiz"), bar=document.createElement("div"); bar.className="qs-bar";
     bar.innerHTML='<div><b>🎯 Kuis JLPT N1</b><div class="sec-desc" style="margin:4px 0 0">Tes cepat pilihan ganda. Skor tercatat di Beranda; tidak mengubah jadwal Review SRS.</div></div><button class="chip">← Kembali</button>';
     const h=sec.querySelector("h2"); if(h) h.hidden=true; sec.insertBefore(bar,sec.firstChild);
