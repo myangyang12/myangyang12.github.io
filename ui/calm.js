@@ -5,7 +5,7 @@ const KEY="ui_theme_v1", root=document.documentElement, mq=matchMedia("(prefers-
 const getPref=()=>{ try{ return localStorage.getItem(KEY)||"system"; }catch(e){ return "system"; } };
 function apply(){ const p=getPref(), t=p==="system"?(mq.matches?"dark":"light"):p; root.dataset.ui="calm"; root.dataset.ctheme=t; root.style.colorScheme=t;
   const m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=t==="dark"?"#171D1A":"#F5F6F2";
-  document.querySelectorAll("[data-uitheme]").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.uitheme===p))); }
+  document.querySelectorAll("[data-uitheme]").forEach(b=>{ b.setAttribute("aria-checked",String(b.dataset.uitheme===p)); if(b.classList.contains("chip")) b.classList.toggle("on",b.dataset.uitheme===p); }); }
 function setPref(p){ try{ localStorage.setItem(KEY,p); }catch(e){} apply(); if(window.UX) UX.toast("Tema: "+({light:"Terang",dark:"Gelap",system:"Ikuti sistem"})[p]); }
 mq.addEventListener?mq.addEventListener("change",apply):mq.addListener(apply);
 addEventListener("storage",e=>{ if(e.key===KEY) apply(); });
@@ -28,6 +28,12 @@ function init(){
   }
   apply();
 
+  /* --- Pengaturan N1: pilihan tema lama dipakai untuk tema baru --- */
+  const st=document.getElementById("set-theme");
+  if(st){ const lb=st.previousElementSibling; if(lb&&lb.tagName==="LABEL"){ lb.style.display=""; lb.textContent="Tema tampilan"; }
+    const map={auto:"system",light:"light",dark:"dark"}, names={auto:"🖥️ Ikuti sistem",light:"☀️ Terang",dark:"🌙 Gelap"};
+    st.querySelectorAll(".chip").forEach(c=>{ const v=map[c.dataset.v]; c.textContent=names[c.dataset.v]||c.textContent; c.setAttribute("data-uitheme",v); c.onclick=e=>{ e.stopImmediatePropagation(); setPref(v); }; });
+    const sec=st.closest("section"); if(sec) sec.addEventListener("click",()=>setTimeout(apply,0)); const sb=document.getElementById("settings-btn"); if(sb) sb.addEventListener("click",()=>setTimeout(apply,0)); }
   /* --- beranda: "Review SRS hari ini" jadi hal pertama yang terlihat --- */
   const mini=document.querySelector(".srs-mini"), top=document.querySelector(".hero .top");
   if(mini&&top){ top.insertAdjacentElement("afterend",mini); mini.classList.add("in-hero"); }

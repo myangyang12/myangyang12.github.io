@@ -283,3 +283,25 @@ html[data-ui="calm"] body>:is(.hero,main,footer,#srs-app){position:relative;z-in
 
 html[data-ui="calm"] .srs-mini.in-hero{margin:18px 0 4px}
 html[data-ui="calm"] body.inner .srs-mini.in-hero{display:none!important}
+/* N3 Bunpo: kotak pola (SVG) memakai warna tema */
+html[data-ui="calm"] .bpx-bg{fill:var(--bg2)!important;stroke:var(--red)!important;stroke-width:1.5!important;stroke-dasharray:none!important}
+html[data-ui="calm"] .bpx [fill="#ffd84d"], html[data-ui="calm"] .bpx [fill="#ffdd59"]{fill:var(--ink)}
+html[data-ui="calm"] .bpx [fill="#ff9ff0"]{fill:var(--red)}
+html[data-ui="calm"] .bpx [fill="#ffffff"], html[data-ui="calm"] .bpx [fill="#fff"]{fill:var(--muted)}
+html[data-ui="calm"] .bpx [stroke="#ffffff"], html[data-ui="calm"] .bpx [stroke="#fff"]{stroke:var(--muted)}
+html[data-ui="calm"] .bpx [fill="#8dff5c"], html[data-ui="calm"] .bpx [fill="#51c61e"], html[data-ui="calm"] .bpx [fill="#5ad07a"]{fill:var(--green)}
+html[data-ui="calm"] .bpx [fill="#ff4d5e"]{fill:var(--bad)}
+html[data-ui="calm"] .bpx [fill="#3ff6ef"]{fill:var(--blue)}
+html[data-ui="calm"] .bpx [fill="#0d2a1e"]{fill:var(--card)}
+html[data-ui="calm"] .bp-m{color:var(--red)}
+html[data-ui="calm"] .bp-tr{color:var(--muted)!important;font-style:normal!important;font-size:15px!important}
+html[data-ui="calm"] .bp-ng{color:var(--bad)!important}
+html[data-ui="calm"] .bp-e .alt{color:var(--blue)!important}
+html[data-ui="calm"] .bp-done{border-color:var(--good)!important}
+html[data-ui="calm"] .bp-t{font-size:22px}
+/* N3 Kanji */
+html[data-ui="calm"] .kj-rd .on{color:var(--red)} html[data-ui="calm"] .kj-rd .kun{color:var(--blue)}
+html[data-ui="calm"] .kj-big, html[data-ui="calm"] .kj-fc .fc-word{color:var(--ink)!important;text-shadow:none!important;font-weight:700}
+html[data-ui="calm"] .kj-rd .kun{color:var(--gold)}
+/* N1 tema di Pengaturan memakai pilihan tema baru */
+html[data-ui="calm"] #set-theme{display:flex!important}
