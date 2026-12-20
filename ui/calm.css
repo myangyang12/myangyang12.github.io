@@ -305,3 +305,17 @@ html[data-ui="calm"] .kj-big, html[data-ui="calm"] .kj-fc .fc-word{color:var(--i
 html[data-ui="calm"] .kj-rd .kun{color:var(--gold)}
 /* N1 tema di Pengaturan memakai pilihan tema baru */
 html[data-ui="calm"] #set-theme{display:flex!important}
+
+/* ===== Timer sesi kuis (ui/studytime.js) ===== */
+.st-pill{position:fixed;z-index:60;right:max(12px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom) + 14px);
+  display:flex;align-items:baseline;gap:6px;padding:7px 12px;border-radius:999px;pointer-events:none;
+  background:var(--card,#fff);color:var(--ink,#24332C);border:1px solid var(--line,#DCE3DC);box-shadow:0 4px 14px rgba(0,0,0,.08);
+  font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.st-pill b{font-size:16px;color:var(--red,#3F6B57)}
+.st-pill small{font-size:12px;font-weight:600;color:var(--muted,#5D6B63)}
+.st-pill.paused{opacity:.75}
+.st-pill[hidden]{display:none}
+@media (max-width:1023.98px){ body:not(.solo):not(.qsolo):not(.fs):not(.srsmode) .st-pill{bottom:calc(env(safe-area-inset-bottom) + 76px)} }
+body.kb-open .st-pill{display:none}
+body.srsmode .st-pill{bottom:calc(env(safe-area-inset-bottom) + 88px)}
+@media (prefers-reduced-motion:no-preference){ .st-pill{transition:opacity .2s} }
