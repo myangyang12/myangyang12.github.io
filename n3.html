@@ -612,7 +612,8 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const $$=s=>[...document.querySelectorAll(s)];
 const DAYS=[...new Set(N3V.map(v=>v.d))].sort((a,b)=>a-b);
 const N3=Object.assign({day:DAYS[0],tab:"fc",i:0,flip:false},S.n3||{}); N3.flip=false;
-const n3Save=()=>{ S.n3={day:N3.day,tab:N3.tab,i:N3.i,fm:N3.fm}; save(); };
+const N3SOLO=+new URLSearchParams(location.search).get("kq")||0;
+const n3Save=()=>{ if(N3SOLO) return; S.n3={day:N3.day,tab:N3.tab,i:N3.i,fm:N3.fm}; save(); };
 let KN; try{ KN=JSON.parse(localStorage.getItem("n3k_known_v1"))||{}; }catch(e){ KN={}; }
 const knSave=()=>{ try{ localStorage.setItem("n3k_known_v1",JSON.stringify(KN)); }catch(e){} };
 const knKey=v=>`d${v.d}:${v.w}`;
@@ -713,8 +714,8 @@ function render(){ queueMicrotask(()=>{ document.body.classList.toggle("kqon",N3
   $$("#n3-body [data-fm]").forEach(b=>b.onclick=()=>{ N3.fm=b.dataset.fm; N3.i=0; N3.flip=false; n3Save(); render(); });
   const kr=$("#kn-reset"); if(kr) kr.onclick=()=>{ if(!confirm("Hapus tanda hafal untuk Day "+N3.day+"?")) return; V.forEach(v=>delete KN[knKey(v)]); knSave(); N3.i=0; render(); };
   const kd=$("#kn-nextday"); if(kd) kd.onclick=()=>{ N3.fm="all"; goDay(1); };
-  const ks=$("#kq-start"); if(ks) ks.onclick=()=>{ fullOn(); kqStart(V); render(); $("#n3-body").scrollIntoView({block:"start"}); };
-  const kx=$("#kq-exit"); if(kx) kx.onclick=()=>{ KQ=null; fullOff(); render(); };
+  const ks=$("#kq-start"); if(ks) ks.onclick=()=>{ if(!N3SOLO){ window.open(location.pathname+"?kq="+N3.day+"#n3","_blank"); return; } fullOn(); kqStart(V); render(); $("#n3-body").scrollIntoView({block:"start"}); };
+  const kx=$("#kq-exit"); if(kx) kx.onclick=()=>{ KQ=null; fullOff(); if(N3SOLO){ window.close(); setTimeout(()=>{ location.href=location.pathname+"#n3"; },150); return; } render(); };
   $$("#n3-body [data-kqo]").forEach(b=>b.onclick=()=>{ const v=KQ.cur, k=srsKey(v), now=Date.now();
     KQ.pick=KQ.opts[+b.dataset.kqo]; KQ.phase="show"; const right=KQ.pick===v; KQ.done++; stAct(); if(!right) stMiss(v);
     if(!right){ KQ.wrong.add(v); if(!KQ.extra){ SRS[k]=fsNext(SRS[k],1,now); srsSave(); } KQ.queue.splice(Math.min(KQ.queue.length,2),0,v); KQ.note="🔁 Kata ini akan muncul lagi sebentar lagi sampai kamu menjawab benar."; }
@@ -917,7 +918,8 @@ function go(tab){ if(tab==="home") exitFocus(); else enterFocus(); $$("#n3nav bu
   if(tab==="home") renderHome(); else if(tab==="bunpo") renderBunpo(); else if(tab==="kanji") renderKanji(); else render(); try{ history.replaceState(null,"","#"+tab); }catch(e){} }
 $$("#n3nav button[data-tab]").forEach(b=>b.onclick=()=>go(b.dataset.tab));
 $("#nav-exit").onclick=()=>go("home");
-go(["#n3","#bunpo","#kanji"].includes(location.hash)?location.hash.slice(1):"home");
+if(N3SOLO&&DAYS.includes(N3SOLO)){ N3.day=N3SOLO; N3.tab="vocab"; document.body.classList.add("fs"); go("n3"); kqStart(dayV(N3.day)); render(); scrollTo({top:0}); }
+else go(["#n3","#bunpo","#kanji"].includes(location.hash)?location.hash.slice(1):"home");
 </script>
 </body>
 </html>

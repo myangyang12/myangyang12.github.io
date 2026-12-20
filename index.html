@@ -255,6 +255,17 @@ body.kqon .q-sub{min-height:30px;display:flex;align-items:center;justify-content
 body.kqon .opts{grid-auto-rows:minmax(64px,auto)}
 body.kqon .opt{font-size:17px;padding:12px 16px;min-height:64px;align-items:center}
 body.kqon .q-meta{min-height:38px}
+
+/* Kelas: halaman tab baru (bersih) */
+body.solo .hero, body.solo nav, body.solo footer, body.solo #kelas>h2, body.solo #kelas>p, body.solo #kelas>.bar{display:none!important}
+body.solo main{padding-top:18px}
+.solo-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;font-size:17px}
+.launch{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:20px 18px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s,border-color .15s;min-height:160px}
+.lc:hover{transform:translateY(-3px);border-color:var(--red)}
+.lc .ic{font-size:32px} .lc .lt2{font-size:19px;font-weight:800} .lc .ds{font-size:13px;color:var(--muted);line-height:1.45} .lc .cn{margin-top:auto;font-size:12px;font-weight:700;color:var(--red)}
+@media(max-width:900px){ .launch{grid-template-columns:1fr 1fr} }
+@media(max-width:520px){ .launch{grid-template-columns:1fr} .lc{min-height:0;padding:14px} }
 </style>
 </head>
 <body>
@@ -1421,10 +1432,13 @@ const KELAS=[
    ]}
 ];
 const KL_TABS=[["fc","🃏 Flashcard"],["vocab","📗 Kosakata"],["video","🎬 Video"],["quiz","🎯 Kuis"]];
+const KSOLO=(()=>{ const p=new URLSearchParams(location.search), d=+p.get("kd"); return d?{day:d,t:p.get("kt")||"fc",kq:p.get("kq")==="1"}:null; })();
 let KL={day:1,tab:"fc",i:0,flip:false,ans:{}};
 try{ Object.assign(KL,JSON.parse(localStorage.getItem("kelas_v2"))||{}); }catch(e){}
 KL.i=0; KL.flip=false; KL.ans={};
-const klSave=()=>{ try{ localStorage.setItem("kelas_v2",JSON.stringify({day:KL.day,tab:KL.tab})); }catch(e){} };
+if(KSOLO){ KL.day=KSOLO.day; KL.tab=KSOLO.t; document.body.classList.add("solo"); }
+const klUrl=(d,t,kq)=>location.pathname+"?kd="+d+"&kt="+t+(kq?"&kq=1":"")+"#kelas";
+const klSave=()=>{ if(KSOLO) return; try{ localStorage.setItem("kelas_v2",JSON.stringify({day:KL.day,tab:KL.tab})); }catch(e){} };
 const klEsc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function klEmpty(ic,t){ return `<div class="card empty"><div style="font-size:42px">${ic}</div><h3 style="margin:10px 0 6px">${t}</h3><div>Materi untuk bagian ini belum ditambahkan.</div></div>`; }
 function klVideoSrc(u){ const m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); return m?{yt:"https://www.youtube.com/embed/"+m[1]}:{mp4:u}; }
@@ -1478,7 +1492,13 @@ function renderKelas(){ queueMicrotask(()=>{ document.body.classList.toggle("kqo
   const D=KELAS.find(k=>k.day===KL.day);
   $("#kl-days").innerHTML=KELAS.map(k=>`<button class="chip ${k.day===KL.day?"on":""}" data-kl="${k.day}">Day ${k.day}</button>`).join("");
   $("#kl-count").textContent=`${KELAS.length} day`;
-  let h=`<div class="chips" style="margin:4px 0 14px">${KL_TABS.map(([k,l])=>`<button class="chip ${KL.tab===k?"on":""}" data-klt="${k}">${l} (${(D[k]||[]).length})</button>`).join("")}</div>`;
+  if(!KSOLO){ const DS={fc:"Balik kartu untuk menghafal",vocab:"Daftar kata + kuis SRS",video:"Tonton video pelajaran",quiz:"Soal pilihan ganda"};
+    $("#kl-body").innerHTML=`<div class="launch">${KL_TABS.map(([k,l])=>`<button class="lc" data-klo-open="${k}"><span class="ic">${l.split(" ")[0]}</span><span class="lt2">${l.split(" ").slice(1).join(" ")}</span><span class="ds">${DS[k]}</span><span class="cn">${(D[k]||[]).length} item · Day ${D.day} ↗</span></button>`).join("")}</div>`;
+    $$("#kl-body [data-klo-open]").forEach(b=>b.onclick=()=>window.open(klUrl(D.day,b.dataset.kloOpen),"_blank"));
+    $$("#kl-days [data-kl]").forEach(b=>b.onclick=()=>{ KQ=null; KL.day=+b.dataset.kl; klSave(); renderKelas(); });
+    return; }
+  document.title=`Day ${D.day} · ${(KL_TABS.find(t=>t[0]===KL.tab)||["",""])[1].replace(/^\S+ /,"")} — Kelas N1`;
+  let h=`<div class="solo-bar"><b>${(KL_TABS.find(t=>t[0]===KL.tab)||["",""])[1]} · Day ${D.day}</b><button class="chip" id="solo-close">✕ Tutup</button></div>`;
   if(KL.tab==="fc"){
     if(!D.fc.length) h+=klEmpty("🃏",`Flashcard Day ${D.day}`);
     else { const c=D.fc[Math.min(KL.i,D.fc.length-1)];
@@ -1500,8 +1520,9 @@ function renderKelas(){ queueMicrotask(()=>{ document.body.classList.toggle("kqo
         return `<div class="card" style="margin-bottom:12px"><b style="color:var(--red)">Soal ${i+1}</b><div class="jp" style="font-size:17px;margin:6px 0 10px">${klEsc(q.q)}</div><div class="opts">${q.o.map((o,j)=>`<button class="opt ${an!==undefined?(j===q.a?"ok":j===an?"ng":""):""}" data-klq="${i}" data-klo="${j}" ${an!==undefined?"disabled":""}><span class="n">${j+1}</span><span class="jp">${klEsc(o)}</span></button>`).join("")}</div>${an!==undefined?`<div class="feedback show"><b>${an===q.a?"✅ Benar!":"❌ Kurang tepat. Jawaban: "+(q.a+1)}</b>${q.e?`<div style="margin-top:4px">${klEsc(q.e)}</div>`:""}</div>`:""}</div>`; }).join("")+(done===D.quiz.length?`<div style="text-align:center"><button class="btn ghost" id="kl-qreset">↺ Ulangi kuis</button></div>`:""); }
   }
   $("#kl-body").innerHTML=h;
-  const ks=$("#kq-start"); if(ks) ks.onclick=()=>{ fullOn(); kqStart(D); renderKelas(); $("#kelas").scrollIntoView({block:"start"}); };
-  const kx=$("#kq-exit"); if(kx) kx.onclick=()=>{ KQ=null; fullOff(); renderKelas(); };
+  const sc=$("#solo-close"); if(sc) sc.onclick=()=>{ window.close(); setTimeout(()=>{ location.href=location.pathname+"#kelas"; },150); };
+  const ks=$("#kq-start"); if(ks) ks.onclick=()=>{ if(!KSOLO||!KSOLO.kq){ window.open(klUrl(D.day,"vocab",1),"_blank"); return; } fullOn(); kqStart(D); renderKelas(); $("#kelas").scrollIntoView({block:"start"}); };
+  const kx=$("#kq-exit"); if(kx) kx.onclick=()=>{ KQ=null; fullOff(); if(KSOLO&&KSOLO.kq){ window.close(); setTimeout(()=>{ location.href=klUrl(D.day,"vocab"); },150); return; } renderKelas(); };
   $$("#kl-body [data-kqo]").forEach(b=>b.onclick=()=>{ const i=KQ.cur, v=D.vocab[i], k=srsKey(D.day,v.w), now=Date.now();
     KQ.pick=+b.dataset.kqo; KQ.phase="show"; const right=KQ.pick===i; KQ.done++;
     if(!right){ KQ.wrong[i]=1; if(!KQ.extra){ SRS[k]=fsNext(SRS[k],1,now); srsSave(); } KQ.queue.splice(Math.min(KQ.queue.length,2),0,i); KQ.note="🔁 Kata ini akan muncul lagi sebentar lagi sampai kamu menjawab benar."; }
@@ -1526,7 +1547,7 @@ renderKelas();
 function refreshAll(){ renderLists(); renderExam(); renderHome(); if(FC.items) showFc(); }
 applyTheme(); renderSettings(); renderWotd(); renderLists(); renderExam(); renderHome(); buildFc(false);
 
-const h = location.hash.slice(1); if(h && document.getElementById(h)) go(h);
+const h = location.hash.slice(1); if(KSOLO){ go("kelas"); if(KSOLO.kq){ const D=KELAS.find(k=>k.day===KL.day); if(D&&(D.vocab||[]).length){ KL.tab="vocab"; kqStart(D); renderKelas(); } } } else if(h && document.getElementById(h)) go(h);
 
 /* ================= WAKTU BELAJAR & KALENDER (dipakai bersama halaman Jepang & Inggris) ================= */
 const TKEY = "dojo_time_v1";
