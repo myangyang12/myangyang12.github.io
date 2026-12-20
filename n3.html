@@ -543,6 +543,8 @@ section{animation:secIn var(--d3) var(--ez)!important}
 :root{--boot-bg:#060d24;--boot-ac:#7c9bff;--modal-bg:#121c3d}
 </style>
 <link rel="stylesheet" href="srs/srs.css?v=1">
+<script>function goBack(u){ try{ if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){ history.back(); return; } }catch(e){} location.href=u; }
+addEventListener("pageshow",e=>{ if(e.persisted) location.reload(); });</script>
 </head>
 <body>
 <div id="boot" role="progressbar" aria-label="Memuat"><div class="boot-in"><div class="boot-mark">三</div><div class="boot-bar"><i></i></div><div class="boot-t" id="boot-t">JLPT N3</div></div></div>
@@ -781,7 +783,7 @@ function render(){ queueMicrotask(()=>{ document.body.classList.toggle("kqon",N3
   if(!FS){ const st=srsStats(V), DESC={fc:`Balik kartu & tandai hafal · ✅ ${V.filter(v=>KN[knKey(v)]===1).length}/${V.length}`,vocab:`Daftar kata + kuis SRS · baru ${st.nw} · jatuh tempo ${st.due}`,quiz:"Pilih arti yang benar"};
     $("#n3-body").innerHTML=`<div class="launch">${TABS.map(([k,l])=>`<button class="lc" data-t="${k}"><span class="ic">${l.split(" ")[0]}</span><span class="lt2">${l.split(" ").slice(1).join(" ")}</span><span class="ds">${DESC[k]}</span><span class="cn">${V.length} kata · Day ${N3.day}</span></button>`).join("")}</div>`;
     $$("#n3-days [data-d]").forEach(b=>b.onclick=()=>{ KQ=null; N3.day=+b.dataset.d; N3.i=0; N3.flip=false; n3Save(); $(".n3-side").classList.remove("open"); render(); });
-    $$("#n3-body [data-t]").forEach(b=>b.onclick=()=>{ if(b.dataset.t==="quiz"&&!QSOLO) return window.open(qzUrl("v",N3.day,"n3"),"_blank"); openFS(b.dataset.t); });
+    $$("#n3-body [data-t]").forEach(b=>b.onclick=()=>{ if(b.dataset.t==="quiz"&&!QSOLO) return location.assign(qzUrl("v",N3.day,"n3")); openFS(b.dataset.t); });
     return; }
   const TL=Object.fromEntries(TABS);
   let h=`<div class="n3-bar"><b class="fs-tab">${TL[N3.tab]}</b><div class="n3-bar-r"><button class="chip" id="fs-prev" ${di<=0?"disabled":""}>‹</button><b class="fs-day">Day ${N3.day}</b><button class="chip" id="fs-next" ${di>=DAYS.length-1?"disabled":""}>›</button><button class="chip fs-btn" id="fs-btn">✕ Keluar</button></div></div>`;
@@ -815,8 +817,8 @@ function render(){ queueMicrotask(()=>{ document.body.classList.toggle("kqon",N3
   $$("#n3-body [data-fm]").forEach(b=>b.onclick=()=>{ N3.fm=b.dataset.fm; N3.i=0; N3.flip=false; n3Save(); render(); });
   const kr=$("#kn-reset"); if(kr) kr.onclick=async()=>{ if(!(await UX.confirm({title:"Reset tanda hafal?",text:"Semua tanda hafal di Day "+N3.day+" akan dihapus.",ok:"Ya, reset",danger:true}))) return; V.forEach(v=>delete KN[knKey(v)]); knSave(); N3.i=0; UX.toast("Tanda hafal Day "+N3.day+" direset"); render(); };
   const kd=$("#kn-nextday"); if(kd) kd.onclick=()=>{ N3.fm="all"; goDay(1); };
-  const ks=$("#kq-start"); if(ks) ks.onclick=()=>{ if(!N3SOLO){ window.open(location.pathname+"?kq="+N3.day+"#n3","_blank"); return; } fullOn(); kqStart(V); render(); $("#n3-body").scrollIntoView({block:"start"}); };
-  const kx=$("#kq-exit"); if(kx) kx.onclick=()=>{ KQ=null; fullOff(); if(N3SOLO){ window.close(); setTimeout(()=>{ location.href=location.pathname+"#n3"; },150); return; } render(); };
+  const ks=$("#kq-start"); if(ks) ks.onclick=()=>{ if(!N3SOLO){ location.assign(location.pathname+"?kq="+N3.day+"#n3"); return; } fullOn(); kqStart(V); render(); $("#n3-body").scrollIntoView({block:"start"}); };
+  const kx=$("#kq-exit"); if(kx) kx.onclick=()=>{ KQ=null; fullOff(); if(N3SOLO){ goBack(location.pathname+"#n3"); return; } render(); };
   $$("#n3-body [data-kqo]").forEach(b=>b.onclick=()=>{ const v=KQ.cur, k=srsKey(v), now=Date.now();
     KQ.pick=KQ.opts[+b.dataset.kqo]; KQ.phase="show"; const right=KQ.pick===v; KQ.done++; stAct(); if(!right) stMiss(v);
     if(!right){ KQ.wrong.add(v); if(!KQ.extra){ SRS[k]=fsNext(SRS[k],1,now); srsSave(); } KQ.queue.splice(Math.min(KQ.queue.length,2),0,v); KQ.note="🔁 Kata ini akan muncul lagi sebentar lagi sampai kamu menjawab benar."; }
@@ -837,7 +839,7 @@ function goDay(s){ const i=DAYS.indexOf(N3.day)+s; if(i<0||i>=DAYS.length) retur
 function openFS(tab){ KQ=null; N3.tab=tab; N3.flip=false; n3Save(); document.body.classList.add("fs"); document.body.classList.toggle("fsfull",tab==="quiz");
   if(tab==="quiz") fullOn();
   render(); scrollTo({top:0}); }
-function closeFS(){ if(QSOLO){ window.close(); setTimeout(()=>{ location.href=location.pathname+"#n3"; },150); return; } KQ=null; document.body.classList.remove("fs","fsfull"); fullOff();
+function closeFS(){ if(QSOLO){ goBack(location.pathname+"#n3"); return; } KQ=null; document.body.classList.remove("fs","fsfull"); fullOff();
   render(); }
 document.addEventListener("fullscreenchange",()=>{ if(document.fullscreenElement) return; if(KQ){ KQ=null; render(); } else if(document.body.classList.contains("fsfull")) closeFS(); });
 document.addEventListener("keydown",e=>{ if(!document.body.classList.contains("fs")||N3.tab!=="fc"||/INPUT|TEXTAREA/.test(e.target.tagName)) return;
@@ -897,7 +899,7 @@ function renderHome(){
   $("#hard-list").innerHTML=hard.length?hard.map(([k,n])=>{ const it=N3V.find(x=>knKey(x)===k); return it?`<div class="miss"><span class="jp"><b>${esc(it.w)}</b> <span class="muted">${esc(it.m)}</span></span><span class="pill">${n}× salah</span></div>`:""; }).join(""):`<div class="muted">Belum ada data. Kerjakan kuis dulu ya!</div>`;
   const nd=nextDay();
   $("#quick").innerHTML=`<button class="btn" data-qk="fc">🃏 Flashcard Day ${nd}</button><button class="btn ghost" data-qk="vocab">🧠 Kuis SRS Day ${nd}</button><button class="btn ghost" data-qk="quiz">🎯 Kuis Day ${nd}</button>`;
-  $$("#quick [data-qk]").forEach(b=>b.onclick=()=>{ if(b.dataset.qk==="quiz"&&!QSOLO) return window.open(qzUrl("v",nd,"n3"),"_blank"); N3.day=nd; N3.i=0; N3.fm="all"; n3Save(); go("n3"); openFS(b.dataset.qk); });
+  $$("#quick [data-qk]").forEach(b=>b.onclick=()=>{ if(b.dataset.qk==="quiz"&&!QSOLO) return location.assign(qzUrl("v",nd,"n3")); N3.day=nd; N3.i=0; N3.fm="all"; n3Save(); go("n3"); openFS(b.dataset.qk); });
   renderCalendar(); }
 
 /* ================= BUNPO 36 HARI ================= */
@@ -945,7 +947,7 @@ function renderBunpo(){
   }
   $("#bp-body").innerHTML=h;
   $$("#bp-days [data-bd]").forEach(b=>b.onclick=()=>{ BPS.day=+b.dataset.bd; bpSave(); $("#bp-side").classList.remove("open"); renderBunpo(); if(innerWidth<=860) $("#bp-body").scrollIntoView({block:"start"}); });
-  $$("#bp-body [data-bm]").forEach(b=>b.onclick=()=>{ if(b.dataset.bm==="q"&&!QSOLO){ window.open(qzUrl("bp",BPS.day,"bunpo"),"_blank"); return; } BPS.mode=b.dataset.bm; bpSave(); renderBunpo(); });
+  $$("#bp-body [data-bm]").forEach(b=>b.onclick=()=>{ if(b.dataset.bm==="q"&&!QSOLO){ location.assign(qzUrl("bp",BPS.day,"bunpo")); return; } BPS.mode=b.dataset.bm; bpSave(); renderBunpo(); });
   const fu=$("#bp-furi"); if(fu) fu.onclick=()=>{ BPS.furi=!BPS.furi; bpSave(); renderBunpo(); };
   const ht=$("#bp-hidetr"); if(ht) ht.onclick=()=>{ BPS.hidetr=!BPS.hidetr; bpSave(); renderBunpo(); };
   $$("#bp-body .bp-tr").forEach(x=>x.onclick=()=>x.classList.toggle("show"));
@@ -999,7 +1001,7 @@ function renderKanji(){
   }
   $("#kj-body").innerHTML=h;
   $$("#kj-days [data-kd]").forEach(b=>b.onclick=()=>{ KJS.day=+b.dataset.kd; KJS.i=0; KFL=false; kjSave(); $("#kj-side").classList.remove("open"); renderKanji(); if(innerWidth<=860) $("#kj-body").scrollIntoView({block:"start"}); });
-  $$("#kj-body [data-km]").forEach(b=>b.onclick=()=>{ if(b.dataset.km==="q"&&!QSOLO){ window.open(qzUrl("kj",KJS.day,"kanji"),"_blank"); return; } KJS.mode=b.dataset.km; KFL=false; kjSave(); renderKanji(); });
+  $$("#kj-body [data-km]").forEach(b=>b.onclick=()=>{ if(b.dataset.km==="q"&&!QSOLO){ location.assign(qzUrl("kj",KJS.day,"kanji")); return; } KJS.mode=b.dataset.km; KFL=false; kjSave(); renderKanji(); });
   $$("#kj-body [data-kok]").forEach(b=>b.onclick=()=>{ const k=V[+b.dataset.kok].k; if(KJS.ok[k]) delete KJS.ok[k]; else { KJS.ok[k]=1; stAct(); } kjSave(); const y=scrollY; renderKanji(); scrollTo({top:y}); });
   const fc=$("#kj-fc"); if(fc) fc.onclick=()=>{ KFL=!KFL; fc.classList.toggle("flip",KFL); };
   const mv=s=>{ KJS.i=(KJS.i+s+V.length)%V.length; KFL=false; kjSave(); renderKanji(); };
@@ -1024,8 +1026,8 @@ function go(tab){ if(tab==="home") exitFocus(); else enterFocus(); $$("#n3nav bu
 $$("#n3nav button[data-tab]").forEach(b=>b.onclick=()=>go(b.dataset.tab));
 $("#nav-exit").onclick=()=>go("home");
 if(QSOLO){ document.body.classList.add("qsolo");
-  const close=()=>{ window.close(); setTimeout(()=>{ location.href=location.pathname; },150); };
-  const addBar=(id,title)=>{ const sec=document.getElementById(id), bar=document.createElement("div"); bar.className="qs-bar"; bar.innerHTML="<b></b><button class=\"chip\">✕ Tutup</button>"; bar.querySelector("b").textContent=title; bar.querySelector("button").onclick=close; sec.insertBefore(bar,sec.firstChild); };
+  const close=()=>{ goBack(location.pathname); };
+  const addBar=(id,title)=>{ const sec=document.getElementById(id), bar=document.createElement("div"); bar.className="qs-bar"; bar.innerHTML="<b></b><button class=\"chip\">← Kembali</button>"; bar.querySelector("b").textContent=title; bar.querySelector("button").onclick=close; sec.insertBefore(bar,sec.firstChild); };
   if(QSOLO.t==="bp"){ if(BPD.includes(QSOLO.d)) BPS.day=QSOLO.d; BPS.mode="q"; document.title="Kuis Bunpo Day "+BPS.day+" — N3"; addBar("bunpo","🎯 Kuis Bunpo · Day "+BPS.day); go("bunpo"); }
   else if(QSOLO.t==="kj"){ if(KJD.includes(QSOLO.d)) KJS.day=QSOLO.d; KJS.mode="q"; KFL=false; document.title="Kuis Kanji Day "+KJS.day+" — N3"; addBar("kanji","🎯 Kuis Kanji · Day "+KJS.day); go("kanji"); }
   else { if(DAYS.includes(QSOLO.d)) N3.day=QSOLO.d; document.title="Kuis Kosakata Day "+N3.day+" — N3"; go("n3"); openFS("quiz"); }
@@ -1106,13 +1108,13 @@ window.SRS_CFG={key:"srs_n3_v1",title:"JLPT N3",fsrsUrl:"srs/ts-fsrs.umd.js?v=60
   const CFG=window.SRS_CFG; if(!CFG||!window.SRSApp) return;
   const url=()=>location.pathname+"?srs=1";
   if(new URLSearchParams(location.search).get("srs")){ SRSApp.open(CFG); return; }
-  const g=go; go=function(t){ if(t==="srs"){ window.open(url(),"_blank"); return; } g(t); };
+  const g=go; go=function(t){ if(t==="srs"){ location.assign(url()); return; } g(t); };
   const home=document.getElementById("home"); if(!home) return;
   const box=document.createElement("div"); box.className="srs-mini reveal in-view"; home.insertBefore(box,home.firstChild);
   const draw=()=>{ let s; try{ s=SRSApp.summary(CFG); }catch(e){ return; }
     const due=s.r.due+s.m.due+s.c.due+s.r.lrn+s.m.lrn+s.c.lrn, nw=s.r.new+s.m.new+s.c.new, bl=s.r.backlog+s.m.backlog+s.c.backlog;
     box.innerHTML=`<div><b>🧠 Review SRS hari ini</b><div class="sm"><span><em>${due}</em> review jatuh tempo</span><span><em>${nw}</em> kata baru</span>${bl>due?`<span>📦 ${bl-due} tertunda</span>`:""}</div></div><button class="btn" id="srs-open">${due+nw?"Mulai review →":"Buka progres SRS"}</button>`;
-    box.querySelector("#srs-open").onclick=()=>window.open(url(),"_blank"); };
+    box.querySelector("#srs-open").onclick=()=>location.assign(url()); };
   draw(); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") draw(); });
   window.addEventListener("storage",e=>{ if(e.key===CFG.key) draw(); });
 })();

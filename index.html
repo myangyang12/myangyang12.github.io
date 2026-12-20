@@ -462,6 +462,8 @@ section{animation:secIn var(--d3) var(--ez)!important}
 :root{--boot-bg:#14040a;--boot-ac:#ff6b5e;--modal-bg:#2a0d13}
 </style>
 <link rel="stylesheet" href="srs/srs.css?v=1">
+<script>function goBack(u){ try{ if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){ history.back(); return; } }catch(e){} location.href=u; }
+addEventListener("pageshow",e=>{ if(e.persisted) location.reload(); });</script>
 </head>
 <body>
 <div id="boot" role="progressbar" aria-label="Memuat"><div class="boot-in"><div class="boot-mark">一</div><div class="boot-bar"><i></i></div><div class="boot-t" id="boot-t">JLPT N1</div></div></div>
@@ -1709,12 +1711,12 @@ function renderKelas(){ queueMicrotask(()=>{ document.body.classList.toggle("kqo
   $("#kl-days").innerHTML=KELAS.map(k=>`<button class="chip ${k.day===KL.day?"on":""}" data-kl="${k.day}">Day ${k.day}</button>`).join("");
   $("#kl-count").textContent=`${KELAS.length} day`;
   if(!KSOLO){ const DS={fc:"Balik kartu untuk menghafal",vocab:"Daftar kata + kuis SRS",video:"Tonton video pelajaran",quiz:"Soal pilihan ganda"};
-    $("#kl-body").innerHTML=`<div class="launch">${KL_TABS.map(([k,l])=>`<button class="lc" data-klo-open="${k}"><span class="ic">${l.split(" ")[0]}</span><span class="lt2">${l.split(" ").slice(1).join(" ")}</span><span class="ds">${DS[k]}</span><span class="cn">${(D[k]||[]).length} item · Day ${D.day} ↗</span></button>`).join("")}</div>`;
-    $$("#kl-body [data-klo-open]").forEach(b=>b.onclick=()=>window.open(klUrl(D.day,b.dataset.kloOpen),"_blank"));
+    $("#kl-body").innerHTML=`<div class="launch">${KL_TABS.map(([k,l])=>`<button class="lc" data-klo-open="${k}"><span class="ic">${l.split(" ")[0]}</span><span class="lt2">${l.split(" ").slice(1).join(" ")}</span><span class="ds">${DS[k]}</span><span class="cn">${(D[k]||[]).length} item · Day ${D.day} →</span></button>`).join("")}</div>`;
+    $$("#kl-body [data-klo-open]").forEach(b=>b.onclick=()=>location.assign(klUrl(D.day,b.dataset.kloOpen)));
     $$("#kl-days [data-kl]").forEach(b=>b.onclick=()=>{ KQ=null; KL.day=+b.dataset.kl; klSave(); renderKelas(); });
     return; }
   document.title=`Day ${D.day} · ${(KL_TABS.find(t=>t[0]===KL.tab)||["",""])[1].replace(/^\S+ /,"")} — Kelas N1`;
-  let h=`<div class="solo-bar"><b>${(KL_TABS.find(t=>t[0]===KL.tab)||["",""])[1]} · Day ${D.day}</b><button class="chip" id="solo-close">✕ Tutup</button></div>`;
+  let h=`<div class="solo-bar"><b>${(KL_TABS.find(t=>t[0]===KL.tab)||["",""])[1]} · Day ${D.day}</b><button class="chip" id="solo-close">← Kembali</button></div>`;
   if(KL.tab==="fc"){
     if(!D.fc.length) h+=klEmpty("🃏",`Flashcard Day ${D.day}`);
     else { const c=D.fc[Math.min(KL.i,D.fc.length-1)];
@@ -1736,9 +1738,9 @@ function renderKelas(){ queueMicrotask(()=>{ document.body.classList.toggle("kqo
         return `<div class="card" style="margin-bottom:12px"><b style="color:var(--red)">Soal ${i+1}</b><div class="jp" style="font-size:17px;margin:6px 0 10px">${klEsc(q.q)}</div><div class="opts">${q.o.map((o,j)=>`<button class="opt ${an!==undefined?(j===q.a?"ok":j===an?"ng":""):""}" data-klq="${i}" data-klo="${j}" ${an!==undefined?"disabled":""}><span class="n">${j+1}</span><span class="jp">${klEsc(o)}</span></button>`).join("")}</div>${an!==undefined?`<div class="feedback show"><b>${an===q.a?"✅ Benar!":"❌ Kurang tepat. Jawaban: "+(q.a+1)}</b>${q.e?`<div style="margin-top:4px">${klEsc(q.e)}</div>`:""}</div>`:""}</div>`; }).join("")+(done===D.quiz.length?`<div style="text-align:center"><button class="btn ghost" id="kl-qreset">↺ Ulangi kuis</button></div>`:""); }
   }
   $("#kl-body").innerHTML=h;
-  const sc=$("#solo-close"); if(sc) sc.onclick=()=>{ window.close(); setTimeout(()=>{ location.href=location.pathname+"#kelas"; },150); };
-  const ks=$("#kq-start"); if(ks) ks.onclick=()=>{ if(!KSOLO||!KSOLO.kq){ window.open(klUrl(D.day,"vocab",1),"_blank"); return; } fullOn(); kqStart(D); renderKelas(); $("#kelas").scrollIntoView({block:"start"}); };
-  const kx=$("#kq-exit"); if(kx) kx.onclick=()=>{ KQ=null; fullOff(); if(KSOLO&&KSOLO.kq){ window.close(); setTimeout(()=>{ location.href=klUrl(D.day,"vocab"); },150); return; } renderKelas(); };
+  const sc=$("#solo-close"); if(sc) sc.onclick=()=>{ goBack(location.pathname+"#kelas"); };
+  const ks=$("#kq-start"); if(ks) ks.onclick=()=>{ if(!KSOLO||!KSOLO.kq){ location.assign(klUrl(D.day,"vocab",1)); return; } fullOn(); kqStart(D); renderKelas(); $("#kelas").scrollIntoView({block:"start"}); };
+  const kx=$("#kq-exit"); if(kx) kx.onclick=()=>{ KQ=null; fullOff(); if(KSOLO&&KSOLO.kq){ goBack(klUrl(D.day,"vocab")); return; } renderKelas(); };
   $$("#kl-body [data-kqo]").forEach(b=>b.onclick=()=>{ const i=KQ.cur, v=D.vocab[i], k=srsKey(D.day,v.w), now=Date.now();
     KQ.pick=+b.dataset.kqo; KQ.phase="show"; const right=KQ.pick===i; KQ.done++;
     if(!right){ KQ.wrong[i]=1; if(!KQ.extra){ SRS[k]=fsNext(SRS[k],1,now); srsSave(); } KQ.queue.splice(Math.min(KQ.queue.length,2),0,i); KQ.note="🔁 Kata ini akan muncul lagi sebentar lagi sampai kamu menjawab benar."; }
@@ -2032,16 +2034,16 @@ setInterval(()=>{ if(SY.token && document.visibilityState==="visible") syncNow(t
   if(qz){
     document.body.classList.add("qsolo"); document.title="Kuis — N1 Dojo";
     const sec=document.getElementById("quiz"), bar=document.createElement("div"); bar.className="qs-bar";
-    bar.innerHTML='<b>🎯 Kuis JLPT N1</b><button class="chip">✕ Tutup</button>';
+    bar.innerHTML='<b>🎯 Kuis JLPT N1</b><button class="chip">← Kembali</button>';
     const h=sec.querySelector("h2"); if(h) h.hidden=true; sec.insertBefore(bar,sec.firstChild);
-    bar.querySelector("button").onclick=()=>{ window.close(); setTimeout(()=>{ location.href=location.pathname; },150); };
+    bar.querySelector("button").onclick=()=>{ goBack(location.pathname); };
     g("quiz");
     if(qz==="miss" && Object.keys(S.miss).length>=4){ Q.cat="miss"; Q.mode="mean"; startQuiz(); }
   } else {
-    go=function(t){ if(t==="quiz"){ window.open(url("main"),"_blank"); return; } g(t); };
+    go=function(t){ if(t==="quiz"){ location.assign(url("main")); return; } g(t); };
     if(document.getElementById("quiz").classList.contains("on")) g("home");
     const qr=document.getElementById("quick-review");
-    if(qr) qr.onclick=()=>{ if(Object.keys(S.miss).length<4){ UX.toast("Belum cukup data salah, kerjakan kuis dulu","info"); return window.open(url("main"),"_blank"); } window.open(url("miss"),"_blank"); };
+    if(qr) qr.onclick=()=>{ if(Object.keys(S.miss).length<4){ UX.toast("Belum cukup data salah, kerjakan kuis dulu","info"); return location.assign(url("main")); } location.assign(url("miss")); };
   }
 })();
 
@@ -2066,13 +2068,13 @@ window.SRS_CFG={key:"srs_n1_v1",title:"JLPT N1",fsrsUrl:"srs/ts-fsrs.umd.js?v=60
   const CFG=window.SRS_CFG; if(!CFG||!window.SRSApp) return;
   const url=()=>location.pathname+"?srs=1";
   if(new URLSearchParams(location.search).get("srs")){ SRSApp.open(CFG); return; }
-  const g=go; go=function(t){ if(t==="srs"){ window.open(url(),"_blank"); return; } g(t); };
+  const g=go; go=function(t){ if(t==="srs"){ location.assign(url()); return; } g(t); };
   const home=document.getElementById("home"); if(!home) return;
   const box=document.createElement("div"); box.className="srs-mini reveal in-view"; home.insertBefore(box,home.firstChild);
   const draw=()=>{ let s; try{ s=SRSApp.summary(CFG); }catch(e){ return; }
     const due=s.r.due+s.m.due+s.c.due+s.r.lrn+s.m.lrn+s.c.lrn, nw=s.r.new+s.m.new+s.c.new, bl=s.r.backlog+s.m.backlog+s.c.backlog;
     box.innerHTML=`<div><b>🧠 Review SRS hari ini</b><div class="sm"><span><em>${due}</em> review jatuh tempo</span><span><em>${nw}</em> kata baru</span>${bl>due?`<span>📦 ${bl-due} tertunda</span>`:""}</div></div><button class="btn" id="srs-open">${due+nw?"Mulai review →":"Buka progres SRS"}</button>`;
-    box.querySelector("#srs-open").onclick=()=>window.open(url(),"_blank"); };
+    box.querySelector("#srs-open").onclick=()=>location.assign(url()); };
   draw(); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") draw(); });
   window.addEventListener("storage",e=>{ if(e.key===CFG.key) draw(); });
 })();
