@@ -555,7 +555,7 @@ var __reloading=false;
 addEventListener("pageshow",e=>{ if(e.persisted){ __reloading=true; location.reload(); } });
 /* View Transition antar halaman: kalau gagal/dibatalkan, navigasi tetap jalan; lewati saat halaman akan dimuat ulang */
 addEventListener("pagereveal",e=>{ const vt=e.viewTransition; if(!vt) return; vt.ready.catch(()=>{}); vt.finished.catch(()=>{}); vt.updateCallbackDone&&vt.updateCallbackDone.catch(()=>{}); if(__reloading||document.visibilityState==="hidden") vt.skipTransition(); });
-addEventListener("pageswap",e=>{ const vt=e.viewTransition; if(!vt) return; vt.ready.catch(()=>{}); vt.finished.catch(()=>{}); });</script>
+addEventListener("pageswap",e=>{ const vt=e.viewTransition; if(!vt) return; vt.ready.catch(()=>{}); vt.finished.catch(()=>{}); try{ if(/tg2\.html/.test(e.activation.entry.url)) vt.skipTransition(); }catch(err){} });</script>
 </head>
 <body>
 <div id="boot" role="progressbar" aria-label="Memuat"><div class="boot-in"><div class="boot-mark">三</div><div class="boot-bar"><i></i></div><div class="boot-t" id="boot-t">JLPT N3</div></div></div>
