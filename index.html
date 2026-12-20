@@ -17,13 +17,20 @@ body.qsolo .n3-layout{grid-template-columns:1fr!important}
 .kq-dir .lb{font-size:12px;color:var(--muted);font-weight:700;margin-right:2px}
 .kq-r{display:flex;gap:8px;align-items:center}
 #kq-dsel{padding:6px 10px;border-radius:99px;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:180px}
+
+/* banner diperkecil saat membuka materi */
+body.inner .hero-grid, body.inner .hero h1, body.inner .hero>.in>p{display:none!important}
+body.inner .hero .in{padding-top:12px!important;padding-bottom:10px!important}
+@media(max-width:640px){ body.inner .credit{display:none} }
+.sec-desc{margin:-6px 0 16px;font-size:13.5px;color:var(--muted);line-height:1.55;max-width:720px}
+.sec-desc b{color:var(--ink)}
 </style>
 <title>N1 Dojo — Belajar JLPT N1 bareng YangYang</title>
 <meta name="description" content="Belajar JLPT N1 gratis: tata bahasa, kosakata, kanji, flashcard, dan kuis dengan penjelasan Bahasa Indonesia.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23c8372d'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>一</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho+B1:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'"><noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho+B1:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho+B1:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho+B1:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --bg:#f7f4ee; --bg2:#efeae1; --card:#ffffff; --ink:#1d1b18; --muted:#6f695f; --line:#e6dfd3;
@@ -388,7 +395,7 @@ h2{font-size:26px;letter-spacing:-.6px}
 }
 /* ================= UX KIT: loading, transisi, feedback ================= */
 :root{--d1:160ms;--d2:220ms;--d3:300ms;--ez:cubic-bezier(.2,.7,.2,1)}
-@view-transition{navigation:auto}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:var(--d2)}
 /* splash */
 #boot{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--boot-bg,#14040a);transition:opacity var(--d3) var(--ez),visibility var(--d3)}
@@ -463,7 +470,11 @@ section{animation:secIn var(--d3) var(--ez)!important}
 </style>
 <link rel="stylesheet" href="srs/srs.css?v=1">
 <script>function goBack(u){ try{ if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){ history.back(); return; } }catch(e){} location.href=u; }
-addEventListener("pageshow",e=>{ if(e.persisted) location.reload(); });</script>
+var __reloading=false;
+addEventListener("pageshow",e=>{ if(e.persisted){ __reloading=true; location.reload(); } });
+/* View Transition antar halaman: kalau gagal/dibatalkan, navigasi tetap jalan; lewati saat halaman akan dimuat ulang */
+addEventListener("pagereveal",e=>{ const vt=e.viewTransition; if(!vt) return; vt.ready.catch(()=>{}); vt.finished.catch(()=>{}); vt.updateCallbackDone&&vt.updateCallbackDone.catch(()=>{}); if(__reloading||document.visibilityState==="hidden") vt.skipTransition(); });
+addEventListener("pageswap",e=>{ const vt=e.viewTransition; if(!vt) return; vt.ready.catch(()=>{}); vt.finished.catch(()=>{}); });</script>
 </head>
 <body>
 <div id="boot" role="progressbar" aria-label="Memuat"><div class="boot-in"><div class="boot-mark">一</div><div class="boot-bar"><i></i></div><div class="boot-t" id="boot-t">JLPT N1</div></div></div>
@@ -647,6 +658,7 @@ addEventListener("pageshow",e=>{ if(e.persisted) location.reload(); });</script>
 <!-- EXAM -->
 <section id="exam">
   <h2>📝 Dari soal JLPT N1 sebelumnya</h2>
+  <p class="sec-desc"><b>Soal JLPT</b> = daftar kosakata &amp; kanji yang benar-benar pernah keluar di ujian asli, lengkap dengan sumber ujiannya. Bisa ditandai hafal/favorit dan diulang di 🧠 Review SRS (sumber “Soal JLPT”).</p>
   <p class="muted small" style="margin-top:-8px">Kata yang benar-benar keluar di bagian 文字・語彙 soal JLPT N1 (2010–2026 + workbook resmi). Sumber soal: <a href="https://astrajlpt.github.io/astraJLPT-Editorial/levels/N1.html" target="_blank" rel="noopener">astraJLPT</a>.</p>
   <div class="bar">
     <div class="chips" id="x-kind">
@@ -675,6 +687,7 @@ addEventListener("pageshow",e=>{ if(e.persisted) location.reload(); });</script>
 <!-- FLASHCARD -->
 <section id="flash">
   <h2>🃏 Flashcard</h2>
+  <p class="sec-desc"><b>Flashcard</b> = balik kartu bebas tanpa jadwal, cocok untuk melihat-lihat. Untuk hafalan jangka panjang yang dijadwalkan otomatis, pakai <b>🧠 Review SRS</b>. Untuk tes cepat pilihan ganda, pakai <b>🎯 Kuis</b>.</p>
   <div class="bar">
     <div class="chips" id="fc-deck">
       <button class="chip on" data-d="v">Kosakata</button>
@@ -750,7 +763,7 @@ addEventListener("pageshow",e=>{ if(e.persisted) location.reload(); });</script>
     </div>
     <div class="card" style="grid-column:1/-1">
       <h3>☁️ Sinkronisasi online</h3>
-      <p class="muted small" style="margin-top:0">Simpan progres (hafalan, favorit, skor kuis, kalender &amp; waktu belajar) di akun GitHub kamu, supaya datanya sama di HP dan komputer. Data disimpan di <b>Gist pribadi</b> yang hanya bisa dilihat kamu. Berlaku untuk halaman Bahasa Jepang dan Bahasa Inggris sekaligus.</p>
+      <p class="muted small" style="margin-top:0">Simpan progres (hafalan, favorit, skor kuis, kalender &amp; waktu belajar) di akun GitHub kamu, supaya datanya sama di HP dan komputer. Data disimpan di <b>Secret Gist</b> milikmu. Secret Gist tidak muncul di profil atau pencarian, <b>tetapi siapa pun yang mengetahui tautannya bisa membacanya</b> — jangan bagikan tautan Gist tersebut. Yang ikut tersinkron: progres N1 (hafal, favorit, salah, skor, kalender &amp; waktu) serta semua data SRS (Review SRS N1 &amp; N3 termasuk catatan dan kartu ditangguhkan, dan kuis SRS Kelas/Kosakata). Progres lain di halaman N3 (tanda hafal flashcard, Bunpo, Kanji) masih tersimpan lokal di browser ini saja.</p>
       <div id="sync-off">
         <ol class="small" style="padding-left:18px;margin:6px 0 12px">
           <li>Buka <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Sinkron%20progres%20belajar" target="_blank" rel="noopener">halaman buat token GitHub</a>. Izin <b>gist</b> sudah otomatis tercentang (jangan centang yang lain).</li>
@@ -1276,8 +1289,19 @@ $$("#set-theme .chip").forEach(c=>c.onclick=()=>{ S.set.theme=c.dataset.v; save(
 $$("#set-tr .chip").forEach(c=>c.onclick=()=>{ S.set.showTr=c.dataset.v==="1"; save(); renderSettings(); refreshAll(); });
 $$("#set-goal .chip").forEach(c=>c.onclick=()=>{ S.set.goal=+c.dataset.v; save(); renderSettings(); renderHome(); });
 $$("#set-rate .chip").forEach(c=>c.onclick=()=>{ S.set.rate=+c.dataset.v; save(); renderSettings(); say("こんにちは"); });
-$("#exp").onclick = () => { const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"})); a.download="n1-dojo-progres.json"; a.click(); toast("⬇️ Progres diekspor"); };
-$("#imp").onchange = e => { const f=e.target.files[0]; if(!f) return; f.text().then(t=>{ try{ S=Object.assign(defState(),JSON.parse(t)); save(); refreshAll(); applyTheme(); renderSettings(); toast("⬆️ Progres diimpor"); }catch(err){ toast("File tidak valid"); } }); };
+/* Ekspor/impor mencakup progres N1 + semua data belajar lain di situs ini (SRS, catatan, kartu ditangguhkan, kalender, N3).
+   Token sinkronisasi (dojo_sync_v1) TIDAK pernah ikut diekspor. */
+const EXTRA_KEYS=k=>k!==KEY&&k!=="dojo_sync_v1"&&(/^srs_/.test(k)||/^n3/.test(k)||["kelas_srs_v1","kelas_v2","dojo_time_v1","n1tr"].includes(k));
+$("#exp").onclick = () => { try{ const extra={}; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(EXTRA_KEYS(k)) extra[k]=localStorage.getItem(k); }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.assign({},S,{_extra:extra,_exported:new Date().toISOString()}),null,1)],{type:"application/json"})); a.download="n1-dojo-progres.json"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast("⬇️ Progres diekspor ("+(1+Object.keys(extra).length)+" bagian data)"); }catch(err){ UX.toast("Gagal mengekspor","err"); } };
+$("#imp").onchange = async e => { const inp=e.target, f=inp.files[0]; inp.value=""; if(!f) return;
+  let o; try{ o=JSON.parse(await f.text()); if(!o||typeof o!=="object"||!o.done) throw 0; }catch(err){ return UX.toast("File tidak valid","err"); }
+  const extra=o._extra&&typeof o._extra==="object"?o._extra:null;
+  if(!(await UX.confirm({title:"Impor progres?",text:"Progres di browser ini akan diganti dengan isi file"+(extra?" (termasuk data SRS, catatan, dan halaman N3)":"")+". Pastikan kamu sudah mengekspor cadangan bila perlu.",ok:"Ya, impor"}))) return;
+  try{ delete o._extra; delete o._exported; S=Object.assign(defState(),o); save();
+    if(extra) Object.entries(extra).forEach(([k,v])=>{ if(EXTRA_KEYS(k)&&typeof v==="string") localStorage.setItem(k,v); });
+    refreshAll(); applyTheme(); renderSettings(); toast("⬆️ Progres diimpor"); }catch(err){ UX.toast("Gagal mengimpor: "+(err&&err.name==="QuotaExceededError"?"penyimpanan penuh":"data rusak"),"err"); } };
 $("#reset").onclick = async () => {
   if(!(await UX.confirm({title:"Reset semua progres?",text:"Hafalan, favorit, dan skor kuis di browser ini akan dihapus. Pengaturan tetap disimpan. Tindakan ini tidak bisa dibatalkan.",ok:"Ya, reset",danger:true}))) return;
   const set=S.set; S=defState(); S.set=set; S._mig=1; save(); refreshAll(); toast("Progres direset");
@@ -1865,6 +1889,17 @@ async function pull(){
   const txt=f.truncated ? await (await fetch(f.raw_url,{cache:"no-store"})).text() : f.content;
   return JSON.parse(txt||"{}");
 }
+const SRS_SYNC_KEYS=["srs_n1_v1","srs_n3_v1","kelas_srs_v1","n3k_srs_v1"];
+function srsMerge(k,a,b){
+  if(!a) return b||null; if(!b) return a;
+  if(/^srs_/.test(k)){ // Review SRS: kartu dengan review terakhir paling baru menang; riwayat digabung
+    const o=Object.assign({},b,a), cards=Object.assign({},b.cards||{});
+    for(const [id,c] of Object.entries(a.cards||{})){ const r=cards[id]; if(!r||(c.last_review||0)>=(r.last_review||0)) cards[id]=c; }
+    const seen=new Set(), log=[]; for(const e of [...(b.log||[]),...(a.log||[])]){ const key=e[0]+"|"+e[1]; if(!seen.has(key)){ seen.add(key); log.push(e); } }
+    log.sort((x,y)=>x[0]-y[0]); const fail=Object.assign({},b.fail||{}); for(const [w,n] of Object.entries(a.fail||{})) fail[w]=Math.max(n,fail[w]||0);
+    return Object.assign(o,{cards,log:log.slice(-12000),fail,notes:Object.assign({},b.notes||{},a.notes||{}),susp:Object.assign({},b.susp||{},a.susp||{})}); }
+  const out=Object.assign({},b); for(const [id,c] of Object.entries(a)){ const r=out[id]; if(!r||(c.last||0)>=(r.last||0)) out[id]=c; } return out; // kuis SRS lama
+}
 let syBusy=false, syAgain=false, syTimer=0;
 async function syncNow(quiet){
   if(!SY.token||!SY.gistId) return;
@@ -1890,6 +1925,12 @@ async function syncNow(quiet){
       ["jp","en"].forEach(l=>Object.entries(d[l]||{}).forEach(([k,v])=>others[l][k]=(others[l][k]||0)+v));
       Object.entries(d.time||{}).forEach(([k,v])=>{ const o=others.time[k]||(others.time[k]={jp:0,en:0}); o.jp+=v.jp||0; o.en+=v.en||0; }); });
     SY.others=others; SY.ndev=Object.keys(R.devices).length;
+    // ---- data SRS (Review SRS N1/N3 + kuis SRS lama), digabung per kartu ----
+    R.srs=R.srs||{};
+    for(const k of SRS_SYNC_KEYS){ let loc=null; try{ loc=JSON.parse(localStorage.getItem(k)); }catch(e){}
+      const m=srsMerge(k,loc,R.srs[k]); if(!m) continue;
+      const ms=JSON.stringify(m); if(ms!==localStorage.getItem(k)){ try{ localStorage.setItem(k,ms); }catch(e){} }
+      R.srs[k]=m; }
     R.v=1; R.saved=Date.now();
     await gh("/gists/"+SY.gistId,{method:"PATCH",body:JSON.stringify({files:{[GFILE]:{content:JSON.stringify(R)}}})});
     SY.last=Date.now(); sySave();
@@ -2018,12 +2059,14 @@ setInterval(()=>{ if(SY.token && document.visibilityState==="visible") syncNow(t
   window.UX={toast,busy,confirm:confirmBox,toggleDrop,enter};
   /* splash: hilang begitu halaman & font benar-benar siap */
   const boot=document.getElementById("boot");
-  if(boot){ const fonts=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
-    Promise.race([fonts,new Promise(r=>setTimeout(r,2500))]).then(()=>requestAnimationFrame(()=>{ boot.classList.add("gone"); setTimeout(()=>boot.remove(),reduce()?0:320); })); }
+  if(boot){ const dom=document.readyState==="loading"?new Promise(r=>document.addEventListener("DOMContentLoaded",r,{once:true})):Promise.resolve();
+    const fonts=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
+    dom.then(()=>Promise.race([fonts,new Promise(r=>setTimeout(r,1500))])).then(()=>requestAnimationFrame(()=>{ boot.classList.add("gone"); setTimeout(()=>boot.remove(),reduce()?0:320); })); }
 })();
 
 (function(){
-  const _g=go; go=function(t){ _g(t); UX.enter(document.getElementById(t)); };
+  const _g=go; go=function(t){ _g(t); document.body.classList.toggle("inner",t!=="home"); UX.enter(document.getElementById(t)); };
+  document.body.classList.toggle("inner",!(document.getElementById("home")||{}).classList?.contains("on"));
   document.querySelectorAll("#settings .chips .chip").forEach(c=>c.addEventListener("click",()=>UX.toast("Pengaturan disimpan")));
   const sn=document.getElementById("sync-now"); if(sn) sn.onclick=()=>UX.busy(sn,{loading:"Menyinkronkan…",ok:"Tersinkron",fail:"Gagal sinkron",toastOk:"Progres tersinkron"},()=>syncNow(true));
   const sc=document.getElementById("sync-connect"); if(sc) sc.onclick=()=>{ const i=document.getElementById("sync-token"), t=i.value; if(!t.trim()) return UX.toast("Tempel token dulu","err"); i.value=""; UX.busy(sc,{loading:"Menghubungkan…",ok:"Terhubung",fail:"Gagal",toastOk:"Terhubung ke GitHub"},()=>syConnect(t)); };
@@ -2034,7 +2077,7 @@ setInterval(()=>{ if(SY.token && document.visibilityState==="visible") syncNow(t
   if(qz){
     document.body.classList.add("qsolo"); document.title="Kuis — N1 Dojo";
     const sec=document.getElementById("quiz"), bar=document.createElement("div"); bar.className="qs-bar";
-    bar.innerHTML='<b>🎯 Kuis JLPT N1</b><button class="chip">← Kembali</button>';
+    bar.innerHTML='<div><b>🎯 Kuis JLPT N1</b><div class="sec-desc" style="margin:4px 0 0">Tes cepat pilihan ganda. Skor tercatat di Beranda; tidak mengubah jadwal Review SRS.</div></div><button class="chip">← Kembali</button>';
     const h=sec.querySelector("h2"); if(h) h.hidden=true; sec.insertBefore(bar,sec.firstChild);
     bar.querySelector("button").onclick=()=>{ goBack(location.pathname); };
     g("quiz");
