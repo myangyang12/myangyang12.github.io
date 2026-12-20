@@ -558,7 +558,8 @@ addEventListener("pageshow",e=>{ if(e.persisted){ __reloading=true; location.rel
 /* View Transition antar halaman: kalau gagal/dibatalkan, navigasi tetap jalan; lewati saat halaman akan dimuat ulang */
 addEventListener("pagereveal",e=>{ const vt=e.viewTransition; if(!vt) return; vt.ready.catch(()=>{}); vt.finished.catch(()=>{}); vt.updateCallbackDone&&vt.updateCallbackDone.catch(()=>{}); if(__reloading||document.visibilityState==="hidden") vt.skipTransition(); });
 addEventListener("pageswap",e=>{ const vt=e.viewTransition; if(!vt) return; vt.ready.catch(()=>{}); vt.finished.catch(()=>{}); try{ if(/tg2\.html/.test(e.activation.entry.url)) vt.skipTransition(); }catch(err){} });</script>
-<link rel="stylesheet" href="ui/calm.css?v=1">
+<link rel="stylesheet" href="ui/calm.css?v=2">
+<script src="ui/studytime.js?v=1"></script>
 <script src="ui/calm.js?v=1" defer></script>
 </head>
 <body>
@@ -597,7 +598,7 @@ addEventListener("pageswap",e=>{ const vt=e.viewTransition; if(!vt) return; vt.r
     <div class="card stat"><b id="st-today">0 / 20</b><div class="lbl">⚡ Target hari ini</div><div class="ring"><span id="st-today-bar" style="background:var(--gold)"></span></div></div>
     <div class="card stat"><b id="st-total">0%</b><div class="lbl">🎓 Kata dihafal</div><div class="ring"><span id="st-total-bar" style="background:var(--green)"></span></div></div>
     <div class="card stat"><b id="st-best">–</b><div class="lbl">🏆 Skor kuis terbaik</div></div>
-    <div class="card stat stat-time"><b id="st-time">0 / 30 mnt</b><div class="lbl">⏱️ Waktu belajar hari ini</div><div class="ring"><span id="st-time-bar" style="background:var(--blue)"></span></div></div>
+    <div class="card stat stat-time"><b id="st-time">0 / 30 mnt</b><div class="lbl">⏱️ Waktu belajar hari ini</div><div class="ring"><span id="st-time-bar" style="background:var(--blue)"></span></div><div class="lbl" id="st-time-sub" style="margin-top:6px"></div></div>
   </div>
 
   <div class="card" style="margin-bottom:14px">
@@ -870,44 +871,61 @@ const stSave=()=>{ try{ localStorage.setItem("n3_stats_v1",JSON.stringify(ST)); 
 function stAct(n=1){ const d=today(); ST.days[d]=(ST.days[d]||0)+n; stSave(); }
 function stMiss(v){ const k=knKey(v); ST.miss[k]=(ST.miss[k]||0)+1; stSave(); }
 function stQuiz(p){ ST.quiz.push(p); if(ST.quiz.length>50) ST.quiz=ST.quiz.slice(-50); if(ST.best==null||p>ST.best) ST.best=p; stSave(); }
-function streak(){ let n=0, d=new Date(); const has=k=>(ST.days[k]||0)>0||(ST.time[k]||0)>=60;
+function streak(){ let n=0, d=new Date(); const has=k=>(ST.days[k]||0)>0||SEC(k)>=60;
   if(!has(today())) d.setDate(d.getDate()-1); while(has(d.toLocaleDateString("sv"))){ n++; d.setDate(d.getDate()-1); } return n; }
 const fmtMin=s=>{ const m=Math.round(s/60); return m>=60?`${Math.floor(m/60)} j ${m%60} mnt`:`${m} mnt`; };
-let lastInput=Date.now(); ["pointerdown","keydown","touchstart","wheel"].forEach(ev=>addEventListener(ev,()=>{ lastInput=Date.now(); },{passive:true}));
-setInterval(()=>{ if(!document.body.classList.contains("fs")||document.visibilityState!=="visible"||Date.now()-lastInput>90000) return;
-  const d=today(); ST.time[d]=(ST.time[d]||0)+5; stSave(); },5000);
+/* Waktu kuis dicatat oleh ui/studytime.js (sumber yang sama dengan N1 & TG2). ST.time = data lama, tidak diubah lagi. */
+const SEC=k=>window.StudyTime?StudyTime.day(k).total:(ST.time[k]||0);
+const fmtMS=s=>{ s=Math.round(s); if(s<60) return s+" dtk"; const m=Math.floor(s/60); return m>=60?`${Math.floor(m/60)} j ${m%60} mnt`:`${m} mnt ${String(s%60).padStart(2,"0")} dtk`; };
+window.STUDY_RESUME=/[?&]srs=/.test(location.search);
+window.STUDY_STATE=()=>{
+  const on=id=>{ const e=document.getElementById(id); return !!e&&e.classList.contains("on"); }, fs=document.body.classList.contains("fs");
+  if(document.querySelector("#srs-app .srs-q")) return "v";
+  if(on("n3")&&fs&&N3.tab==="vocab"&&KQ&&KQ.phase!=="end"&&document.querySelector("#n3-body [data-kqo]")) return "v";
+  if(on("n3")&&fs&&N3.tab==="quiz"&&document.querySelector("#n3-body [data-q]:not([disabled])")) return "v";
+  if(on("bunpo")&&BPS.mode==="q"&&document.querySelector("#bp-body [data-bq]:not([disabled])")) return "s";
+  if(on("kanji")&&KJS.mode==="q"&&document.querySelector("#kj-body [data-kq]:not([disabled])")) return "s";
+  return null; };
+var calSig="";
+function renderTimeLive(force){ if(!window.StudyTime||(!force&&!on_("home"))) return; const t=StudyTime.today(), sec=t.total;
+  $("#st-time").innerHTML=`${Math.floor(sec/60)} <small>/ ${ST.tgoal} mnt</small>`; $("#st-time-bar").style.width=Math.min(100,sec/(ST.tgoal*60)*100)+"%";
+  const sub=$("#st-time-sub"); if(sub) sub.innerHTML=`📗 Kosakata ${fmtMS(t.v)} · 📝 Soal ${fmtMS(t.s)}${t.old>=1?` · data lama ${fmtMS(t.old)}`:""}`;
+  const sig=today()+"|"+CAL.y+"-"+CAL.m+"|"+CAL.sel+"|"+(CAL.sel===today()?Math.floor(sec):Math.floor(sec/60)); if(sig!==calSig){ calSig=sig; renderCalendar(); } }
+function on_(id){ const e=document.getElementById(id); return !!e&&e.classList.contains("on"); }
+addEventListener("studytime",()=>renderTimeLive());
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"){ calSig=""; renderTimeLive(); } });
 const CAL={y:new Date().getFullYear(),m:new Date().getMonth(),sel:today()};
 const BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 function renderCalendar(){ const box=$("#cal"); if(!box) return; const g=ST.tgoal*60, first=new Date(CAL.y,CAL.m,1), nD=new Date(CAL.y,CAL.m+1,0).getDate(), lead=(first.getDay()+6)%7;
   $("#cal-title").textContent=`${BLN[CAL.m]} ${CAL.y}`;
   let c=["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(x=>`<div class="cal-h">${x}</div>`).join(""); for(let i=0;i<lead;i++) c+="<div></div>";
   let tot=0,days=0,best=0;
-  for(let d=1;d<=nD;d++){ const k=new Date(CAL.y,CAL.m,d).toLocaleDateString("sv"), sec=ST.time[k]||0, a=ST.days[k]||0, st=sec>=60||a>0;
+  for(let d=1;d<=nD;d++){ const k=new Date(CAL.y,CAL.m,d).toLocaleDateString("sv"), sec=SEC(k), a=ST.days[k]||0, st=sec>=60||a>0;
     if(sec>0){ tot+=sec; best=Math.max(best,sec); } if(st) days++;
     const lv=sec===0?(st?1:0):sec>=g?4:sec>=g*.6?3:sec>=g*.3?2:1;
     c+=`<button class="cal-d l${lv} ${k===today()?"today":""} ${k===CAL.sel?"sel":""}" data-day="${k}"><span>${d}</span><small>${sec>=60?Math.round(sec/60)+"m":st?"✓":""}</small>${sec>=g?"<i>🎯</i>":""}</button>`; }
   box.innerHTML=c; box.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{ CAL.sel=b.dataset.day; renderCalendar(); });
   $("#cal-sum").innerHTML=`<div><b>${fmtMin(tot)}</b><span>Total bulan ini</span></div><div><b>${days} hari</b><span>Hari belajar</span></div><div><b>${days?fmtMin(tot/days):"0 mnt"}</b><span>Rata-rata/hari</span></div><div><b>${fmtMin(best)}</b><span>Rekor harian</span></div>`;
-  const dt=new Date(CAL.sel+"T00:00"), HR=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"], s=ST.time[CAL.sel]||0;
-  $("#cal-detail").innerHTML=`<b>${HR[dt.getDay()]}, ${dt.getDate()} ${BLN[dt.getMonth()]} ${dt.getFullYear()}</b><div class="cal-split"><span>⏱️ Waktu belajar: <b>${fmtMin(s)}</b></span><span>📚 ${ST.days[CAL.sel]||0} aktivitas</span>${s>=g?"<span>🎯 target tercapai</span>":""}</div>`; }
+  const dt=new Date(CAL.sel+"T00:00"), HR=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"], T2=window.StudyTime?StudyTime.day(CAL.sel):{v:0,s:0,old:ST.time[CAL.sel]||0,total:ST.time[CAL.sel]||0}, s=T2.total;
+  $("#cal-detail").innerHTML=`<b>${HR[dt.getDay()]}, ${dt.getDate()} ${BLN[dt.getMonth()]} ${dt.getFullYear()}</b><div class="cal-split"><span>📗 Kuis kosakata: <b>${fmtMS(T2.v)}</b></span><span>📝 Kuis soal: <b>${fmtMS(T2.s)}</b></span>${T2.old>=1?`<span title="Dicatat sebelum ada rincian per jenis kuis">🗂️ Data lama (tanpa rincian): <b>${fmtMS(T2.old)}</b></span>`:""}<span>⏱️ Total: <b>${fmtMS(s)}</b></span><span>📚 ${ST.days[CAL.sel]||0} aktivitas</span>${s>=g?"<span>🎯 target tercapai</span>":""}</div>`; }
 $("#cal-prev").onclick=()=>{ CAL.m--; if(CAL.m<0){CAL.m=11;CAL.y--;} renderCalendar(); };
 $("#cal-next").onclick=()=>{ CAL.m++; if(CAL.m>11){CAL.m=0;CAL.y++;} renderCalendar(); };
 $("#cal-today").onclick=()=>{ const n=new Date(); CAL.y=n.getFullYear(); CAL.m=n.getMonth(); CAL.sel=today(); renderCalendar(); };
 function say(t){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang="ja-JP"; u.rate=.9; speechSynthesis.speak(u); }catch(e){} }
 function nextDay(){ return DAYS.find(d=>dayV(d).some(v=>KN[knKey(v)]!==1))||DAYS[0]; }
 function renderHome(){
-  const tn=ST.days[today()]||0, nk=N3V.filter(v=>KN[knKey(v)]===1).length, sec=ST.time[today()]||0;
+  const tn=ST.days[today()]||0, nk=N3V.filter(v=>KN[knKey(v)]===1).length;
   $("#st-streak").textContent=streak();
   $("#st-today").textContent=`${Math.min(tn,ST.goal)} / ${ST.goal}`; $("#st-today-bar").style.width=Math.min(100,tn/ST.goal*100)+"%";
   $("#st-total").innerHTML=`${Math.round(nk/N3V.length*100)}% <small>${nk}/${N3V.length}</small>`; $("#st-total-bar").style.width=(nk/N3V.length*100)+"%";
   $("#st-best").textContent=ST.best!=null?ST.best+"%":"–";
-  $("#st-time").innerHTML=`${Math.round(sec/60)} <small>/ ${ST.tgoal} mnt</small>`; $("#st-time-bar").style.width=Math.min(100,sec/(ST.tgoal*60)*100)+"%";
+  calSig=""; renderTimeLive(true);
   const v=N3V[Math.floor(Date.now()/864e5)%N3V.length];
   $("#wotd-w").textContent=v.w; $("#wotd-r").textContent=v.r!==v.w?v.r:""; $("#wotd-m").textContent=v.m; $("#wotd-d").textContent=`Day ${v.d} · ${N3T[v.d]||""}`; $("#wotd-say").onclick=()=>say(v.r||v.w);
   $("#day-progress").innerHTML=DAYS.map(d=>{ const V=dayV(d), k=V.filter(x=>KN[knKey(x)]===1).length, p=Math.round(k/V.length*100); return `<button class="dp ${p===100?"full":""}" data-hd="${d}" title="Day ${d}: ${k}/${V.length} hafal">D${d}<i><b style="width:${p}%"></b></i></button>`; }).join("");
   $$("#day-progress [data-hd]").forEach(b=>b.onclick=()=>{ N3.day=+b.dataset.hd; N3.i=0; n3Save(); go("n3"); });
   const DN=["Min","Sen","Sel","Rab","Kam","Jum","Sab"]; let w=""; for(let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); const k=d.toLocaleDateString("sv"), a=ST.days[k]||0;
-    w+=`<div><i class="${a||(ST.time[k]||0)>=60?"on":""}" title="${a} aktivitas"></i>${DN[d.getDay()]}</div>`; } $("#week").innerHTML=w;
+    w+=`<div><i class="${a||SEC(k)>=60?"on":""}" title="${a} aktivitas"></i>${DN[d.getDay()]}</div>`; } $("#week").innerHTML=w;
   const hist=ST.quiz.slice(-12); $("#chart").innerHTML=hist.map(p=>`<div class="bar" style="height:${Math.max(4,p)}%"><span>${p}</span></div>`).join("");
   $("#chart-empty").style.display=hist.length?"none":"block"; $("#chart").style.display=hist.length?"flex":"none";
   const hard=Object.entries(ST.miss).sort((a,b)=>b[1]-a[1]).slice(0,6);

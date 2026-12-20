@@ -477,7 +477,8 @@ addEventListener("pageshow",e=>{ if(e.persisted){ __reloading=true; location.rel
 /* View Transition antar halaman: kalau gagal/dibatalkan, navigasi tetap jalan; lewati saat halaman akan dimuat ulang */
 addEventListener("pagereveal",e=>{ const vt=e.viewTransition; if(!vt) return; vt.ready.catch(()=>{}); vt.finished.catch(()=>{}); vt.updateCallbackDone&&vt.updateCallbackDone.catch(()=>{}); if(__reloading||document.visibilityState==="hidden") vt.skipTransition(); });
 addEventListener("pageswap",e=>{ const vt=e.viewTransition; if(!vt) return; vt.ready.catch(()=>{}); vt.finished.catch(()=>{}); try{ if(/tg2\.html/.test(e.activation.entry.url)) vt.skipTransition(); }catch(err){} });</script>
-<link rel="stylesheet" href="ui/calm.css?v=1">
+<link rel="stylesheet" href="ui/calm.css?v=2">
+<script src="ui/studytime.js?v=1"></script>
 <script src="ui/calm.js?v=1" defer></script>
 </head>
 <body>
@@ -547,7 +548,7 @@ addEventListener("pageswap",e=>{ const vt=e.viewTransition; if(!vt) return; vt.r
     <div class="sb"><span class="lbl">⚡ Target hari ini</span><b id="st-today">0 / 20</b><div class="ring"><span id="st-today-bar" style="background:var(--gold)"></span></div></div>
     <div class="sb"><span class="lbl">🎓 Total dikuasai</span><b id="st-total">0%</b><div class="ring"><span id="st-total-bar" style="background:var(--green)"></span></div></div>
     <div class="sb"><span class="lbl">🏆 Skor kuis terbaik</span><b id="st-best">–</b></div>
-    <div class="sb"><span class="lbl">⏱️ Waktu kuis hari ini</span><b id="st-time">0 / 30 mnt</b><div class="ring"><span id="st-time-bar" style="background:var(--blue)"></span></div><div class="sub" id="st-time-sub"></div></div>
+    <div class="sb"><span class="lbl">⏱️ Waktu belajar hari ini</span><b id="st-time">0 / 30 mnt</b><div class="ring"><span id="st-time-bar" style="background:var(--blue)"></span></div><div class="sub" id="st-time-sub"></div></div>
   </div>
 
   <div class="home-grid">
@@ -976,7 +977,7 @@ function exitFocus(){}
 document.addEventListener("fullscreenchange",()=>{ if(!document.fullscreenElement&&KQ){ KQ=null; renderKelas(); } });
 
 /* ================= HOME ================= */
-function renderHome(){
+function renderHome(){ try{ calSig=""; renderTimeStat(); }catch(e){}
   const tot = GRAMMAR.length+VOCAB.length+KANJI.length+XV.length+XK.length;
   const dn = ["g","v","k","x","y"].reduce((a,t)=>a+S.done[t].length,0);
   const todayN = actDay(today())||0, goal=S.set.goal;
@@ -1295,7 +1296,7 @@ $$("#set-goal .chip").forEach(c=>c.onclick=()=>{ S.set.goal=+c.dataset.v; save()
 $$("#set-rate .chip").forEach(c=>c.onclick=()=>{ S.set.rate=+c.dataset.v; save(); renderSettings(); say("こんにちは"); });
 /* Ekspor/impor mencakup progres N1 + semua data belajar lain di situs ini (SRS, catatan, kartu ditangguhkan, kalender, N3).
    Token sinkronisasi (dojo_sync_v1) TIDAK pernah ikut diekspor. */
-const EXTRA_KEYS=k=>k!==KEY&&k!=="dojo_sync_v1"&&(/^srs_/.test(k)||/^n3/.test(k)||/^tg2_/.test(k)||["kelas_srs_v1","kelas_v2","dojo_time_v1","n1tr"].includes(k));
+const EXTRA_KEYS=k=>k!==KEY&&k!=="dojo_sync_v1"&&(/^srs_/.test(k)||/^n3/.test(k)||/^tg2_/.test(k)||["kelas_srs_v1","kelas_v2","dojo_time_v1","study_time_v1","n1tr"].includes(k));
 $("#exp").onclick = () => { try{ const extra={}; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(EXTRA_KEYS(k)) extra[k]=localStorage.getItem(k); }
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.assign({},S,{_extra:extra,_exported:new Date().toISOString()}),null,1)],{type:"application/json"})); a.download="n1-dojo-progres.json"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   toast("⬇️ Progres diekspor ("+(1+Object.keys(extra).length)+" bagian data)"); }catch(err){ UX.toast("Gagal mengekspor","err"); } };
@@ -1305,7 +1306,7 @@ $("#imp").onchange = async e => { const inp=e.target, f=inp.files[0]; inp.value=
   if(!(await UX.confirm({title:"Impor progres?",text:"Progres di browser ini akan diganti dengan isi file"+(extra?" (termasuk data SRS, catatan, dan halaman N3)":"")+". Pastikan kamu sudah mengekspor cadangan bila perlu.",ok:"Ya, impor"}))) return;
   try{ delete o._extra; delete o._exported; S=Object.assign(defState(),o); save();
     if(extra) Object.entries(extra).forEach(([k,v])=>{ if(EXTRA_KEYS(k)&&typeof v==="string") localStorage.setItem(k,v); });
-    refreshAll(); applyTheme(); renderSettings(); toast("⬆️ Progres diimpor"); }catch(err){ UX.toast("Gagal mengimpor: "+(err&&err.name==="QuotaExceededError"?"penyimpanan penuh":"data rusak"),"err"); } };
+    refreshAll(); applyTheme(); renderSettings(); calSig=""; renderTimeStat(); toast("⬆️ Progres diimpor"); }catch(err){ UX.toast("Gagal mengimpor: "+(err&&err.name==="QuotaExceededError"?"penyimpanan penuh":"data rusak"),"err"); } };
 $("#reset").onclick = async () => {
   if(!(await UX.confirm({title:"Reset semua progres?",text:"Hafalan, favorit, dan skor kuis di browser ini akan dihapus. Pengaturan tetap disimpan. Tindakan ini tidak bisa dibatalkan.",ok:"Ya, reset",danger:true}))) return;
   const set=S.set; S=defState(); S.set=set; S._mig=1; save(); refreshAll(); toast("Progres direset");
@@ -1801,30 +1802,36 @@ const CAL = { y:new Date().getFullYear(), m:new Date().getMonth(), sel:today(), 
 function tLoad(){ try{ return Object.assign({days:{},goal:30}, JSON.parse(localStorage.getItem(TKEY))||{}); }catch(e){ return {days:{},goal:30}; } }
 function tSave(T){ try{ localStorage.setItem(TKEY, JSON.stringify(T)); }catch(e){} }
 const fmtMin = s => { const m=Math.round(s/60); return m>=60 ? `${Math.floor(m/60)} j ${m%60} mnt` : `${m} mnt`; };
-["pointerdown","keydown","touchstart","scroll","wheel"].forEach(ev=>addEventListener(ev,()=>{ CAL.last=Date.now(); },{passive:true}));
-setInterval(()=>{
-  // Hanya dihitung saat sedang mengerjakan kuis
-  if(!(Q.active && document.getElementById("quiz")?.classList.contains("on"))) return;
-  if(document.visibilityState!=="visible") return;
-  if(Date.now()-CAL.last>90000) return;                      // tidak dihitung kalau diam > 90 detik
-  const T=tLoad(), d=today(); T.days[d]=T.days[d]||{jp:0,en:0}; T.days[d][LANG]+=5; tSave(T);
-  if(document.getElementById("home")?.classList.contains("on")) renderTimeStat();
-},5000);
+/* Waktu kuis dicatat oleh ui/studytime.js (sumber tunggal untuk N1, N3, TG2 & Review SRS). */
+window.STUDY_RESUME=/[?&]srs=/.test(location.search); // Review SRS melanjutkan kartu yang sama setelah reload
+window.STUDY_STATE=()=>{
+  const on=id=>{ const e=document.getElementById(id); return !!e&&e.classList.contains("on"); };
+  if(document.querySelector("#srs-app .srs-q")) return "v";
+  if(on("quiz")&&Q.active&&document.querySelector("#q-box .opt")) return (Q.cat==="v"||Q.cat==="x")?"v":"s";
+  if(on("kelas")&&KL.tab==="vocab"&&KQ&&KQ.phase!=="end"&&document.querySelector("#kelas [data-kqo]")) return "v";
+  if(on("kelas")&&KL.tab==="quiz"&&document.querySelector("#kl-body [data-klq]:not([disabled])")) return "s";
+  return null; };
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"){ calSig=""; renderTimeStat(); } });
+addEventListener("studytime",()=>{ if(document.getElementById("home")?.classList.contains("on")) renderTimeStat(); });
 function otherActs(d){
   const get=k=>{ try{ return (JSON.parse(localStorage.getItem(k))||{}).days?.[d]||0; }catch(e){ return 0; } };
   return {jp:get("n1dojo_v2")+actOthers("jp",d), en:get("en_dojo_v1")+actOthers("en",d)};
 }
 const goalOf = T => T["goal_"+LANG] || T.goal || 30;
+const fmtMS=s=>{ s=Math.round(s); if(s<60) return s+" dtk"; const m=Math.floor(s/60); return m>=60?`${Math.floor(m/60)} j ${m%60} mnt`:`${m} mnt ${String(s%60).padStart(2,"0")} dtk`; };
+var calSig="";
 function renderTimeStat(){
-  const T=tLoad(), t=tDay(T,today()), sec=t[LANG], g=goalOf(T)*60;
+  if(!window.StudyTime) return;
+  const T=tLoad(), t=StudyTime.today(), sec=t.total, g=goalOf(T)*60;
   const el=document.getElementById("st-time"); if(!el) return;
-  el.innerHTML=`${Math.round(sec/60)} <small>/ ${goalOf(T)} mnt</small>`;
+  el.innerHTML=`${Math.floor(sec/60)} <small>/ ${goalOf(T)} mnt</small>`;
   document.getElementById("st-time-bar").style.width=Math.min(100,sec/g*100)+"%";
-  document.getElementById("st-time-sub").textContent=(LANG==="jp"?"🇯🇵 Bahasa Jepang":"🇬🇧 Bahasa Inggris");
-  renderCalendar();
+  document.getElementById("st-time-sub").innerHTML=`📗 Kosakata ${fmtMS(t.v)} · 📝 Soal ${fmtMS(t.s)}${t.old>=1?` · data lama ${fmtMS(t.old)}`:""}`;
+  const sig=today()+"|"+CAL.y+"-"+CAL.m+"|"+CAL.sel+"|"+(CAL.sel===today()?Math.floor(sec):Math.floor(sec/60));
+  if(sig!==calSig){ calSig=sig; renderCalendar(); }
 }
 function renderCalendar(){
-  const box=document.getElementById("cal"); if(!box) return;
+  const box=document.getElementById("cal"); if(!box||!window.StudyTime) return;
   const T=tLoad(), g=goalOf(T)*60, first=new Date(CAL.y,CAL.m,1), nDays=new Date(CAL.y,CAL.m+1,0).getDate();
   const lead=(first.getDay()+6)%7; // mulai Senin
   const bulan=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
@@ -1833,7 +1840,7 @@ function renderCalendar(){
   for(let i=0;i<lead;i++) cells+=`<div></div>`;
   let tot=0, days=0, best=0;
   for(let d=1; d<=nDays; d++){
-    const key=new Date(CAL.y,CAL.m,d).toLocaleDateString("sv"), t=tDay(T,key), sec=t[LANG], acts=otherActs(key)[LANG];
+    const key=new Date(CAL.y,CAL.m,d).toLocaleDateString("sv"), sec=StudyTime.day(key).total, acts=otherActs(key)[LANG];
     const studied = sec>=60 || acts>0;
     if(sec>0){ tot+=sec; best=Math.max(best,sec); } if(studied) days++;
     const lvl = sec===0 ? (studied?1:0) : sec>=g ? 4 : sec>=g*.6 ? 3 : sec>=g*.3 ? 2 : 1;
@@ -1843,10 +1850,10 @@ function renderCalendar(){
   box.innerHTML=cells;
   box.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{ CAL.sel=b.dataset.day; renderCalendar(); });
   document.getElementById("cal-sum").innerHTML=`<div><b>${fmtMin(tot)}</b><span>Total bulan ini</span></div><div><b>${days} hari</b><span>Hari belajar</span></div><div><b>${days?fmtMin(tot/days):"0 mnt"}</b><span>Rata-rata/hari</span></div><div><b>${fmtMin(best)}</b><span>Rekor harian</span></div>`;
-  const t=tDay(T,CAL.sel), a=otherActs(CAL.sel), dt=new Date(CAL.sel+"T00:00");
+  const t=StudyTime.day(CAL.sel), a=otherActs(CAL.sel), dt=new Date(CAL.sel+"T00:00");
   const hari=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
   document.getElementById("cal-detail").innerHTML=`<b>${hari[dt.getDay()]}, ${dt.getDate()} ${bulan[dt.getMonth()]} ${dt.getFullYear()}</b>
-    <div class="cal-split"><span>⏱️ Waktu kuis: <b>${fmtMin(t[LANG])}</b></span><span>📚 ${a[LANG]} aktivitas</span>${t[LANG]>=g?"<span>🎯 target tercapai</span>":""}</div>`;
+    <div class="cal-split"><span>📗 Kuis kosakata: <b>${fmtMS(t.v)}</b></span><span>📝 Kuis soal: <b>${fmtMS(t.s)}</b></span>${t.old>=1?`<span title="Dicatat sebelum ada rincian per jenis kuis">🗂️ Data lama (tanpa rincian): <b>${fmtMS(t.old)}</b></span>`:""}<span>⏱️ Total: <b>${fmtMS(t.total)}</b></span><span>📚 ${a[LANG]} aktivitas</span>${t.total>=g?"<span>🎯 target tercapai</span>":""}</div>`;
 }
 document.getElementById("cal-prev").onclick=()=>{ CAL.m--; if(CAL.m<0){CAL.m=11;CAL.y--;} renderCalendar(); };
 document.getElementById("cal-next").onclick=()=>{ CAL.m++; if(CAL.m>11){CAL.m=0;CAL.y++;} renderCalendar(); };
@@ -1923,11 +1930,12 @@ async function syncNow(quiet){
     }
     // angka per perangkat
     const jpS=readLang("jp"), enS=readLang("en");
-    R.devices[SY.dev]={name:/Mobi|Android|iPhone/i.test(navigator.userAgent)?"HP":"Komputer", seen:Date.now(), jp:jpS?.days||{}, en:enS?.days||{}, time:tLoad().days||{}};
-    const others={jp:{},en:{},time:{}};
+    R.devices[SY.dev]={name:/Mobi|Android|iPhone/i.test(navigator.userAgent)?"HP":"Komputer", seen:Date.now(), jp:jpS?.days||{}, en:enS?.days||{}, time:tLoad().days||{}, st:(()=>{ try{ return (JSON.parse(localStorage.getItem("study_time_v1"))||{}).days||{}; }catch(e){ return {}; } })()};
+    const others={jp:{},en:{},time:{},st:{}};
     Object.entries(R.devices).forEach(([id,d])=>{ if(id===SY.dev) return;
       ["jp","en"].forEach(l=>Object.entries(d[l]||{}).forEach(([k,v])=>others[l][k]=(others[l][k]||0)+v));
-      Object.entries(d.time||{}).forEach(([k,v])=>{ const o=others.time[k]||(others.time[k]={jp:0,en:0}); o.jp+=v.jp||0; o.en+=v.en||0; }); });
+      Object.entries(d.time||{}).forEach(([k,v])=>{ const o=others.time[k]||(others.time[k]={jp:0,en:0}); o.jp+=v.jp||0; o.en+=v.en||0; });
+      Object.entries(d.st||{}).forEach(([k,v])=>{ const o=others.st[k]||(others.st[k]={v:0,s:0}); o.v+=+v.v||0; o.s+=+v.s||0; }); });
     SY.others=others; SY.ndev=Object.keys(R.devices).length;
     // ---- data SRS (Review SRS N1/N3 + kuis SRS lama), digabung per kartu ----
     R.srs=R.srs||{};
@@ -1939,7 +1947,7 @@ async function syncNow(quiet){
     await gh("/gists/"+SY.gistId,{method:"PATCH",body:JSON.stringify({files:{[GFILE]:{content:JSON.stringify(R)}}})});
     SY.last=Date.now(); sySave();
     if(changedHere) refreshAll(); else renderHome();
-    if(typeof renderTimeStat==="function") renderTimeStat();
+    if(typeof renderTimeStat==="function"){ calSig=""; renderTimeStat(); }
     syStatus(); if(!quiet) toast("☁️ Tersinkron"); return true;
   }catch(e){ var _fail=true;
     syStatus(e.status===401?"⚠️ Token tidak valid / kedaluwarsa. Hubungkan ulang.":e.status===404?"⚠️ Gist tidak ditemukan. Hubungkan ulang.":"⚠️ Gagal sinkron (offline?). Dicoba lagi nanti.");
@@ -1958,7 +1966,7 @@ async function syConnect(token){
     SY.gistId=id; SY.snap={}; SY.base={}; sySave(); renderSync(); await syncNow(true); return true;
   }catch(e){ SY.token=""; sySave(); renderSync(); syStatus(e.status===401?"⚠️ Token salah. Cek lagi token-nya.":e.status===403||e.status===404?"⚠️ Token tidak punya izin gist. Buat ulang dengan centang 'gist'.":"⚠️ Gagal terhubung. Cek internet."); return false; }
 }
-function syDisconnect(){ SY.token=""; SY.gistId=""; SY.others={jp:{},en:{},time:{}}; SY.snap={}; SY.base={}; sySave(); renderSync(); renderHome(); if(typeof renderTimeStat==="function") renderTimeStat(); toast("Sinkronisasi diputus di perangkat ini"); }
+function syDisconnect(){ SY.token=""; SY.gistId=""; SY.others={jp:{},en:{},time:{},st:{}}; SY.snap={}; SY.base={}; sySave(); renderSync(); renderHome(); if(typeof renderTimeStat==="function"){ calSig=""; renderTimeStat(); } toast("Sinkronisasi diputus di perangkat ini"); }
 function syStatus(msg){
   const el=document.getElementById("sync-status"); if(!el) return;
   if(msg){ if(msg.startsWith("⏳")){ el.innerHTML='<span class="sync-spin"></span>'; el.append(msg.slice(1).trim()); } else el.textContent=msg; return; }
