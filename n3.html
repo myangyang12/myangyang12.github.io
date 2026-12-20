@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<script>(function(){var p;try{p=localStorage.getItem("ui_theme_v1")}catch(e){}p=p||"system";var t=p==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):p,h=document.documentElement;h.setAttribute("data-ui","calm");h.setAttribute("data-ctheme",t);h.style.colorScheme=t;})();</script>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#060d24">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F6F2">
 <style>html,body{background:#060d24}
 /* kuis di tab baru */
 body.qsolo .hero, body.qsolo nav, body.qsolo footer, body.qsolo .n3-side, body.qsolo [data-bm], body.qsolo [data-km]{display:none!important}
@@ -556,11 +558,13 @@ addEventListener("pageshow",e=>{ if(e.persisted){ __reloading=true; location.rel
 /* View Transition antar halaman: kalau gagal/dibatalkan, navigasi tetap jalan; lewati saat halaman akan dimuat ulang */
 addEventListener("pagereveal",e=>{ const vt=e.viewTransition; if(!vt) return; vt.ready.catch(()=>{}); vt.finished.catch(()=>{}); vt.updateCallbackDone&&vt.updateCallbackDone.catch(()=>{}); if(__reloading||document.visibilityState==="hidden") vt.skipTransition(); });
 addEventListener("pageswap",e=>{ const vt=e.viewTransition; if(!vt) return; vt.ready.catch(()=>{}); vt.finished.catch(()=>{}); try{ if(/tg2\.html/.test(e.activation.entry.url)) vt.skipTransition(); }catch(err){} });</script>
+<link rel="stylesheet" href="ui/calm.css?v=1">
+<script src="ui/calm.js?v=1" defer></script>
 </head>
 <body>
 <div id="boot" role="progressbar" aria-label="Memuat"><div class="boot-in"><div class="boot-mark">三</div><div class="boot-bar"><i></i></div><div class="boot-t" id="boot-t">JLPT N3</div></div></div>
 <script>if(/[?&]kq=/.test(location.search)){document.getElementById("boot-t").textContent="Menyiapkan kuis…";}</script>
-<canvas id="sky" aria-hidden="true"></canvas>
+
 <div class="hero"><div class="in">
   <div class="top">
     <div class="lang-tabs">
@@ -697,7 +701,7 @@ if(!S.set.theme){ try{ S.set.theme=(JSON.parse(localStorage.getItem("n1dojo_v2")
 const save=()=>{ try{ localStorage.setItem(TKEY,JSON.stringify(S)); }catch(e){} };
 document.documentElement.dataset.theme="dark";
 /* ===== langit berbintang: kerlap-kerlip + bintang jatuh ===== */
-(function(){ const cv=document.getElementById("sky"), x=cv.getContext("2d"); let W,H,DPR,stars=[],shoot=null,last=0;
+(function(){ const cv=document.getElementById("sky"); if(!cv) return; const x=cv.getContext("2d"); let W,H,DPR,stars=[],shoot=null,last=0;
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   function init(){ DPR=Math.min(2,devicePixelRatio||1); W=innerWidth; H=innerHeight; cv.width=W*DPR; cv.height=H*DPR; x.setTransform(DPR,0,0,DPR,0,0);
     const n=Math.round(W*H/2600); stars=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()<.08?1.6+Math.random()*1.2:.4+Math.random()*1,p:Math.random()*Math.PI*2,s:.6+Math.random()*2.2,h:Math.random()<.15?(Math.random()<.5?"255,230,170":"180,200,255"):"255,255,255"})); }
