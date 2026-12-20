@@ -272,8 +272,20 @@ rt{font-size:9px;color:var(--muted);font-weight:400;letter-spacing:-.3px;white-s
 .ks-h2{color:#3b6ea5;font-weight:700;font-size:17px;margin:0 0 6px}
 @media(max-width:640px){.ks-paper{padding:24px 16px;font-size:13.5px}}
 </style>
+<style>
+#boot{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#f7f4ee;transition:opacity .25s,visibility .25s}
+@media(prefers-color-scheme:dark){#boot{background:#13110d}}
+#boot.gone{opacity:0;visibility:hidden}
+#boot .bi{display:flex;flex-direction:column;align-items:center;gap:14px;font:600 12px/1 system-ui,sans-serif;letter-spacing:.14em;color:#8a8275;text-transform:uppercase}
+#boot .bm{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;background:#c8372d;color:#fff;font:900 22px/1 sans-serif;letter-spacing:0}
+#boot .bb{width:120px;height:3px;border-radius:9px;background:rgba(128,128,128,.25);overflow:hidden}
+#boot .bb i{display:block;width:40%;height:100%;background:#c8372d;border-radius:9px;animation:bs 1s ease-in-out infinite}
+@keyframes bs{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+@media(prefers-reduced-motion:reduce){#boot .bb i{animation:none;width:100%}#boot{transition:none}}
+</style>
 </head>
 <body>
+<div id="boot" role="progressbar" aria-label="Memuat"><div class="bi"><div class="bm">TG2</div><div class="bb"><i></i></div><span>Memuat soal…</span></div></div>
 <div class="hero"><div class="in">
   <div class="top">
     <div class="lang-tabs">
@@ -433,6 +445,11 @@ $$("[data-ks]").forEach(b=>b.onclick=()=>openKs(b.dataset.ks));
 $("#ks-back").onclick=closeKs;
 applyTheme();
 const h0=location.hash.slice(1); const [t0,p0]=h0.split("/"); if(t0&&document.getElementById(t0)) go(t0); if(p0){ if(t0==="ks") openKs(p0); else openPkg(p0); }
+</script>
+<script>
+/* tutup layar muat setelah semua skrip & event handler terpasang (tanpa jeda tambahan) */
+(function(){ const b=document.getElementById("boot"); if(!b) return; const done=()=>requestAnimationFrame(()=>{ b.classList.add("gone"); setTimeout(()=>b.remove(),300); });
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",done,{once:true}); else done(); })();
 </script>
 </body>
 </html>
