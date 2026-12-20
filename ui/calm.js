@@ -34,6 +34,7 @@ function init(){
     const map={auto:"system",light:"light",dark:"dark"}, names={auto:"🖥️ Ikuti sistem",light:"☀️ Terang",dark:"🌙 Gelap"};
     st.querySelectorAll(".chip").forEach(c=>{ const v=map[c.dataset.v]; c.textContent=names[c.dataset.v]||c.textContent; c.setAttribute("data-uitheme",v); c.onclick=e=>{ e.stopImmediatePropagation(); setPref(v); }; });
     const sec=st.closest("section"); if(sec) sec.addEventListener("click",()=>setTimeout(apply,0)); const sb=document.getElementById("settings-btn"); if(sb) sb.addEventListener("click",()=>setTimeout(apply,0)); }
+  apply();
   /* --- beranda: "Review SRS hari ini" jadi hal pertama yang terlihat --- */
   const mini=document.querySelector(".srs-mini"), top=document.querySelector(".hero .top");
   if(mini&&top){ top.insertAdjacentElement("afterend",mini); mini.classList.add("in-hero"); }
