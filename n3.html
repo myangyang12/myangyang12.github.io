@@ -3,12 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060d24">
+<style>html,body{background:#060d24}</style>
 <title>N3 Dojo — Belajar JLPT N3 bareng YangYang</title>
 <meta name="description" content="Belajar JLPT N3: tata bahasa, kosakata, kanji, dan latihan soal dengan penjelasan Bahasa Indonesia.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%235b5bd6'/><text x='50' y='68' font-size='46' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>3</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Condensed:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Condensed:ital,wght@0,700;1,700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'"><noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Condensed:ital,wght@0,700;1,700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --bg:#f7f4ee; --bg2:#efeae1; --card:#ffffff; --ink:#1d1b18; --muted:#6f695f; --line:#e6dfd3;
@@ -528,7 +531,8 @@ section{animation:secIn var(--d3) var(--ez)!important}
 </style>
 </head>
 <body>
-<div id="boot" role="progressbar" aria-label="Memuat"><div class="boot-in"><div class="boot-mark">三</div><div class="boot-bar"><i></i></div><div class="boot-t">JLPT N3</div></div></div>
+<div id="boot" role="progressbar" aria-label="Memuat"><div class="boot-in"><div class="boot-mark">三</div><div class="boot-bar"><i></i></div><div class="boot-t" id="boot-t">JLPT N3</div></div></div>
+<script>if(/[?&]kq=/.test(location.search)){document.getElementById("boot-t").textContent="Menyiapkan kuis…";}</script>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="hero"><div class="in">
   <div class="top">
