@@ -43,9 +43,9 @@ function init(){
   const nav=document.querySelector("nav .in"); if(!nav) return;
   const page=/n3\.html/.test(location.pathname)?"n3":/tg2\.html/.test(location.pathname)?"tg2":"n1";
   const CFG={
-    n1:{brand:["一","JLPT N1","N1 Dojo"],groups:{kelas:"Belajar",srs:"Latihan"},primary:["home","kelas","srs","quiz"]},
-    n3:{brand:["三","JLPT N3","N3 Dojo"],groups:{n3:"Materi",srs:"Latihan"},primary:["home","n3","bunpo","kanji","srs"]},
-    tg2:{brand:["TG2","Tokutei Ginou 2","TG2 Dojo"],groups:{bc:"Latihan soal"},primary:null}
+    n1:{brand:["一","Belajar bareng YangYang","JLPT N1"],groups:{kelas:"Belajar",srs:"Latihan"},primary:["home","kelas","srs","quiz"]},
+    n3:{brand:["三","Belajar bareng YangYang","JLPT N3"],groups:{n3:"Materi",srs:"Latihan"},primary:["home","n3","bunpo","kanji","srs"]},
+    tg2:{brand:["TG2","Tokutei Ginou 2","TG2"],groups:{bc:"Latihan soal"},primary:null}
   }[page];
   const btns=[...nav.querySelectorAll("button[data-tab]")];
   if(page==="n1"){ const order=["home","kelas","grammar","vocab","kanji","exam","srs","flash","quiz"]; // SRS dikelompokkan dengan latihan
