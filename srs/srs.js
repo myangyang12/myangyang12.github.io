@@ -112,12 +112,11 @@ function start(cfg,root){
     if(p.revLeft>0){ x=first(p.rev.slice(0,p.revLeft)); if(x) return {w:x[0],c:x[1],kind:"rev"}; }
     const revDone=p.rev.length===0;
     if(revDone&&p.newLeft>0){ const nw=p.fresh.find(w=>w.id!==lastWid); if(nw) return {w:nw,c:null,kind:"new"}; }
-    const ahead=p.lrn.filter(x=>x[1].due-p.now<=LEARN_AHEAD);
-    x=first(ahead); if(x) return {w:x[0],c:x[1],kind:"lrn"};
     if(p.lrnNow.length) return {w:p.lrnNow[0][0],c:p.lrnNow[0][1],kind:"lrn"};
     if(p.revLeft>0&&p.rev.length) return {w:p.rev[0][0],c:p.rev[0][1],kind:"rev"};
     if(revDone&&p.newLeft>0&&p.fresh.length) return {w:p.fresh[0],c:null,kind:"new"};
-    if(ahead.length) return {w:ahead[0][0],c:ahead[0][1],kind:"lrn"};
+    const ahead=p.lrn.filter(x=>x[1].due-p.now<=LEARN_AHEAD);
+    if(ahead.length) return {wait:ahead[0][1].due,w:ahead[0][0],c:ahead[0][1],kind:"lrn"};
     return null;
   }
 
@@ -257,10 +256,20 @@ function start(cfg,root){
     if(ST.cur&&ST.cur.mode===mode&&!cur){ const w=W(ST.cur.id), cid=ST.cur.id+"|"+mode;
       if(w&&modeOK(w,mode)&&!ST.susp[w.id]){ const c=ST.cards[cid]; const ok=!c||(c.state!==2)||c.due<=cutoff(Date.now());
         if(ok){ cur={w,c:c||null,kind:!c?"new":c.state===2?"rev":"lrn"}; revealed=!!ST.cur.revealed; hinted=!!ST.cur.hinted; renderCard(anim); return; } } }
-    cur=null; revealed=false; hinted=false; const n=pickNext(mode);
+    cur=null; revealed=false; hinted=false; clearTimeout(waitT); const n=pickNext(mode);
+    if(n&&n.wait&&!forceAhead){ renderWait(n); return; } forceAhead=false;
     if(!n){ ST.cur=null; save(); toast(sessionN?`Sesi selesai · ${sessionN} kartu dinilai`:"Tidak ada kartu untuk sekarang","ok"); renderHome(); return; }
     cur=n; persistCur(); renderCard(anim);
   }
+  let waitT=0, forceAhead=false;
+  function renderWait(n){
+    view="wait"; ST.cur=null; save();
+    const tick=()=>{ const ms=n.wait-Date.now(); const el=root.querySelector("#srs-wait-t"); if(ms<=0){ nextCard(true); return; } if(el) el.textContent=fmtIv(ms); waitT=setTimeout(tick,Math.min(30e3,ms)); };
+    root.innerHTML=`<div class="srs-wrap srs-in"><div class="srs-top"><button class="chip" data-a="home" aria-label="Kembali">←</button><span class="srs-saved show" id="srs-saved"></span></div>
+      <div class="srs-card" style="justify-content:center"><div style="font-size:44px">⏳</div><h3 style="margin:10px 0 6px">Istirahat sebentar</h3>
+      <p class="muted" style="max-width:420px">Semua kartu untuk sekarang sudah dinilai. Kartu yang sedang dipelajari muncul lagi dalam <b id="srs-wait-t">${fmtIv(n.wait-Date.now())}</b> — jeda ini membantu ingatan menempel. Halaman ini otomatis lanjut.</p>
+      <div class="row" style="justify-content:center;gap:10px;margin-top:8px"><button class="btn" data-a="ahead">Ulang sekarang</button><button class="btn ghost" data-a="home">Selesai dulu</button></div></div></div>`;
+    tick(); }
   function grade(r){
     if(busy||!cur||!revealed) return; if(r===3&&hinted) return; busy=true;
     root.querySelectorAll("[data-g]").forEach(b=>b.disabled=true);
@@ -313,7 +322,8 @@ function start(cfg,root){
     switch(a.dataset.a){
       case "close": goBack(cfg.home); break;
       case "start": sessionN=0; lastWid=null; cur=null; nextCard(true); break;
-      case "home": cur=null; renderHome(); break;
+      case "home": cur=null; clearTimeout(waitT); renderHome(); break;
+      case "ahead": forceAhead=true; cur=null; nextCard(true); break;
       case "more": roll(); ST.day.extra[mode]=(ST.day.extra[mode]||0)+20; save(); toast("+20 review untuk hari ini"); renderHome(); break;
       case "reveal": reveal(); break;
       case "hint": hinted=true; persistCur(); getData(); renderCard(false); { const h=root.querySelector(".srs-hint"); if(h) h.classList.add("srs-reveal-in"); } break;
