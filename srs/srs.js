@@ -130,7 +130,7 @@ function start(cfg,root){
     const hist=st.hist.map(([k,n])=>`<div class="srs-hb" title="${k}: ${n} review"><i style="height:${n?Math.max(4,Math.round(n/st.max*100)):0}%"></i></div>`).join("");
     const p=c.p, nextL=p.lrn.length?Math.min(...p.lrn.map(x=>x[1].due)):0;
     root.innerHTML=`<div class="srs-wrap srs-in">
-      <div class="srs-top"><b>🧠 Review SRS · ${esc(cfg.title)}</b><button class="chip" data-a="close">✕ Tutup</button></div>
+      <div class="srs-top"><b>🧠 Review SRS · ${esc(cfg.title)}</b><button class="chip" data-a="close">← Kembali</button></div>
       <div class="srs-modes" role="tablist">${Object.entries(MODES).map(([k,o])=>{ const x=cs[k]; return `<button role="tab" aria-selected="${k===mode}" class="srs-mode ${k===mode?"on":""}" data-mode="${k}"><span class="ic">${o.ic}</span><b>${o.l}</b><small>${o.d}</small><span class="bd">${x.rev+x.lrnNow?`<em class="due">${x.rev+x.lrnNow} review</em>`:""}${x.fresh?`<em class="nw">${x.fresh} baru</em>`:""}${!(x.rev+x.lrnNow+x.fresh)?`<em class="ok">✓ beres</em>`:""}</span></button>`; }).join("")}</div>
       <div class="srs-hero">
         <div class="srs-nums">
@@ -311,7 +311,7 @@ function start(cfg,root){
     const g=e.target.closest("[data-g]"); if(g){ grade(+g.dataset.g); return; }
     const a=e.target.closest("[data-a]"); if(!a) { const pop=root.querySelector(".srs-pop:not([hidden])"); if(pop) toggleMenu(false); return; }
     switch(a.dataset.a){
-      case "close": window.close(); setTimeout(()=>{ location.href=cfg.home; },150); break;
+      case "close": goBack(cfg.home); break;
       case "start": sessionN=0; lastWid=null; cur=null; nextCard(true); break;
       case "home": cur=null; renderHome(); break;
       case "more": roll(); ST.day.extra[mode]=(ST.day.extra[mode]||0)+20; save(); toast("+20 review untuk hari ini"); renderHome(); break;
