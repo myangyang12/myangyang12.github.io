@@ -560,6 +560,7 @@ addEventListener("pagereveal",e=>{ const vt=e.viewTransition; if(!vt) return; vt
 addEventListener("pageswap",e=>{ const vt=e.viewTransition; if(!vt) return; vt.ready.catch(()=>{}); vt.finished.catch(()=>{}); try{ if(/tg2\.html/.test(e.activation.entry.url)) vt.skipTransition(); }catch(err){} });</script>
 <link rel="stylesheet" href="ui/calm.css?v=2">
 <script src="ui/studytime.js?v=1"></script>
+<script src="ui/sync.js?v=1" data-page="n3"></script>
 <script src="ui/calm.js?v=1" defer></script>
 </head>
 <body>
@@ -729,7 +730,7 @@ const QSOLO=(()=>{ const p=new URLSearchParams(location.search), t=p.get("qz"); 
 const qzUrl=(t,d,h)=>location.pathname+"?qz="+t+"&d="+d+"#"+h;
 const n3Save=()=>{ if(N3SOLO||QSOLO) return; S.n3={day:N3.day,tab:N3.tab,i:N3.i,fm:N3.fm}; save(); };
 let KN; try{ KN=JSON.parse(localStorage.getItem("n3k_known_v1"))||{}; }catch(e){ KN={}; }
-const knSave=()=>{ try{ localStorage.setItem("n3k_known_v1",JSON.stringify(KN)); }catch(e){} };
+const knSave=()=>{ try{ localStorage.setItem("n3k_known_v1",JSON.stringify(KN)); }catch(e){} if(window.onDojoSave) onDojoSave(); };
 const knKey=v=>`d${v.d}:${v.w}`;
 const fcDeck=V=>N3.fm==="todo"?V.filter(v=>KN[knKey(v)]!==1):V;
 const TABS=[["fc","🃏 Flashcard"],["vocab","📗 Kosakata"],["quiz","🎯 Kuis"]];
@@ -755,7 +756,7 @@ function fsNext(c,g,now){ /* g: 1 Lagi, 2 Sulit, 3 Bisa, 4 Mudah */
 const fsLabel=(c,g,now)=>{ const n=fsNext(c,g,now); const m=Math.round((n.due-now)/6e4); return m<60?`${m} mnt`:m<1440?`${Math.round(m/60)} jam`:(n.ivl>=30?`${Math.round(n.ivl/30*10)/10} bln`:`${n.ivl} hr`); };
 
 let SRS; try{ SRS=JSON.parse(localStorage.getItem("n3k_srs_v1"))||{}; }catch(e){ SRS={}; }
-const srsSave=()=>{ try{ localStorage.setItem("n3k_srs_v1",JSON.stringify(SRS)); }catch(e){} };
+const srsSave=()=>{ try{ localStorage.setItem("n3k_srs_v1",JSON.stringify(SRS)); }catch(e){} if(window.onDojoSave) onDojoSave(); };
 const srsKey=v=>`d${v.d}:${v.w}`;
 const dayV=d=>N3V.filter(v=>v.d===d);
 function srsStats(V){ const now=Date.now(); let nw=0,due=0,next=Infinity; V.forEach(v=>{ const c=SRS[srsKey(v)]; if(!c) nw++; else if(c.due<=now) due++; else next=Math.min(next,c.due); }); return {nw,due,next}; }
@@ -867,7 +868,7 @@ $("#n3-toggle").onclick=()=>$(".n3-side").classList.toggle("open");
 /* ================= BERANDA & STATISTIK ================= */
 const today=()=>new Date().toLocaleDateString("sv");
 let ST; try{ ST=Object.assign({days:{},time:{},quiz:[],best:null,miss:{},goal:20,tgoal:30},JSON.parse(localStorage.getItem("n3_stats_v1"))||{}); }catch(e){ ST={days:{},time:{},quiz:[],best:null,miss:{},goal:20,tgoal:30}; }
-const stSave=()=>{ try{ localStorage.setItem("n3_stats_v1",JSON.stringify(ST)); }catch(e){} };
+const stSave=()=>{ try{ localStorage.setItem("n3_stats_v1",JSON.stringify(ST)); }catch(e){} if(window.onDojoSave) onDojoSave(); };
 function stAct(n=1){ const d=today(); ST.days[d]=(ST.days[d]||0)+n; stSave(); }
 function stMiss(v){ const k=knKey(v); ST.miss[k]=(ST.miss[k]||0)+1; stSave(); }
 function stQuiz(p){ ST.quiz.push(p); if(ST.quiz.length>50) ST.quiz=ST.quiz.slice(-50); if(ST.best==null||p>ST.best) ST.best=p; stSave(); }
@@ -941,7 +942,7 @@ const BPD=[...new Set(BP.map(b=>b.d))].sort((a,b)=>a-b);
 let BPS; try{ BPS=Object.assign({day:1,furi:true,hidetr:false,mode:"m",ok:{}},JSON.parse(localStorage.getItem("n3_bunpo_v1"))||{}); }catch(e){ BPS={day:1,furi:true,hidetr:false,mode:"m",ok:{}}; }
 if(!QSOLO&&BPS.mode==="q") BPS.mode="m";
 const BP0={mode:BPS.mode,day:BPS.day};
-const bpSave=()=>{ try{ localStorage.setItem("n3_bunpo_v1",JSON.stringify(QSOLO?Object.assign({},BPS,BP0):BPS)); }catch(e){} };
+const bpSave=()=>{ try{ localStorage.setItem("n3_bunpo_v1",JSON.stringify(QSOLO?Object.assign({},BPS,BP0):BPS)); }catch(e){} if(window.onDojoSave) onDojoSave(); };
 const bpKey=b=>`d${b.d}:${b.t}`;
 const bpSplit=t=>{ const i=t.indexOf('"'); return i>0?[t.slice(0,i).trim(),t.slice(i).trim()]:[t,""]; };
 const plain=h=>String(h).replace(/<rt>.*?<\/rt>/g,"").replace(/<[^>]+>/g,"");
@@ -999,7 +1000,7 @@ const KJD=[...new Set(KJ.map(k=>k.d))].sort((a,b)=>a-b);
 let KJS; try{ KJS=Object.assign({day:1,mode:"m",i:0,ok:{}},JSON.parse(localStorage.getItem("n3_kanji_v1"))||{}); }catch(e){ KJS={day:1,mode:"m",i:0,ok:{}}; }
 if(!QSOLO&&KJS.mode==="q") KJS.mode="m";
 const KJ0={mode:KJS.mode,day:KJS.day};
-const kjSave=()=>{ try{ localStorage.setItem("n3_kanji_v1",JSON.stringify(QSOLO?Object.assign({},KJS,KJ0):KJS)); }catch(e){} };
+const kjSave=()=>{ try{ localStorage.setItem("n3_kanji_v1",JSON.stringify(QSOLO?Object.assign({},KJS,KJ0):KJS)); }catch(e){} if(window.onDojoSave) onDojoSave(); };
 let KQZ=null, KFL=false;
 const kjRd=k=>`<div class="kj-rd"><span><i>ON</i><span class="on">${k.on.length?esc(k.on.join("、")):"–"}</span></span><span><i>KUN</i><span class="kun">${k.kun.length?esc(k.kun.join("、")):"–"}</span></span></div>`;
 const kjEx=k=>k.ex.map(e=>`<div class="kj-e"><div><span class="r jp">${esc(e[1])}</span><span class="w jp">${esc(e[0])}</span></div><div class="mm">${esc(e[2])}</div></div>`).join("");
@@ -1058,6 +1059,12 @@ function go(tab){ if(tab==="home") exitFocus(); else enterFocus(); $$("#n3nav bu
   if(tab==="home") renderHome(); else if(tab==="bunpo") renderBunpo(); else if(tab==="kanji") renderKanji(); else render(); try{ history.replaceState(null,"","#"+tab); }catch(e){} }
 $$("#n3nav button[data-tab]").forEach(b=>b.onclick=()=>go(b.dataset.tab));
 $("#nav-exit").onclick=()=>go("home");
+/* progres dari perangkat lain sudah digabung ke localStorage (ui/sync.js) → muat ulang ke memori & tampilan */
+window.SYNC_APPLY=keys=>{ const rd=k=>{ try{ return JSON.parse(localStorage.getItem(k))||{}; }catch(e){ return {}; } }, has=k=>keys.includes(k);
+  if(has("n3k_known_v1")) KN=rd("n3k_known_v1"); if(has("n3k_srs_v1")) SRS=rd("n3k_srs_v1");
+  if(has("n3_stats_v1")) Object.assign(ST,rd("n3_stats_v1")); if(has("n3_bunpo_v1")) BPS.ok=rd("n3_bunpo_v1").ok||{}; if(has("n3_kanji_v1")) KJS.ok=rd("n3_kanji_v1").ok||{};
+  if(QSOLO||document.body.classList.contains("fs")||document.getElementById("srs-app")) return; // jangan ganggu kuis/flashcard yang sedang dibuka
+  const y=scrollY; if(on_("home")) renderHome(); else if(on_("bunpo")) renderBunpo(); else if(on_("kanji")) renderKanji(); else render(); scrollTo({top:y,behavior:"instant"}); };
 if(QSOLO){ document.body.classList.add("qsolo");
   const close=()=>{ goBack(location.pathname); };
   const addBar=(id,title)=>{ const sec=document.getElementById(id), bar=document.createElement("div"); bar.className="qs-bar"; bar.innerHTML="<b></b><button class=\"chip\">← Kembali</button>"; bar.querySelector("b").textContent=title; bar.querySelector("button").onclick=close; sec.insertBefore(bar,sec.firstChild); };
