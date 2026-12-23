@@ -3,12 +3,19 @@
 "use strict";
 const KEY="ui_theme_v1", root=document.documentElement, mq=matchMedia("(prefers-color-scheme: dark)");
 const getPref=()=>{ try{ return localStorage.getItem(KEY)||"system"; }catch(e){ return "system"; } };
-function apply(){ const p=getPref(), t=p==="system"?(mq.matches?"dark":"light"):p; root.dataset.ui="calm"; root.dataset.ctheme=t; root.style.colorScheme=t;
+const BGK="ui_bg_v1", BGS=[["gunung","Gunung","#A9C6BA"],["laut","Laut","#A9CAD1"],["senja","Senja","#E6C9BC"],["langit","Langit","#C2D8E6"],["polos","Polos","#DDE5DF"]];
+const getBg=()=>{ let v; try{ v=localStorage.getItem(BGK); }catch(e){} return BGS.some(b=>b[0]===v)?v:"gunung"; };
+const bgBtns=()=>{ const m=root.dataset.ctheme==="dark"?"d":"l"; return BGS.map(b=>`<button type="button" role="radio" data-uibg="${b[0]}" aria-checked="${b[0]===getBg()}" aria-label="Latar ${b[1]}"><i style="background-image:${b[0]==="polos"?`linear-gradient(135deg,${m==="d"?"#1B2721,#1D211D":"#D6E3DA,#E4E3D8"})`:`url(ui/bg/${b[0]}-${m}.webp)`}"></i>${b[1]}</button>`).join(""); };
+const drawBgs=()=>document.querySelectorAll(".ui-bgs").forEach(x=>{ x.innerHTML=bgBtns(); });
+function setBg(v){ try{ localStorage.setItem(BGK,v); }catch(e){} root.dataset.bg=v; document.querySelectorAll("[data-uibg]").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.uibg===v))); }
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-uibg]"); if(b) setBg(b.dataset.uibg); });
+let bgTheme="";
+function apply(){ const p=getPref(), t=p==="system"?(mq.matches?"dark":"light"):p; root.dataset.ui="calm"; root.dataset.ctheme=t; root.dataset.bg=getBg(); root.style.colorScheme=t; if(bgTheme&&bgTheme!==t) drawBgs(); bgTheme=t;
   const m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=t==="dark"?"#18231E":"#D9E5DC";
   document.querySelectorAll("[data-uitheme]").forEach(b=>{ b.setAttribute("aria-checked",String(b.dataset.uitheme===p)); if(b.classList.contains("chip")) b.classList.toggle("on",b.dataset.uitheme===p); }); }
 function setPref(p){ try{ localStorage.setItem(KEY,p); }catch(e){} apply(); if(window.UX) UX.toast("Tema: "+({light:"Terang",dark:"Gelap",system:"Ikuti sistem"})[p]); }
 mq.addEventListener?mq.addEventListener("change",apply):mq.addListener(apply);
-addEventListener("storage",e=>{ if(e.key===KEY) apply(); });
+addEventListener("storage",e=>{ if(e.key===KEY||e.key===BGK){ apply(); drawBgs(); } });
 apply();
 const OPTS=[["light","☀️","Terang"],["dark","🌙","Gelap"],["system","🖥️","Ikuti sistem"]];
 
@@ -17,11 +24,11 @@ function init(){
   const host=document.querySelector(".top-r")||document.querySelector(".hero .top>div:last-child");
   if(host&&!document.getElementById("ui-theme-btn")){
     const w=document.createElement("div"); w.className="ui-theme";
-    w.innerHTML='<button class="icon-btn" id="ui-theme-btn" aria-haspopup="true" aria-expanded="false" aria-label="Pilih tema" title="Tema">🌓</button><div class="ui-theme-pop" role="menu" hidden>'+OPTS.map(o=>`<button role="menuitemradio" data-uitheme="${o[0]}">${o[1]} ${o[2]}</button>`).join("")+'</div>';
+    w.innerHTML='<button class="icon-btn" id="ui-theme-btn" aria-haspopup="true" aria-expanded="false" aria-label="Pilih tema dan latar" title="Tema & latar">🌓</button><div class="ui-theme-pop" role="menu" hidden>'+OPTS.map(o=>`<button role="menuitemradio" data-uitheme="${o[0]}">${o[1]} ${o[2]}</button>`).join("")+'<h5>Latar</h5><div class="ui-bgs" role="radiogroup" aria-label="Latar"></div></div>';
     host.insertBefore(w,host.firstChild);
     const b=w.querySelector("#ui-theme-btn"), pop=w.querySelector(".ui-theme-pop");
     const close=()=>{ pop.hidden=true; b.setAttribute("aria-expanded","false"); };
-    b.onclick=e=>{ e.stopPropagation(); pop.hidden=!pop.hidden; b.setAttribute("aria-expanded",String(!pop.hidden)); };
+    b.onclick=e=>{ e.stopPropagation(); pop.hidden=!pop.hidden; if(!pop.hidden) drawBgs(); b.setAttribute("aria-expanded",String(!pop.hidden)); };
     pop.addEventListener("click",e=>{ const x=e.target.closest("[data-uitheme]"); if(x){ setPref(x.dataset.uitheme); close(); } });
     document.addEventListener("click",e=>{ if(!w.contains(e.target)) close(); });
     document.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
@@ -33,6 +40,7 @@ function init(){
   if(st){ const lb=st.previousElementSibling; if(lb&&lb.tagName==="LABEL"){ lb.style.display=""; lb.textContent="Tema tampilan"; }
     const map={auto:"system",light:"light",dark:"dark"}, names={auto:"🖥️ Ikuti sistem",light:"☀️ Terang",dark:"🌙 Gelap"};
     st.querySelectorAll(".chip").forEach(c=>{ const v=map[c.dataset.v]; c.textContent=names[c.dataset.v]||c.textContent; c.setAttribute("data-uitheme",v); c.onclick=e=>{ e.stopImmediatePropagation(); setPref(v); }; });
+    const bl=document.createElement("label"); bl.textContent="Latar"; const bd=document.createElement("div"); bd.id="set-bg"; bd.className="ui-bgs"; bd.setAttribute("role","radiogroup"); bd.setAttribute("aria-label","Latar"); st.after(bl,bd); drawBgs();
     const sec=st.closest("section"); if(sec) sec.addEventListener("click",()=>setTimeout(apply,0)); const sb=document.getElementById("settings-btn"); if(sb) sb.addEventListener("click",()=>setTimeout(apply,0));
     new MutationObserver(()=>{ const p=getPref(); st.querySelectorAll(".chip").forEach(c=>{ const want=c.dataset.uitheme===p; if(c.classList.contains("on")!==want) c.classList.toggle("on",want); }); }).observe(st,{subtree:true,attributes:true,attributeFilter:["class"]}); }
   apply();
@@ -71,7 +79,8 @@ function openSheet(items,settings){
   const s=document.createElement("div"); s.className="ui-sheet"; s.setAttribute("role","dialog"); s.setAttribute("aria-modal","true"); s.setAttribute("aria-label","Menu lainnya");
   const pref=getPref();
   s.innerHTML=`<div class="sh"><div class="grab"></div><h4>Menu lainnya</h4><div class="row2">${items.map((b,i)=>`<button data-i="${i}" class="${b.classList.contains("on")?"on":""}">${b.innerHTML}</button>`).join("")}${settings?`<button data-set="1"><span class="ic">⚙️</span><span>Pengaturan</span></button>`:""}</div>
-    <h4>Tema</h4><div class="row3">${OPTS.map(o=>`<button data-uitheme="${o[0]}" aria-checked="${o[0]===pref}">${o[1]} ${o[2]}</button>`).join("")}</div></div>`;
+    <h4>Tema</h4><div class="row3">${OPTS.map(o=>`<button data-uitheme="${o[0]}" aria-checked="${o[0]===pref}">${o[1]} ${o[2]}</button>`).join("")}</div>
+    <h4>Latar</h4><div class="ui-bgs" role="radiogroup" aria-label="Latar">${bgBtns()}</div></div>`;
   const close=()=>{ document.removeEventListener("keydown",key); s.classList.add("out"); setTimeout(()=>s.remove(),matchMedia("(prefers-reduced-motion: reduce)").matches?0:160); };
   const key=e=>{ if(e.key==="Escape") close(); };
   s.addEventListener("click",e=>{ if(e.target===s) return close(); const b=e.target.closest("button"); if(!b) return;

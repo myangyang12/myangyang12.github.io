@@ -1,42 +1,42 @@
 /* =====================================================================
-   Tema "Glass" v2 — kaca bening ala iPhone (N1 · N3 · TG2)
+   Tema "Glass" v3 — kaca bening ala iPhone (N1 · N3 · TG2)
    Dimuat setelah calm.css: hanya mengganti warna, permukaan, dan bentuk.
    Blur sungguhan (backdrop-filter) hanya untuk elemen melayang: menu, bilah,
    lembar, dialog. Kartu di dalam halaman cukup tembus pandang karena di
    belakangnya hanya latar gradasi halus — hasilnya sama, gulir tetap ringan.
    ===================================================================== */
 html[data-ui="calm"][data-ctheme="light"]{
-  --bg:#E1E9E3; --bg2:rgba(255,255,255,.34); --card:rgba(255,255,255,.34); --ink:#1C2924; --muted:#43524A; --line:rgba(20,50,42,.16);
-  --red:#17513D; --red2:#103F2F; --red-soft:rgba(20,110,80,.18);
+  --bg:#E1E9E3; --bg2:rgba(255,255,255,.22); --card:rgba(255,255,255,.13); --ink:#14211C; --muted:#2F3D36; --line:rgba(20,50,42,.18);
+  --red:#124A36; --red2:#103F2F; --red-soft:rgba(20,110,80,.15);
   --green:#124E2C; --green-soft:rgba(64,190,120,.24); --gold:#5C4306; --gold-soft:rgba(255,205,90,.32); --blue:#17477F; --blue-soft:rgba(90,160,240,.22);
   --bad:#8A251C; --bad-soft:rgba(255,120,105,.24); --good:#124E2C;
-  --glass:rgba(255,255,255,.20); --glass2:rgba(255,255,255,.50); --rim:rgba(255,255,255,.55);
-  --hi:rgba(255,255,255,1); --lo:rgba(255,255,255,.85); --drop:rgba(30,50,42,.26);
+  --glass:rgba(255,255,255,.20); --glass2:rgba(250,253,251,.56); --rim:rgba(255,255,255,.60);
+  --hi:rgba(255,255,255,1); --lo:rgba(255,255,255,.85); --drop:rgba(24,44,40,.30);
   --modal-bg:var(--glass2); --boot-bg:#E1E9E3;
   --shadow:inset 1.5px 1.5px 1px -1px var(--hi),inset -1.5px -1.5px 1px -1px var(--lo),inset 0 0 18px -4px var(--glow),0 12px 30px -18px var(--drop);
   --wall:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1600 1000%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%22.6%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23E3EBE4%22/%3E%3Cstop offset=%221%22 stop-color=%22%23E0E6E3%22/%3E%3C/linearGradient%3E%3Cfilter id=%22b%22 color-interpolation-filters=%22sRGB%22 x=%22-20%25%22 y=%22-20%25%22 width=%22140%25%22 height=%22140%25%22%3E%3CfeGaussianBlur stdDeviation=%2238%22/%3E%3C/filter%3E%3C/defs%3E%3Crect width=%221600%22 height=%221000%22 fill=%22url(%23g)%22/%3E%3Cg filter=%22url(%23b)%22%3E%3Cpath d=%22M-100 -100H1700V190C1330 90 1130 300 840 270S330 90 -100 310Z%22 fill=%22%23D6E3DA%22/%3E%3Cpath d=%22M-100 600C300 420 480 540 800 570S1340 380 1700 480V720C1300 650 1130 840 820 790S290 670 -100 820Z%22 fill=%22%23D9E3E2%22/%3E%3Cpath d=%22M-100 860C290 720 510 800 820 840S1300 700 1700 780V1100H-100Z%22 fill=%22%23E4E3D8%22/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat;
-  --glow:rgba(255,255,255,.55);
+  --glow:rgba(255,255,255,.42);
 }
 html[data-ui="calm"][data-ctheme="dark"]{
-  --bg:#131A18; --bg2:rgba(255,255,255,.07); --card:rgba(255,255,255,.055); --ink:#E2E9E5; --muted:#AEBBB4; --line:rgba(255,255,255,.14);
-  --red:#9CCFB0; --red2:#B3DEC4; --red-soft:rgba(140,220,175,.18);
+  --bg:#131A18; --bg2:rgba(255,255,255,.06); --card:rgba(255,255,255,.035); --ink:#E6ECE9; --muted:#BAC6C0; --line:rgba(255,255,255,.14);
+  --red:#A2D3B6; --red2:#B3DEC4; --red-soft:rgba(140,220,175,.18);
   --green:#93DDB0; --green-soft:rgba(80,210,140,.20); --gold:#F2CF78; --gold-soft:rgba(255,205,90,.17); --blue:#A5CBF7; --blue-soft:rgba(110,175,255,.19);
   --bad:#FFB0A6; --bad-soft:rgba(255,105,90,.20); --good:#93DDB0; --on-accent:#0E1A15;
-  --glass:rgba(255,255,255,.06); --glass2:rgba(24,32,29,.66); --rim:rgba(255,255,255,.13);
-  --hi:rgba(255,255,255,.42); --lo:rgba(255,255,255,.22); --drop:rgba(0,0,0,.7);
+  --glass:rgba(255,255,255,.06); --glass2:rgba(20,28,28,.58); --rim:rgba(255,255,255,.15);
+  --hi:rgba(255,255,255,.52); --lo:rgba(255,255,255,.28); --drop:rgba(0,0,0,.7);
   --modal-bg:var(--glass2); --boot-bg:#131A18;
   --shadow:inset 1.5px 1.5px 1px -1px var(--hi),inset -1.5px -1.5px 1px -1px var(--lo),inset 0 0 18px -4px var(--glow),0 12px 30px -18px var(--drop);
   --wall:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1600 1000%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%22.6%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23141C19%22/%3E%3Cstop offset=%221%22 stop-color=%22%23121816%22/%3E%3C/linearGradient%3E%3Cfilter id=%22b%22 color-interpolation-filters=%22sRGB%22 x=%22-20%25%22 y=%22-20%25%22 width=%22140%25%22 height=%22140%25%22%3E%3CfeGaussianBlur stdDeviation=%2238%22/%3E%3C/filter%3E%3C/defs%3E%3Crect width=%221600%22 height=%221000%22 fill=%22url(%23g)%22/%3E%3Cg filter=%22url(%23b)%22%3E%3Cpath d=%22M-100 -100H1700V190C1330 90 1130 300 840 270S330 90 -100 310Z%22 fill=%22%2319251F%22/%3E%3Cpath d=%22M-100 600C300 420 480 540 800 570S1340 380 1700 480V720C1300 650 1130 840 820 790S290 670 -100 820Z%22 fill=%22%2318221F%22/%3E%3Cpath d=%22M-100 860C290 720 510 800 820 840S1300 700 1700 780V1100H-100Z%22 fill=%22%231D211D%22/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat;
-  --glow:rgba(255,255,255,.10);
+  --glow:rgba(255,255,255,.09);
 }
-html[data-ui="calm"]{--r:24px;--navh:76px;--blur:blur(5px) saturate(135%);--blur2:blur(14px) saturate(135%)}
+html[data-ui="calm"]{--r:24px;--navh:76px;--blur:blur(3px) saturate(125%);--blur2:blur(12px) saturate(125%)}
 
 /* ---------- latar (diam, tidak dianimasikan) ---------- */
 html[data-ui="calm"]{background:var(--bg)!important}
 html[data-ui="calm"] body{background:transparent!important}
 html[data-ui="calm"] body::before{content:""!important;display:block!important;position:fixed!important;inset:0!important;width:auto!important;height:100vh!important;height:100lvh!important;z-index:-1!important;pointer-events:none;background:var(--wall)!important;opacity:1!important;animation:none!important;transform:none!important;filter:none!important;mask:none!important;-webkit-mask:none!important}
 html[data-ui="calm"] #boot{background:var(--wall),var(--bg)!important}
-html[data-ui="calm"] body>.hero{z-index:2}
+html[data-ui="calm"] body>.hero{z-index:3!important}
 
 /* ---------- bahan kaca untuk elemen melayang ---------- */
 html[data-ui="calm"] :is(nav,.lang-tabs,.ui-theme-pop,.srs-pop,.ui-sheet .sh,.ux-modal .box,.ux-toast,.st-pill,.pv-head,.sim-top,.sim-dlg,#sim-note,.toast){
@@ -145,11 +145,33 @@ html[data-ui="calm"] .dp{background:var(--glass2)!important;border:1px solid var
 html[data-ui="calm"] .n3-side.open .n3-panel{background:var(--glass2)!important;-webkit-backdrop-filter:var(--blur2)!important;backdrop-filter:var(--blur2)!important;box-shadow:inset 1px 1px 1px -.5px var(--hi),inset -1px -1px 1px -.5px var(--lo),0 30px 80px -24px var(--drop)!important}
 
 /* label menu tetap terbaca di atas kaca bening */
-html[data-ui="calm"][data-ctheme="light"]{--halo:rgba(255,255,255,.95);--bar:rgba(247,250,248,.42)}
-html[data-ui="calm"][data-ctheme="dark"]{--halo:rgba(14,20,18,.9);--bar:rgba(18,25,22,.42)}
+html[data-ui="calm"][data-ctheme="light"]{--halo:rgba(255,255,255,.95);--bar:rgba(250,252,251,.22)}
+html[data-ui="calm"][data-ctheme="dark"]{--halo:rgba(14,20,18,.9);--bar:rgba(16,23,24,.26)}
 html[data-ui="calm"] :is(nav,.pv-head,.sim-top,.srs-bar,.st-pill,.n3-toggle,body.fsfull .n3-bar){background:var(--bar)!important}
 html[data-ui="calm"] nav button:not(.on){color:var(--ink)!important}
 html[data-ui="calm"] nav .in button>span:last-child{overflow:visible!important}
 html[data-ui="calm"] :is(nav button>span:last-child,.pv-head,.sim-top .sim-time,.sim-top .sim-mid,.st-pill){text-shadow:0 0 4px var(--halo),0 0 8px var(--halo)}
 html[data-ui="calm"] :is(.pv-head,.sim-top) .btn{text-shadow:none}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){html[data-ui="calm"]{--bar:var(--glass);--blur2:none}}
+
+/* ---------- pilihan latar (data-bg diisi dari localStorage "ui_bg_v1"); tanpa data-bg / "polos" = gradasi polos ---------- */
+html[data-ui="calm"][data-ctheme="light"][data-bg="gunung"]{--wall:url("bg/gunung-l.webp") center/cover no-repeat}
+html[data-ui="calm"][data-ctheme="dark"][data-bg="gunung"]{--wall:url("bg/gunung-d.webp") center/cover no-repeat}
+html[data-ui="calm"][data-ctheme="light"][data-bg="laut"]{--wall:url("bg/laut-l.webp") center/cover no-repeat}
+html[data-ui="calm"][data-ctheme="dark"][data-bg="laut"]{--wall:url("bg/laut-d.webp") center/cover no-repeat}
+html[data-ui="calm"][data-ctheme="light"][data-bg="senja"]{--wall:url("bg/senja-l.webp") center/cover no-repeat}
+html[data-ui="calm"][data-ctheme="dark"][data-bg="senja"]{--wall:url("bg/senja-d.webp") center/cover no-repeat}
+html[data-ui="calm"][data-ctheme="light"][data-bg="langit"]{--wall:url("bg/langit-l.webp") center/cover no-repeat}
+html[data-ui="calm"][data-ctheme="dark"][data-bg="langit"]{--wall:url("bg/langit-d.webp") center/cover no-repeat}
+html[data-ui="calm"][data-ctheme="dark"][data-bg="laut"],html[data-ui="calm"][data-ctheme="dark"][data-bg="langit"]{--bg:#111B22;--boot-bg:#111B22}
+html[data-ui="calm"][data-ctheme="dark"][data-bg="senja"]{--bg:#211A1E;--boot-bg:#211A1E}
+html[data-ui="calm"][data-ctheme="light"][data-bg="senja"]{--bg:#EFDFD5;--boot-bg:#EFDFD5}
+.ui-theme-pop h5{margin:8px 12px 6px;font-size:12px;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.ui-bgs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:2px 6px 6px}
+html[data-ui="calm"] .ui-bgs button{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;width:auto;min-width:44px;min-height:64px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:var(--ink);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.ui-bgs i{display:block;width:100%;max-width:64px;height:44px;border-radius:14px;border:1px solid var(--rim);box-shadow:inset 1px 1px 1px -.5px var(--hi);background-position:center;background-size:cover}
+html[data-ui="calm"] .ui-bgs button[aria-checked="true"] i{outline:2.5px solid var(--red);outline-offset:2px}
+html[data-ui="calm"] .ui-bgs button[aria-checked="true"]{color:var(--red)}
+.ui-theme-pop:has(.ui-bgs){min-width:min(330px,calc(100vw - 32px))}
+@media(max-width:480px){.ui-theme-pop:has(.ui-bgs){position:fixed;left:16px;right:16px;top:64px}}
+#set-bg{max-width:420px;padding:0}
