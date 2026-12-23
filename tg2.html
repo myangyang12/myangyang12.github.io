@@ -288,8 +288,36 @@ rt{font-size:9px;color:var(--muted);font-weight:400;letter-spacing:-.3px;white-s
 @media(prefers-reduced-motion:reduce){#boot .bb i{animation:none;width:100%}#boot{transition:none}}
 </style>
 <link rel="stylesheet" href="ui/calm.css?v=2">
+<style>
+/* simulasi ujian */
+body.simrun :is(.hero,nav,footer,.st-pill){display:none!important}
+body.simrun main{max-width:820px!important;margin:0 auto!important;padding:14px 16px 60px!important}
+.sim-lbl{font-weight:800;font-size:14px;margin:22px 0 10px}
+.sim-cont{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;border-color:var(--red)!important}
+.sim-hist{display:grid;gap:8px}.sim-hist button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit}
+.sim-hist button:hover{border-color:var(--red)}.sim-hist small{display:block;color:var(--muted);font-size:12.5px}
+.sim-tag{font-size:13px;font-weight:700;white-space:nowrap}.sim-tag.ok,.sim-ver.ok{color:var(--good,var(--green))}.sim-tag.ng,.sim-ver.ng{color:var(--bad,#c8372d)}
+.sim-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;background:var(--bg);padding:10px 0;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.sim-time small{display:block;font-size:11.5px;color:var(--muted);line-height:1.2}.sim-time b{font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}.sim-time.low b{color:var(--bad,#c8372d)}
+.sim-mid{flex:1;min-width:0;font-size:12.5px;color:var(--muted)}.sim-mid .prog{margin:4px 0 0}
+.sim-act,.sim-tools{display:flex;gap:8px}.sim-act .btn{padding:10px 14px}
+html[data-ui="calm"] #sim .qo.sel{border-color:var(--red)!important;background:var(--red-soft)!important;box-shadow:inset 0 0 0 1px var(--red)!important}#sim .qo.sel .k{background:var(--red);color:var(--bg);border-radius:6px;text-align:center;height:24px;line-height:24px;min-width:24px}
+#sim .qo-jp,#sim .qo-id{display:block}#sim .hide-tr .qo-id{display:none}#sim .hide-tr .qc.show-tr .qo-id{display:block}
+.sim-nav{display:flex;justify-content:space-between;gap:10px;margin:14px 0 20px}.sim-nav .btn{flex:1}
+.sim-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.sim-map button{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:inherit;font-weight:700;font-size:14px;cursor:pointer;position:relative}
+.sim-map .a{background:var(--red-soft);color:var(--red);border-color:transparent}.sim-map .cur{outline:2px solid var(--red);outline-offset:1px}
+.sim-map .f::after,.sim-leg .f::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:#d98a00}
+.sim-leg{display:flex;gap:16px;margin-top:12px;font-size:12.5px;color:var(--muted)}.sim-leg span{display:flex;align-items:center;gap:6px}.sim-leg i{position:relative;width:18px;height:18px;border-radius:5px;border:1px solid var(--line);background:var(--card)}.sim-leg i.a{background:var(--red-soft)}
+.sim-res{text-align:center;padding:26px 18px}.sim-res .result-big{margin:10px 0 6px}.sim-ver{font-size:20px;font-weight:800;margin-bottom:4px}
+.sim-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}.sim-nums b{display:block;font-size:18px;line-height:1.3}.sim-nums span{font-size:12.5px;color:var(--muted)}
+#sim .qs-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px;font-size:17px}
+.sim-dlg{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:22px;max-width:min(420px,calc(100vw - 32px))}.sim-dlg::backdrop{background:rgba(0,0,0,.45)}.sim-dlg h3{margin:0 0 8px}.sim-dlg p{margin:0 0 18px;color:var(--muted)}.sim-dlg .row{justify-content:flex-end}
+#sim-note{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:80;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 18px;font-weight:700;opacity:0;visibility:hidden;transition:opacity .2s}#sim-note.on{opacity:1;visibility:visible}
+@media(max-width:560px){.sim-top{gap:10px}.sim-time b{font-size:21px}.sim-act .btn{padding:10px 11px;font-size:14px}.sim-nums{grid-template-columns:repeat(2,1fr);gap:14px 8px}.sim-dlg .row .btn{flex:1}}
+</style>
 <script src="ui/studytime.js?v=1"></script>
-<script src="ui/sync.js?v=1" data-page="tg2"></script>
+<script src="ui/sync.js?v=2" data-page="tg2"></script>
 <script src="ui/calm.js?v=1" defer></script>
 </head>
 <body>
@@ -312,6 +340,7 @@ rt{font-size:9px;color:var(--muted);font-weight:400;letter-spacing:-.3px;white-s
 
 <nav><div class="in">
   <button data-tab="bc" class="on"><span class="ic">📋</span><span>Soal Bisnis Karir</span></button>
+  <button data-tab="sim"><span class="ic">⏱️</span><span>Simulasi Ujian</span></button>
   <button data-tab="ks"><span class="ic">📚</span><span>Kumpulan Soal</span></button>
 </div></nav>
 
@@ -345,6 +374,7 @@ rt{font-size:9px;color:var(--muted);font-weight:400;letter-spacing:-.3px;white-s
     <div id="pv-result" class="card" style="text-align:center;padding:28px 20px;margin-top:14px"></div>
   </div>
 </section>
+<section id="sim"><div id="sim-box"></div></section>
 <section id="ks">
   <div id="ks-list">
     <h2>📚 Kumpulan Soal</h2>
@@ -382,7 +412,7 @@ const PKEY="tg2_ans_v1";
 let ANS; try{ ANS=JSON.parse(localStorage.getItem(PKEY))||{}; }catch(e){ ANS={}; }
 const saveAns=()=>{ try{ localStorage.setItem(PKEY,JSON.stringify(ANS)); }catch(e){} if(window.onDojoSave) onDojoSave(); };
 /* jawaban dari perangkat lain (ui/sync.js) → muat ulang */
-window.SYNC_APPLY=keys=>{ if(!keys.includes(PKEY)) return; try{ ANS=JSON.parse(localStorage.getItem(PKEY))||{}; }catch(e){ return; }
+window.SYNC_APPLY=keys=>{ if(keys.includes("tg2_sim_v1")&&window.TG2SIM) TG2SIM.reload(); if(!keys.includes(PKEY)) return; try{ ANS=JSON.parse(localStorage.getItem(PKEY))||{}; }catch(e){ return; }
   renderPkgGrid(); if(CUR&&!$("#pkg-view").hidden){ const y=scrollY; renderPkg(); scrollTo({top:y,behavior:"instant"}); } };
 if(S.set.furi===undefined) S.set.furi=true; S.set.tr=!!S.set.tr;
 let CUR=null, ONLYWRONG=false;
@@ -424,7 +454,7 @@ function renderPkg(){
 }
 function resetPkg(){ ANS[CUR]={}; saveAns(); ONLYWRONG=false; renderPkg(); renderPkgGrid(); window.scrollTo({top:$("main").offsetTop}); }
 document.addEventListener("click",e=>{
-  const o=e.target.closest(".qo"); if(o && !o.disabled){ const n=+o.dataset.q, i=+o.dataset.i; (ANS[CUR]||(ANS[CUR]={}))[n]=i; saveAns(); const y=window.scrollY; renderPkg(); renderPkgGrid(); window.scrollTo({top:y}); return; }
+  const o=e.target.closest(".qo"); if(o && !o.disabled && o.dataset.q){ const n=+o.dataset.q, i=+o.dataset.i; (ANS[CUR]||(ANS[CUR]={}))[n]=i; saveAns(); const y=window.scrollY; renderPkg(); renderPkgGrid(); window.scrollTo({top:y}); return; }
   const t=e.target.closest("[data-tr]"); if(t){ document.getElementById("q"+t.dataset.tr).classList.toggle("show-tr"); }
 });
 $("#tg-furi").onclick=()=>{ S.set.furi=!S.set.furi; save(); renderPkg(); };
@@ -459,8 +489,9 @@ window.STUDY_RESUME=true; // jawaban paket tersimpan, jadi paket yang sama berla
 window.STUDY_STATE=()=>{ const bc=document.getElementById("bc"); if(!bc||!bc.classList.contains("on")||$("#pkg-view").hidden||!CUR||!PKGDATA[CUR]) return null;
   return document.querySelector("#pv-list .qo:not([disabled])")?"s":null; };
 applyTheme();
-const h0=location.hash.slice(1); const [t0,p0]=h0.split("/"); if(t0&&document.getElementById(t0)) go(t0); if(p0){ if(t0==="ks") openKs(p0); else openPkg(p0); }
+const h0=location.hash.slice(1); const [t0,p0]=h0.split("/"); if(t0&&document.getElementById(t0)) go(t0); if(p0){ if(t0==="ks") openKs(p0); else if(t0==="bc") openPkg(p0); }
 </script>
+<script src="ui/tg2-sim.js?v=1"></script>
 <script>
 /* tutup layar muat setelah semua skrip & event handler terpasang (tanpa jeda tambahan) */
 (function(){ const b=document.getElementById("boot"); if(!b) return; const done=()=>requestAnimationFrame(()=>{ b.classList.add("gone"); setTimeout(()=>b.remove(),300); });
