@@ -26,7 +26,10 @@ function lens(el){ const w=el.offsetWidth, h=el.offsetHeight; if(w<24||h<24) ret
     svg.appendChild(f); }
   const big=el.matches(".ui-theme-pop,.ui-sheet .sh,.ux-modal .box");
   el.style.setProperty("backdrop-filter",`var(--blur${big?"2":""}) url(#${id})`,"important"); seen.set(el,{key}); }
-const ro=new ResizeObserver(es=>es.forEach(e=>lens(e.target)));
+/* ukuran berubah terus saat jendela digeser: tunggu tenang dulu, lalu buang filter yang tidak dipakai lagi */
+let pend=new Set(), pt=0;
+const ro=new ResizeObserver(es=>{ es.forEach(e=>{ if(seen.has(e.target)) pend.add(e.target); else lens(e.target); }); if(pend.size){ clearTimeout(pt); pt=setTimeout(()=>{ pend.forEach(lens); pend.clear(); prune(); },140); } });
+function prune(){ if(cache.size<14) return; const used=new Set([...document.querySelectorAll(SEL)].map(el=>(seen.get(el)||{}).key)); for(const [k,id] of cache) if(!used.has(k)){ const f=svg.querySelector("#"+id); if(f) f.remove(); cache.delete(k); } }
 const watched=new WeakSet();
 function scan(){ document.querySelectorAll(SEL).forEach(el=>{ if(!watched.has(el)){ watched.add(el); ro.observe(el); } }); }
 function init(){ document.body.appendChild(svg); scan(); let q=0; new MutationObserver(()=>{ if(!q) q=requestAnimationFrame(()=>{ q=0; scan(); }); }).observe(document.body,{childList:true,subtree:true}); }

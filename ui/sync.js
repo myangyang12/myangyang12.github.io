@@ -62,6 +62,15 @@ function apply(R,gistId){
 const lock=fn=>navigator.locks?navigator.locks.request("dojo_sync",fn):fn();
 window.SyncData={srsMerge,apply,lock,merge,EXTRA,SRS_KEYS,same};
 
+/* ---------- beberapa tab: data yang diubah tab lain dimuat ulang supaya tidak tertimpa data lama di tab ini ---------- */
+const WATCH=["n1dojo_v2",...SRS_KEYS,...Object.keys(EXTRA)], raw=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+const push=ks=>{ if(ks.length&&window.SYNC_APPLY) try{ window.SYNC_APPLY(ks); }catch(e){ console.error(e); } };
+let snap=null;
+addEventListener("storage",e=>{ if(WATCH.includes(e.key)&&e.newValue!==null) push([e.key]); });
+document.addEventListener("visibilitychange",()=>{ // HP bisa membekukan tab di latar belakang: bandingkan lagi saat kembali
+  if(document.visibilityState==="hidden") snap=Object.fromEntries(WATCH.map(k=>[k,raw(k)]));
+  else if(snap){ const s=snap; snap=null; push(WATCH.filter(k=>raw(k)!==null&&raw(k)!==s[k])); } });
+
 /* ---------- sinkron otomatis di halaman N3 & TG2 (token dihubungkan di Pengaturan N1) ---------- */
 if(!document.currentScript||!document.currentScript.dataset.page) return;
 let busy=false, again=false, timer=0;

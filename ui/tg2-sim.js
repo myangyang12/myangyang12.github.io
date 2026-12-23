@@ -133,6 +133,6 @@ document.querySelector('nav button[data-tab="sim"]').addEventListener("click",()
 /* waktu ujian ikut tercatat sebagai waktu belajar "soal" */
 const prev=window.STUDY_STATE; window.STUDY_STATE=()=>view==="run"?"s":prev?prev():null;
 /* hasil dari perangkat lain (ui/sync.js) */
-window.TG2SIM={reload(){ const h=load().hist; D.hist=h; if(view==="home") home(); }, get state(){ return {view,D}; }};
+window.TG2SIM={reload(){ const n=load(); D.hist=n.hist; if(view!=="run") D.cur=n.cur; if(view==="home") home(); }, get state(){ return {view,D}; }};
 home(); if(h0.startsWith("sim")){ history.replaceState(null,"","#"+h0); route(); } // h0: alamat awal, dibaca tg2.html sebelum go()
 })();

@@ -175,3 +175,12 @@ html[data-ui="calm"] .ui-bgs button[aria-checked="true"]{color:var(--red)}
 .ui-theme-pop:has(.ui-bgs){min-width:min(330px,calc(100vw - 32px))}
 @media(max-width:480px){.ui-theme-pop:has(.ui-bgs){position:fixed;left:16px;right:16px;top:64px}}
 #set-bg{max-width:420px;padding:0}
+
+/* ---------- kalender: tingkat waktu belajar (sempat hilang karena tertimpa warna dasar) ---------- */
+html[data-ui="calm"] .cal-d.l1{background:color-mix(in srgb,var(--green) 18%,transparent)}
+html[data-ui="calm"] .cal-d.l2{background:color-mix(in srgb,var(--green) 32%,transparent)}
+html[data-ui="calm"] .cal-d.l3{background:color-mix(in srgb,var(--green) 48%,transparent)}
+html[data-ui="calm"] .cal-d.l4{background:var(--green);color:var(--on-accent)}
+html[data-ui="calm"] :is(.cal-d.l1,.cal-d.l2,.cal-d.l3) small{color:var(--ink)}
+html[data-ui="calm"] .cal-d.l4 small{color:var(--on-accent)}
+html[data-ui="calm"] .cal-legend i{border-radius:4px;min-height:0;height:12px}
