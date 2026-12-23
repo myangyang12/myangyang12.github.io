@@ -559,7 +559,7 @@ addEventListener("pageshow",e=>{ if(e.persisted){ __reloading=true; location.rel
 addEventListener("pagereveal",e=>{ const vt=e.viewTransition; if(!vt) return; vt.ready.catch(()=>{}); vt.finished.catch(()=>{}); vt.updateCallbackDone&&vt.updateCallbackDone.catch(()=>{}); if(__reloading||document.visibilityState==="hidden") vt.skipTransition(); });
 addEventListener("pageswap",e=>{ const vt=e.viewTransition; if(!vt) return; vt.ready.catch(()=>{}); vt.finished.catch(()=>{}); try{ if(/tg2\.html/.test(e.activation.entry.url)) vt.skipTransition(); }catch(err){} });</script>
 <link rel="stylesheet" href="ui/calm.css?v=2">
-<link rel="stylesheet" href="ui/glass.css?v=4">
+<link rel="stylesheet" href="ui/glass.css?v=5">
 <script src="ui/glass.js?v=2" defer></script>
 <script src="ui/studytime.js?v=1"></script>
 <script src="ui/sync.js?v=3" data-page="n3"></script>
