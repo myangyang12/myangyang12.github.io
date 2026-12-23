@@ -559,10 +559,10 @@ addEventListener("pageshow",e=>{ if(e.persisted){ __reloading=true; location.rel
 addEventListener("pagereveal",e=>{ const vt=e.viewTransition; if(!vt) return; vt.ready.catch(()=>{}); vt.finished.catch(()=>{}); vt.updateCallbackDone&&vt.updateCallbackDone.catch(()=>{}); if(__reloading||document.visibilityState==="hidden") vt.skipTransition(); });
 addEventListener("pageswap",e=>{ const vt=e.viewTransition; if(!vt) return; vt.ready.catch(()=>{}); vt.finished.catch(()=>{}); try{ if(/tg2\.html/.test(e.activation.entry.url)) vt.skipTransition(); }catch(err){} });</script>
 <link rel="stylesheet" href="ui/calm.css?v=2">
-<link rel="stylesheet" href="ui/glass.css?v=3">
-<script src="ui/glass.js?v=1" defer></script>
+<link rel="stylesheet" href="ui/glass.css?v=4">
+<script src="ui/glass.js?v=2" defer></script>
 <script src="ui/studytime.js?v=1"></script>
-<script src="ui/sync.js?v=1" data-page="n3"></script>
+<script src="ui/sync.js?v=3" data-page="n3"></script>
 <script src="ui/calm.js?v=3" defer></script>
 </head>
 <body>
@@ -770,13 +770,13 @@ const kqDirSel=()=>`<select id="kq-dsel" aria-label="Arah soal">${KQ_OPTS.map(([
 const KQ_DIRS=[["w","r","Kanji → Hiragana","Bagaimana cara bacanya?"],["r","w","Hiragana → Kanji","Kanji yang benar?"],["m","w","Arti → Kanji","Kanji untuk arti ini?"],["w","m","Kanji → Arti","Apa artinya?"],["r","m","Hiragana → Arti","Apa artinya?"],["m","r","Arti → Hiragana","Bagaimana cara bacanya?"]];
 const shuf=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 /* pilihan pengecoh: utamakan kata dari hari yang sama, tambah dari seluruh daftar bila kurang */
-function distract(V,cur,f){ const seen=new Set([cur[f]]), out=[]; for(const v of [...shuf(V),...shuf(N3V)]){ if(out.length>=3) break; if(v!==cur&&!seen.has(v[f])&&(f!=="w"||v.w!==v.r)){ seen.add(v[f]); out.push(v); } } return out; }
+function distract(V,cur,f,pf){ const seen=new Set([cur[f]]), out=[]; for(const v of [...shuf(V),...shuf(N3V)]){ if(out.length>=3) break; if(v!==cur&&!seen.has(v[f])&&(!pf||v[pf]!==cur[pf])&&(f!=="w"||v.w!==v.r)){ seen.add(v[f]); out.push(v); } } return out; }
 let KQ=null;
 function kqStart(V){ const now=Date.now(); let q=V.filter(v=>{ const c=SRS[srsKey(v)]; return !c||c.due<=now; }); const extra=!q.length; if(extra) q=V.slice();
   KQ={queue:shuf(q),done:0,ok:0,wrong:new Set(),hits:new Map(),fresh:new Set(q.filter(v=>!SRS[srsKey(v)])),extra,dir:-1,note:""}; kqNext(V); }
 function kqNext(V){ if(!KQ.queue.length){ KQ.phase="end"; return; } KQ.cur=KQ.queue.shift(); KQ.phase="ask"; KQ.pick=null;
   KQ.dir=kqDirFor(KQ.cur);
-  KQ.opts=shuf([KQ.cur,...distract(V,KQ.cur,KQ_DIRS[KQ.dir][1])]); }
+  KQ.opts=shuf([KQ.cur,...distract(V,KQ.cur,KQ_DIRS[KQ.dir][1],KQ_DIRS[KQ.dir][0])]); }
 function kqView(V){
   if(KQ.phase==="end"){ const st=srsStats(V); return `<div class="card" style="text-align:center;padding:28px 20px"><div style="font-size:42px">🎉</div><h3 style="margin:8px 0 4px">Sesi selesai</h3><div class="muted">${KQ.ok} benar dari ${KQ.done} jawaban · semua kata sudah dijawab benar</div><div class="muted small" style="margin-top:6px">${st.next<Infinity?"Ulasan berikutnya: "+new Date(st.next).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}):""}</div><div class="row" style="margin-top:14px;justify-content:center"><button class="btn ghost" id="kq-exit">← Kembali ke daftar</button></div></div>`; }
   const v=KQ.cur, c=SRS[srsKey(v)], ans=KQ.phase==="show", right=KQ.pick===v, D=KQ_DIRS[KQ.dir];
@@ -1063,6 +1063,7 @@ $$("#n3nav button[data-tab]").forEach(b=>b.onclick=()=>go(b.dataset.tab));
 $("#nav-exit").onclick=()=>go("home");
 /* progres dari perangkat lain sudah digabung ke localStorage (ui/sync.js) → muat ulang ke memori & tampilan */
 window.SYNC_APPLY=keys=>{ const rd=k=>{ try{ return JSON.parse(localStorage.getItem(k))||{}; }catch(e){ return {}; } }, has=k=>keys.includes(k);
+  if(has("srs_n3_v1")&&window.SRSApp&&SRSApp.reload) SRSApp.reload();
   if(has("n3k_known_v1")) KN=rd("n3k_known_v1"); if(has("n3k_srs_v1")) SRS=rd("n3k_srs_v1");
   if(has("n3_stats_v1")) Object.assign(ST,rd("n3_stats_v1")); if(has("n3_bunpo_v1")) BPS.ok=rd("n3_bunpo_v1").ok||{}; if(has("n3_kanji_v1")) KJS.ok=rd("n3_kanji_v1").ok||{};
   if(QSOLO||document.body.classList.contains("fs")||document.getElementById("srs-app")) return; // jangan ganggu kuis/flashcard yang sedang dibuka
@@ -1143,7 +1144,7 @@ else go(["#n3","#bunpo","#kanji"].includes(location.hash)?location.hash.slice(1)
     if(KQ&&KQ.phase==="ask"){ clearTimeout(KQ.t); KQ.queue.unshift(KQ.cur); kqNext(dayV(N3.day)); } render(); });
 })();
 </script>
-<script src="srs/srs.js?v=1"></script>
+<script src="srs/srs.js?v=2"></script>
 <script>
 window.SRS_CFG={key:"srs_n3_v1",title:"JLPT N3",fsrsUrl:"srs/ts-fsrs.umd.js?v=601",dataUrl:"srs/data-n3.json?v=1",home:location.pathname,
   words(){ const seen=new Set(); return N3V.filter(v=>{ const id=v.w+"・"+v.r; if(seen.has(id)) return false; seen.add(id); return true; }).map(v=>({id:v.w+"・"+v.r,w:v.w,r:v.r,m:v.m,ex:v.ex,ext:v.ext,tag:"d"+v.d})); },

@@ -478,10 +478,10 @@ addEventListener("pageshow",e=>{ if(e.persisted){ __reloading=true; location.rel
 addEventListener("pagereveal",e=>{ const vt=e.viewTransition; if(!vt) return; vt.ready.catch(()=>{}); vt.finished.catch(()=>{}); vt.updateCallbackDone&&vt.updateCallbackDone.catch(()=>{}); if(__reloading||document.visibilityState==="hidden") vt.skipTransition(); });
 addEventListener("pageswap",e=>{ const vt=e.viewTransition; if(!vt) return; vt.ready.catch(()=>{}); vt.finished.catch(()=>{}); try{ if(/tg2\.html/.test(e.activation.entry.url)) vt.skipTransition(); }catch(err){} });</script>
 <link rel="stylesheet" href="ui/calm.css?v=2">
-<link rel="stylesheet" href="ui/glass.css?v=3">
-<script src="ui/glass.js?v=1" defer></script>
+<link rel="stylesheet" href="ui/glass.css?v=4">
+<script src="ui/glass.js?v=2" defer></script>
 <script src="ui/studytime.js?v=1"></script>
-<script src="ui/sync.js?v=1"></script>
+<script src="ui/sync.js?v=3"></script>
 <script src="ui/calm.js?v=3" defer></script>
 </head>
 <body>
@@ -1216,10 +1216,10 @@ function poolFor(cat, mode){
 }
 function startQuiz(custom){
   const pool = custom || poolFor(Q.cat,Q.mode);
-  if(pool.length<4){ toast("Butuh minimal 4 item untuk kuis ini"); return; }
+  if(!custom&&pool.length<4){ const own=Q.cat==="fav"||Q.cat==="miss"; UX.toast(own?`Butuh minimal 4 item ${Q.cat==="fav"?"favorit":"yang pernah salah"} untuk mode ini`:Q.mode==="read"?"Cara baca tidak tersedia untuk tata bahasa. Pilih kategori lain.":"Isi titik-titik hanya untuk tata bahasa. Pilih Tata bahasa atau Campuran.","info"); return; }
   const all = [...GRAMMAR.map(g=>({t:"g",mean:g.m,front:g.p,k:g.k})),...VOCAB.map(v=>({t:"v",mean:v.m,front:v.w,read:v.r})),...KANJI.map(k=>({t:"k",mean:k.m,front:k.w,read:k.r})),...XV.map(x=>({t:"x",mean:x.m,front:x.b,read:x.r})),...XK.map(x=>({t:"y",mean:x.m,front:x.w,read:x.r}))];
   Q.qs = shuffle(pool).slice(0,Q.n).map(it=>{
-    const same = all.filter(x=>x.t===it.t && x.front!==it.front);
+    const same = all.filter(x=>x.t===it.t && x.front!==it.front && (Q.mode!=="rev"||x.mean!==it.mean)); // Arti→JP: kata lain dengan arti yang sama tidak boleh jadi pengecoh
     let ans, distract, prompt, sub;
     if(Q.mode==="rev"){ ans=it.front; distract=same.map(x=>x.front); prompt=it.mean; sub="Pilih bahasa Jepang yang tepat"; }
     else if(Q.mode==="read"){ ans=it.read; distract=[...new Set(same.map(x=>x.read).filter(r=>r&&r!==it.read))]; prompt=it.front; sub="Cara baca kata ini?"; }
@@ -1279,7 +1279,7 @@ function showResult(){
     ${Q.wrong.length?`<div class="card" style="margin-top:14px"><h3>Yang perlu diulang</h3>${Q.wrong.map(w=>`<div class="miss"><span class="jp"><b>${esc(w.front)}</b>${w.read&&w.t!=="g"?` <span class="muted">(${esc(w.read)})</span>`:""}</span><span>${esc(w.mean)}</span></div>`).join("")}</div>`:""}`;
   $("#q-again").onclick = () => startQuiz();
   $("#q-setup").onclick = () => renderQuizSetup();
-  const r=$("#q-retry"); if(r){ const wr=[...Q.wrong]; r.onclick=()=>{ const n=Q.n; Q.n=wr.length; startQuiz(wr.length>=4?wr:[...wr,...shuffle(poolFor(Q.cat,Q.mode)).filter(x=>!wr.includes(x)).slice(0,4-wr.length)]); Q.n=n; }; }
+  const r=$("#q-retry"); if(r){ const wr=[...Q.wrong]; r.onclick=()=>{ const n=Q.n; Q.n=wr.length; startQuiz(wr); Q.n=n; }; }
 }
 $("#quick-review").onclick = () => {
   if(Object.keys(S.miss).length<4){ toast("Belum cukup data salah, kerjakan kuis dulu"); return go("quiz"); }
@@ -2007,8 +2007,8 @@ function kqStart(D){ const now=Date.now(); const idx=(D.vocab||[]).map((v,i)=>i)
   q.sort(()=>Math.random()-.5); KQ={queue:q,phase:"ask",done:0,ok:0,wrong:{},hits:{},fresh:Object.fromEntries(q.filter(i=>!SRS[srsKey(D.day,D.vocab[i].w)]).map(i=>[i,1])),note:"",extra:!idx.some(i=>{ const c=SRS[srsKey(D.day,D.vocab[i].w)]; return !c||c.due<=now; })}; kqNext(D); }
 function kqNext(D){ if(!KQ.queue.length){ KQ.phase="end"; return; } KQ.cur=KQ.queue.shift(); KQ.phase="ask"; KQ.pick=null;
   KQ.dir=kqDirFor(D.vocab[KQ.cur]);
-  const V=D.vocab, af=KQ_DIRS[KQ.dir][1], seen=new Set([V[KQ.cur][af]]), others=[];
-  for(const i of V.map((v,i)=>i).filter(i=>i!==KQ.cur).sort(()=>Math.random()-.5)){ if(others.length>=3) break; if(!seen.has(V[i][af])){ seen.add(V[i][af]); others.push(i); } }
+  const V=D.vocab, pf=KQ_DIRS[KQ.dir][0], af=KQ_DIRS[KQ.dir][1], seen=new Set([V[KQ.cur][af]]), others=[];
+  for(const i of V.map((v,i)=>i).filter(i=>i!==KQ.cur).sort(()=>Math.random()-.5)){ if(others.length>=3) break; if(!seen.has(V[i][af])&&V[i][pf]!==V[KQ.cur][pf]){ seen.add(V[i][af]); others.push(i); } }
   KQ.opts=[KQ.cur,...others].sort(()=>Math.random()-.5); }
 const KQ_OPTS=[[0,"Kanji → Hiragana ⭐"],[3,"Kanji → Arti"],[2,"Arti → Kanji"],[4,"Hiragana → Arti"],[5,"Arti → Hiragana"]];
 let KQ_MODE=+(localStorage.getItem("srs_dir_v1")||0); if(!KQ_OPTS.some(o=>o[0]===KQ_MODE)) KQ_MODE=0;
@@ -2199,7 +2199,11 @@ async function pull(){
   return JSON.parse(txt||"{}");
 }
 let syBusy=false, syAgain=false, syTimer=0;
-function syApply(keys){ // muat ulang data Kelas yang berubah dari perangkat lain
+window.SYNC_APPLY=keys=>{ // perubahan dari tab lain (ui/sync.js)
+  if(keys.includes(KEY)){ try{ S=Object.assign(defState(),JSON.parse(localStorage.getItem(KEY))||{}); S.done=Object.assign({g:[],v:[],k:[],x:[],y:[]},S.done); const y=scrollY; refreshAll(); scrollTo({top:y,behavior:"instant"}); }catch(e){} }
+  syApply(keys); };
+function syApply(keys){ // muat ulang data Kelas & Review SRS yang berubah dari perangkat/tab lain
+  if(keys.includes("srs_n1_v1")&&window.SRSApp&&SRSApp.reload) SRSApp.reload();
   if(keys.includes("kelas_srs_v1")){ try{ SRS=JSON.parse(localStorage.getItem("kelas_srs_v1"))||{}; }catch(e){} }
   if(keys.includes("kelas_quiz_v1")) kaLoad();
   if((keys.includes("kelas_srs_v1")||keys.includes("kelas_quiz_v1"))&&!KQ){ const y=scrollY; renderKelas(); scrollTo({top:y,behavior:"instant"}); }
@@ -2401,7 +2405,7 @@ setInterval(()=>{ if(SY.token && document.visibilityState==="visible") syncNow(t
     if(KQ&&KQ.phase==="ask"){ clearTimeout(KQ.t); KQ.queue.unshift(KQ.cur); kqNext(KELAS.find(k=>k.day===KL.day)); } renderKelas(); });
 })();
 </script>
-<script src="srs/srs.js?v=1"></script>
+<script src="srs/srs.js?v=2"></script>
 <script>
 window.SRS_CFG={key:"srs_n1_v1",title:"JLPT N1",fsrsUrl:"srs/ts-fsrs.umd.js?v=601",dataUrl:"srs/data-n1.json?v=2",home:location.pathname,
   decks:[["all","Semua"],["kelas","Kelas"],["soal","Soal JLPT"],["list","Daftar 2.699"]],
