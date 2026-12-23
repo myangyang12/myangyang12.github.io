@@ -4,7 +4,7 @@
 const KEY="ui_theme_v1", root=document.documentElement, mq=matchMedia("(prefers-color-scheme: dark)");
 const getPref=()=>{ try{ return localStorage.getItem(KEY)||"system"; }catch(e){ return "system"; } };
 function apply(){ const p=getPref(), t=p==="system"?(mq.matches?"dark":"light"):p; root.dataset.ui="calm"; root.dataset.ctheme=t; root.style.colorScheme=t;
-  const m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=t==="dark"?"#171D1A":"#F5F6F2";
+  const m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=t==="dark"?"#10302B":"#D3EAE5";
   document.querySelectorAll("[data-uitheme]").forEach(b=>{ b.setAttribute("aria-checked",String(b.dataset.uitheme===p)); if(b.classList.contains("chip")) b.classList.toggle("on",b.dataset.uitheme===p); }); }
 function setPref(p){ try{ localStorage.setItem(KEY,p); }catch(e){} apply(); if(window.UX) UX.toast("Tema: "+({light:"Terang",dark:"Gelap",system:"Ikuti sistem"})[p]); }
 mq.addEventListener?mq.addEventListener("change",apply):mq.addListener(apply);

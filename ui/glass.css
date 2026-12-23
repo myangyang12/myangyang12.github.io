@@ -1,0 +1,142 @@
+/* =====================================================================
+   Tema "Glass" — panel kaca ala iPhone (N1 · N3 · TG2)
+   Dimuat setelah calm.css: hanya mengganti warna, permukaan, dan bentuk.
+   Blur sungguhan (backdrop-filter) hanya untuk elemen melayang: menu, bilah,
+   lembar, dialog. Kartu di dalam halaman cukup tembus pandang karena di
+   belakangnya hanya latar gradasi halus — hasilnya sama, gulir tetap ringan.
+   ===================================================================== */
+html[data-ui="calm"][data-ctheme="light"]{
+  --bg:#E6F0EE; --bg2:rgba(34,72,62,.075); --card:rgba(255,255,255,.56); --ink:#16231E; --muted:#43534B; --line:rgba(30,60,52,.14);
+  --red:#23604A; --red2:#1B4E3C; --red-soft:rgba(47,125,96,.17);
+  --green:#175A34; --green-soft:rgba(64,190,120,.24); --gold:#684C08; --gold-soft:rgba(255,205,90,.32); --blue:#1A5190; --blue-soft:rgba(90,160,240,.22);
+  --bad:#9A2E24; --bad-soft:rgba(255,120,105,.24); --good:#175A34;
+  --glass:rgba(255,255,255,.58); --glass2:rgba(248,252,251,.80); --rim:rgba(255,255,255,.75);
+  --hi:rgba(255,255,255,.95); --lo:rgba(255,255,255,.40); --drop:rgba(18,52,46,.22);
+  --modal-bg:var(--glass2); --boot-bg:#E6F0EE;
+  --shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--lo),0 10px 28px -16px var(--drop);
+  --wall:radial-gradient(60vmax 52vmax at 4% -6%,#9FDCCB 0,rgba(159,220,203,0) 70%),radial-gradient(58vmax 56vmax at 104% 10%,#B3D3FB 0,rgba(179,211,251,0) 70%),radial-gradient(60vmax 54vmax at 92% 104%,#D3C6F6 0,rgba(211,198,246,0) 70%),radial-gradient(52vmax 48vmax at -6% 96%,#FFDCC4 0,rgba(255,220,196,0) 70%),linear-gradient(#EAF3F1,#E6EEF4);
+}
+html[data-ui="calm"][data-ctheme="dark"]{
+  --bg:#0C1413; --bg2:rgba(255,255,255,.075); --card:rgba(255,255,255,.085); --ink:#F1F6F3; --muted:#BECBC4; --line:rgba(255,255,255,.15);
+  --red:#A6DDBC; --red2:#C0EACF; --red-soft:rgba(140,220,175,.18);
+  --green:#93DDB0; --green-soft:rgba(80,210,140,.20); --gold:#F2CF78; --gold-soft:rgba(255,205,90,.17); --blue:#A5CBF7; --blue-soft:rgba(110,175,255,.19);
+  --bad:#FFB0A6; --bad-soft:rgba(255,105,90,.20); --good:#93DDB0; --on-accent:#0E1A15;
+  --glass:rgba(30,42,40,.52); --glass2:rgba(28,38,37,.78); --rim:rgba(255,255,255,.18);
+  --hi:rgba(255,255,255,.30); --lo:rgba(255,255,255,.07); --drop:rgba(0,0,0,.65);
+  --modal-bg:var(--glass2); --boot-bg:#0C1413;
+  --shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--lo),0 14px 32px -18px var(--drop);
+  --wall:radial-gradient(60vmax 52vmax at 2% -8%,#134539 0,rgba(19,69,57,0) 70%),radial-gradient(58vmax 56vmax at 106% 8%,#17345C 0,rgba(23,52,92,0) 70%),radial-gradient(60vmax 54vmax at 94% 106%,#352259 0,rgba(53,34,89,0) 70%),radial-gradient(50vmax 46vmax at -8% 98%,#47242A 0,rgba(71,36,42,0) 70%),linear-gradient(#0D1615,#0C1118);
+}
+html[data-ui="calm"]{--r:24px;--navh:76px;--blur:blur(22px) saturate(180%)}
+
+/* ---------- latar (diam, tidak dianimasikan) ---------- */
+html[data-ui="calm"]{background:var(--bg)!important}
+html[data-ui="calm"] body{background:transparent!important}
+html[data-ui="calm"] body::before{content:""!important;display:block!important;position:fixed!important;inset:0!important;width:auto!important;height:100vh!important;height:100lvh!important;z-index:-1!important;pointer-events:none;background:var(--wall)!important;opacity:1!important;animation:none!important;transform:none!important;filter:none!important;mask:none!important;-webkit-mask:none!important}
+html[data-ui="calm"] #boot{background:var(--wall),var(--bg)!important}
+html[data-ui="calm"] body>.hero{z-index:2}
+
+/* ---------- bahan kaca untuk elemen melayang ---------- */
+html[data-ui="calm"] :is(nav,.lang-tabs,.ui-theme-pop,.srs-pop,.ui-sheet .sh,.ux-modal .box,.ux-toast,.st-pill,.pv-head,.sim-top,.sim-dlg,#sim-note,.toast){
+  -webkit-backdrop-filter:var(--blur)!important;backdrop-filter:var(--blur)!important;border:1px solid var(--rim)!important}
+html[data-ui="calm"] :is(nav,.lang-tabs,.st-pill,.pv-head,.sim-top){background:var(--glass)!important;box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--lo),0 12px 34px -14px var(--drop)!important}
+html[data-ui="calm"] :is(.ui-theme-pop,.srs-pop,.ui-sheet .sh,.ux-modal .box,.sim-dlg){background:var(--glass2)!important;box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--lo),0 30px 80px -24px var(--drop)!important}
+html[data-ui="calm"] :is(.ux-toast,#sim-note,.toast){background:var(--glass2)!important;color:var(--ink)!important;border-radius:999px;box-shadow:inset 0 1px 0 var(--hi),0 16px 40px -14px var(--drop)!important}
+
+/* ---------- kartu & panel ---------- */
+html[data-ui="calm"] :is(.card,.item,.lc,.bp-card,.kcard,.srs-card,.srs-hero,.srs-mode,.qc,.pkg,.n3-panel,.fc-face,.cta-band,.wotd-art,.sim-hist button){border:1px solid var(--rim)!important;border-radius:var(--r)!important;box-shadow:var(--shadow)!important}
+html[data-ui="calm"] .srs-card, html[data-ui="calm"] .fc-face{border-radius:32px!important}
+html[data-ui="calm"] .srs-mini{border:1px solid var(--rim)!important;border-radius:28px!important;background:linear-gradient(120deg,var(--red-soft),var(--card))!important;box-shadow:var(--shadow)!important}
+html[data-ui="calm"] .statband{background:var(--card);border:1px solid var(--rim)!important;border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+html[data-ui="calm"] .item.done{border-color:var(--rim)!important}
+html[data-ui="calm"] :is(.cal-d,.cal-sum div,.cal-detail,.srs-note,.srs-ex,.feedback){border-radius:16px}
+html[data-ui="calm"] .srs-stats{background:var(--card);border-radius:20px;border:1px solid var(--rim);overflow:hidden;box-shadow:var(--shadow)}
+html[data-ui="calm"] .srs-stats>div{margin:0 -1px -1px 0}
+html[data-ui="calm"] .lang-tabs{border-radius:999px!important}
+html[data-ui="calm"] .lang-tabs .lt{border-radius:999px!important}
+
+/* ---------- tombol, chip, isian: kapsul kaca ---------- */
+html[data-ui="calm"] .btn, html[data-ui="calm"] .btn:not(.ghost){border-radius:999px;border-color:transparent!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(0,0,0,.10),0 10px 22px -14px var(--drop)!important}
+html[data-ui="calm"] .btn.ghost{border:1px solid var(--rim)!important;box-shadow:var(--shadow)!important}
+html[data-ui="calm"] .btn.kn-no{border:1.5px solid var(--bad)!important}
+html[data-ui="calm"] .chip{border-radius:999px;border-color:var(--rim);box-shadow:inset 0 1px 0 var(--hi)}
+html[data-ui="calm"] .chip.on{box-shadow:inset 0 1px 0 var(--hi),0 0 0 .5px var(--red)}
+html[data-ui="calm"] .mini, html[data-ui="calm"] .icon-btn{border-radius:999px;border-color:var(--rim);box-shadow:inset 0 1px 0 var(--hi),0 6px 14px -10px var(--drop)}
+html[data-ui="calm"] :is(input[type=search],input[type=text],input[type=password],select){border-radius:999px!important;border-color:var(--rim)!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.10),inset 0 -1px 0 var(--lo)!important;padding-left:18px}
+html[data-ui="calm"] textarea{border-radius:20px!important;border-color:var(--rim)!important}
+html[data-ui="calm"] :is(input,textarea)::placeholder{color:var(--muted);opacity:1}
+html[data-ui="calm"] select option{background:var(--bg);color:var(--ink)}
+html[data-ui="calm"] :is(.opt,.qo){border-radius:20px!important;border-color:var(--rim)!important}
+html[data-ui="calm"] .srs-g{border-radius:26px;box-shadow:inset 0 1px 0 var(--hi)!important}
+html[data-ui="calm"] .ux-modal{background:rgba(8,20,18,.28)}
+html[data-ui="calm"] .ux-modal .box{border-radius:32px}
+html[data-ui="calm"] .sim-dlg{border-radius:32px}
+html[data-ui="calm"] :is(.ui-theme-pop,.srs-pop){border-radius:22px}
+html[data-ui="calm"] :is(.ui-theme-pop,.srs-pop) button{border-radius:16px}
+html[data-ui="calm"] .sim-map button{border-color:var(--rim);border-radius:14px}
+
+/* ---------- bilah lengket & bilah nilai SRS ---------- */
+html[data-ui="calm"] :is(.pv-head,.sim-top){top:10px!important;border-radius:26px!important;padding:10px 14px!important}
+html[data-ui="calm"] body.fsfull .n3-bar{top:8px;background:var(--glass)!important;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--rim);border-radius:26px;padding:8px 12px;box-shadow:var(--shadow)}
+html[data-ui="calm"] .srs-bar{left:50%;right:auto;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(720px,calc(100% - 24px));padding:10px!important;border-radius:36px;background:var(--glass)!important;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--rim);box-shadow:inset 0 1px 0 var(--hi),0 16px 40px -14px var(--drop)}
+html[data-ui="calm"] .srs-wrap{padding-bottom:150px}
+body.srsmode .st-pill{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 100px)}
+
+/* ---------- navigasi ---------- */
+html[data-ui="calm"] nav button.on{background:var(--red-soft)!important;box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--lo)!important}
+@media(min-width:1024px){
+  html[data-ui="calm"]{--side:264px}
+  html[data-ui="calm"] nav{left:14px;top:14px;bottom:14px;width:calc(var(--side) - 24px);border:1px solid var(--rim)!important;border-radius:32px}
+  html[data-ui="calm"] nav .in button{border-radius:16px!important}
+  .side-brand i{border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+}
+@media(max-width:1023.98px){
+  html[data-ui="calm"] nav{left:12px;right:12px;bottom:max(10px,calc(env(safe-area-inset-bottom) - 8px));max-width:600px;margin:0 auto!important;border:1px solid var(--rim)!important;border-radius:36px;padding-bottom:0}
+  html[data-ui="calm"] nav .in{padding:5px!important}
+  html[data-ui="calm"] nav .in button{border-radius:30px!important}
+  html[data-ui="calm"] body.kb-open nav{transform:translateY(160%)}
+  body:not(.solo):not(.qsolo):not(.fs):not(.srsmode) .st-pill{bottom:calc(env(safe-area-inset-bottom) + 92px)}
+}
+
+/* ---------- lembar "Lainnya" mengambang ---------- */
+.ui-sheet{background:rgba(8,20,18,.28);padding:0 10px max(10px,env(safe-area-inset-bottom))}
+html[data-ui="calm"] .ui-sheet .sh{max-width:600px;margin:0 auto;border-radius:36px;padding:10px 16px 18px}
+.ui-sheet .grab{background:var(--muted);opacity:.45}
+.ui-sheet .row2 button, .ui-sheet .row3 button{background:var(--card);border-color:var(--rim);border-radius:20px;box-shadow:inset 0 1px 0 var(--hi)}
+@media(max-width:420px){.ui-sheet .row3 button{padding:0 6px;gap:6px;font-size:13px}}
+
+/* ---------- sentuhan ---------- */
+@media(prefers-reduced-motion:no-preference){
+  html[data-ui="calm"] :is(.btn,.chip,.icon-btn,.mini,.lc,.pkg,.opt,.qo,.srs-g,.srs-mode,.lang-tabs .lt):active:not(:disabled){transform:scale(.97)!important}
+  html[data-ui="calm"] nav button:active .ic{transform:scale(.88)}
+  html[data-ui="calm"] nav button .ic{transition:transform .18s ease}
+}
+
+/* ---------- cadangan: tanpa blur / kurangi transparansi / kontras tinggi ---------- */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html[data-ui="calm"][data-ctheme="light"]{--glass:#F4F9F8;--glass2:#F8FBFA}
+  html[data-ui="calm"][data-ctheme="dark"]{--glass:#1B2624;--glass2:#1E2A28}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  html[data-ui="calm"]{--blur:none}
+  html[data-ui="calm"][data-ctheme="light"]{--card:#FFFFFF;--glass:#FFFFFF;--glass2:#FFFFFF;--rim:#C9D5CF;--wall:none}
+  html[data-ui="calm"][data-ctheme="dark"]{--card:#1D2725;--glass:#1D2725;--glass2:#1D2725;--rim:#46544F;--wall:none}
+}
+
+/* ---------- perbaikan: induk ber-opacity mematikan blur anaknya, jadi latar gelapnya saja yang dianimasikan ---------- */
+.ui-sheet, html[data-ui="calm"] .ux-modal{animation:glDim .2s ease-out backwards!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.ui-sheet.out, html[data-ui="calm"] .ux-modal.out{animation:glUndim .16s ease-in both!important}
+@keyframes glDim{from{background-color:rgba(8,20,18,0)}}
+@keyframes glUndim{to{background-color:rgba(8,20,18,0)}}
+html[data-ui="calm"] :is(.srs-in>*,.ui-theme-pop,.srs-pop){animation-fill-mode:backwards}
+html[data-ui="calm"] .cta .btn{white-space:nowrap}
+@media(max-width:1023.98px){
+  html[data-ui="calm"] nav .in button{padding:6px 0!important;font-size:11px!important;letter-spacing:-.02em}
+}
+@media(max-width:480px){ html[data-ui="calm"] .cta .btn{padding-left:14px;padding-right:14px;font-size:15.5px} }
+html[data-ui="calm"] .chip{white-space:nowrap}
+html[data-ui="calm"] .n3-toggle{background:var(--glass)!important;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--rim)!important;border-radius:999px!important;padding-left:20px;padding-right:20px;box-shadow:var(--shadow)}
+html[data-ui="calm"] .dp{background:var(--glass2)!important;border:1px solid var(--rim)!important;border-radius:24px}
+@media(max-width:1023.98px){ html[data-ui="calm"] .n3-side{top:8px} }
+/* daftar Day N3 di HP melayang di atas materi: perlu kaca yang lebih pekat + blur */
+html[data-ui="calm"] .n3-side.open .n3-panel{background:var(--glass2)!important;-webkit-backdrop-filter:var(--blur)!important;backdrop-filter:var(--blur)!important;box-shadow:inset 0 1px 0 var(--hi),0 30px 80px -24px var(--drop)!important}
