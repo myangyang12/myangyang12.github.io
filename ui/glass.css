@@ -184,3 +184,6 @@ html[data-ui="calm"] .cal-d.l4{background:var(--green);color:var(--on-accent)}
 html[data-ui="calm"] :is(.cal-d.l1,.cal-d.l2,.cal-d.l3) small{color:var(--ink)}
 html[data-ui="calm"] .cal-d.l4 small{color:var(--on-accent)}
 html[data-ui="calm"] .cal-legend i{border-radius:4px;min-height:0;height:12px}
+
+/* menu tema/latar keluar dari batas header: jangan dipotong */
+html[data-ui="calm"] body>.hero{overflow:visible}
