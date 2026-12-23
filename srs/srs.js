@@ -346,7 +346,8 @@ function start(cfg,root){
     else if(revealed&&(e.key==="1")){ e.preventDefault(); grade(1); }
     else if(revealed&&(e.key==="2")){ e.preventDefault(); grade(3); }
   });
-  window.addEventListener("storage",e=>{ if(e.key===cfg.key&&view==="home"){ ST=load(cfg.key); renderHome(); } });
+  App.reload=()=>{ ST=load(cfg.key); if(view==="home") renderHome(); }; // data berubah dari tab/perangkat lain: pakai yang terbaru supaya tidak tertimpa
+  window.addEventListener("storage",e=>{ if(e.key===cfg.key) App.reload(); });
   App._debug={get ST(){return ST;},F,pools,pickNext,grade,reveal};
   if(ST.cur&&ST.cur.mode===mode){ renderHome(); } else renderHome();
   getData();
