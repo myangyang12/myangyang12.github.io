@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<script>(function(){var p;try{p=localStorage.getItem("ui_theme_v1")}catch(e){}p=p||"system";var t=p==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):p,h=document.documentElement;h.setAttribute("data-ui","calm");h.setAttribute("data-ctheme",t);h.style.colorScheme=t;})();</script>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F5F6F2">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060d24">
 <style>html,body{background:#060d24}
 /* kuis di tab baru */
 body.qsolo .hero, body.qsolo nav, body.qsolo footer, body.qsolo .n3-side, body.qsolo [data-bm], body.qsolo [data-km]{display:none!important}
@@ -558,23 +557,23 @@ addEventListener("pageshow",e=>{ if(e.persisted){ __reloading=true; location.rel
 /* View Transition antar halaman: kalau gagal/dibatalkan, navigasi tetap jalan; lewati saat halaman akan dimuat ulang */
 addEventListener("pagereveal",e=>{ const vt=e.viewTransition; if(!vt) return; vt.ready.catch(()=>{}); vt.finished.catch(()=>{}); vt.updateCallbackDone&&vt.updateCallbackDone.catch(()=>{}); if(__reloading||document.visibilityState==="hidden") vt.skipTransition(); });
 addEventListener("pageswap",e=>{ const vt=e.viewTransition; if(!vt) return; vt.ready.catch(()=>{}); vt.finished.catch(()=>{}); try{ if(/tg2\.html/.test(e.activation.entry.url)) vt.skipTransition(); }catch(err){} });</script>
-<link rel="stylesheet" href="ui/calm.css?v=2">
-<style>/* N3 memakai tema kalem tanpa kaca (N1 & TG2: ui/glass.css) */
-html[data-ui="calm"] body>.hero{overflow:visible;z-index:3!important}
-html[data-ui="calm"] :is(.ui-theme-pop h5,.ui-bgs,.ui-sheet h4:has(+.ui-bgs)){display:none!important}
-html[data-ui="calm"] .cal-d.l1{background:color-mix(in srgb,var(--green) 16%,var(--card))}
-html[data-ui="calm"] .cal-d.l2{background:color-mix(in srgb,var(--green) 28%,var(--card))}
-html[data-ui="calm"] .cal-d.l3{background:color-mix(in srgb,var(--green) 42%,var(--card))}
-html[data-ui="calm"] .cal-d.l4{background:var(--green);color:var(--on-accent)}
-html[data-ui="calm"] :is(.cal-d.l1,.cal-d.l2,.cal-d.l3) small{color:var(--ink)}
-html[data-ui="calm"] .cal-d.l4 small{color:var(--on-accent)}
-html[data-ui="calm"] .cal-legend i{border-radius:4px;min-height:0;height:12px}
+<style>/* N3: tema biru malam + bintang (N1 & TG2 memakai ui/calm.css + ui/glass.css). Timer sesi: */
+.st-pill{position:fixed;z-index:60;right:max(12px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom) + 14px);
+  display:flex;align-items:baseline;gap:6px;padding:7px 12px;border-radius:999px;pointer-events:none;
+  background:var(--card,#fff);color:var(--ink,#24332C);border:1px solid var(--line,#DCE3DC);box-shadow:0 4px 14px rgba(0,0,0,.08);
+  font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.st-pill b{font-size:16px;color:var(--red,#3F6B57)}
+.st-pill small{font-size:12px;font-weight:600;color:var(--muted,#5D6B63)}
+.st-pill.paused{opacity:.75}
+.st-pill[hidden]{display:none}
+body.kb-open .st-pill{display:none}
+body.srsmode .st-pill{bottom:calc(env(safe-area-inset-bottom) + 88px)}
 </style>
 <script src="ui/studytime.js?v=1"></script>
 <script src="ui/sync.js?v=3" data-page="n3"></script>
-<script src="ui/calm.js?v=3" defer></script>
 </head>
 <body>
+<canvas id="sky" aria-hidden="true"></canvas>
 <div id="boot" role="progressbar" aria-label="Memuat"><div class="boot-in"><div class="boot-mark">三</div><div class="boot-bar"><i></i></div><div class="boot-t" id="boot-t">JLPT N3</div></div></div>
 <script>if(/[?&]kq=/.test(location.search)){document.getElementById("boot-t").textContent="Menyiapkan kuis…";}</script>
 
